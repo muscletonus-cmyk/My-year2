@@ -1,14 +1,16 @@
 const ALLOWED_ORIGIN = "https://muscletonus-cmyk.github.io";
+const MODEL = "@cf/zai-org/glm-4.7-flash";
 
-function json(data, status = 200, origin = ALLOWED_ORIGIN) {
+function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
-      "Access-Control-Allow-Origin": origin,
+      "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
       "Access-Control-Allow-Methods": "POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
-      "Vary": "Origin"
+      "Vary": "Origin",
+      "Cache-Control": "no-store"
     }
   });
 }
@@ -38,9 +40,8 @@ export default {
     if (request.method !== "POST") {
       return json({ error: "Method not allowed" }, 405);
     }
-
-    if (!env.MODEL_API_URL || !env.MODEL_API_KEY || !env.MODEL_NAME) {
-      return json({ error: "Сервер ще не налаштований: потрібні параметри моделі." }, 503);
+    if (!env.AI) {
+      return json({ error: "AI binding is not configured on this Worker." }, 503);
     }
 
     let body;
@@ -55,46 +56,33 @@ export default {
     if (!Array.isArray(body.messages) || body.messages.length === 0 || body.messages.length > 20) {
       return json({ error: "Надішли від 1 до 20 повідомлень." }, 400);
     }
-
     if (body.messages.some((item) =>
-      !item || !["user", "assistant"].includes(item.role) || typeof item.content !== "string"
+      !item || !["user", "assistant"].includes(item.role) ||
+      typeof item.content !== "string" || item.content.length > 4000
     )) {
       return json({ error: "Некоректне повідомлення." }, 400);
     }
-    const messages = body.messages.map((item) => ({
-      role: item.role,
-      content: item.content.slice(0, 4000)
-    }));
+
+    const messages = [
+      {
+        role: "system",
+        content: "Ти YOTA — корисний, доброзичливий ШІ-помічник. Відповідай українською, якщо користувач не просить іншу мову. Будь чесним щодо своїх можливостей і не вигадуй факти."
+      },
+      ...body.messages.map(({ role, content }) => ({ role, content }))
+    ];
 
     try {
-      const upstream = await fetch(env.MODEL_API_URL, {
-        method: "POST",
-        headers: {
-          "Authorization": `Bearer ${env.MODEL_API_KEY}`,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          model: env.MODEL_NAME,
-          messages: [
-            { role: "system", content: "Ти YOTA — корисний, доброзичливий ШІ-помічник. Відповідай українською, якщо користувач не просить іншу мову. Будь чесним щодо своїх можливостей." },
-            ...messages
-          ],
-          temperature: 0.7
-        })
-      });
-
-      if (!upstream.ok) {
-        return json({ error: "Сервіс моделі тимчасово не відповів. Спробуй пізніше." }, 502);
-      }
-
-      const result = await upstream.json();
-      const answer = result?.choices?.[0]?.message?.content;
-      if (typeof answer !== "string" || !answer.trim()) {
+      const result = await env.AI.run(MODEL, { messages });
+      const reply =
+        (typeof result?.response === "string" && result.response) ||
+        (typeof result?.choices?.[0]?.message?.content === "string" && result.choices[0].message.content) ||
+        "";
+      if (!reply.trim()) {
         return json({ error: "Модель повернула порожню відповідь." }, 502);
       }
-      return json({ reply: answer.trim() });
+      return json({ reply: reply.trim() });
     } catch {
-      return json({ error: "Не вдалося зв'язатися з моделлю." }, 502);
+      return json({ error: "Не вдалося отримати відповідь від моделі. Перевір налаштування Workers AI та ліміти." }, 502);
     }
   }
 };
