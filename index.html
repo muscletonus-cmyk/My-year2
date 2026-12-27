@@ -31,18 +31,37 @@ footer{text-align:center;color:#657994;font-size:11px;padding:8px 0 14px}
 <header><div class="logo">Y</div><div><div class="brand">YOTA</div><div class="sub">Твій особистий ШІ-проєкт</div></div><div class="status">РЕЖИМ РОЗРОБКИ</div></header>
 <main>
 <section class="welcome" id="welcome"><div class="orb"></div><h1>Вітаю. Я YOTA.</h1><p>Починаємо створювати твого власного інтелектуального помічника.</p></section>
-<div class="notice" id="notice">Зараз це перша версія інтерфейсу: повідомлення зберігаються на цьому пристрої. Мовну модель ще не підключено, тому YOTA поки не генерує відповіді.</div>
+<div class="notice" id="notice">YOTA підключається до мовної моделі через сервер. Напиши повідомлення, щоб почати.</div>
 <div id="messages" aria-live="polite"></div>
 </main>
 <div class="composer"><form id="chat"><textarea id="input" rows="1" placeholder="Напиши повідомлення..." aria-label="Повідомлення"></textarea><button type="submit">Надіслати</button></form><div class="tools"><span>Історія зберігається на цьому пристрої</span><button class="clear" id="clear" type="button">Очистити чат</button></div></div>
 <footer>YOTA • Перша версія • Розробка триває</footer>
 </div>
 <script>
-const KEY='yota-chat-v1',messages=document.getElementById('messages'),welcome=document.getElementById('welcome'),notice=document.getElementById('notice'),input=document.getElementById('input');
+const API_URL='https://yota-ai.muscle-tonus.workers.dev/api/chat';
+const KEY='yota-chat-v1',messages=document.getElementById('messages'),welcome=document.getElementById('welcome'),notice=document.getElementById('notice'),input=document.getElementById('input'),sendButton=document.querySelector('#chat button');
 let history=[];try{history=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){history=[]}
 function draw(){messages.replaceChildren();history.forEach(m=>{const el=document.createElement('div');el.className='msg '+(m.role==='user'?'user':'bot');el.textContent=m.text;messages.append(el)});welcome.hidden=history.length>0;notice.hidden=history.length>0;window.scrollTo(0,document.body.scrollHeight)}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(history))}catch(e){alert('Не вдалося зберегти історію на цьому пристрої.')} }
-document.getElementById('chat').addEventListener('submit',e=>{e.preventDefault();const text=input.value.trim();if(!text)return;history.push({role:'user',text});history.push({role:'bot',text:'Повідомлення збережено. Підключення мовної моделі — наступний етап розробки YOTA.'});save();input.value='';draw();input.focus()});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(history))}catch(e){console.warn('Не вдалося зберегти історію',e)}}
+document.getElementById('chat').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const text=input.value.trim();
+  if(!text||sendButton.disabled)return;
+  history.push({role:'user',text});save();input.value='';input.style.height='auto';draw();
+  sendButton.disabled=true;sendButton.textContent='...';
+  const pending=document.createElement('div');pending.className='msg bot';pending.textContent='YOTA думає…';messages.append(pending);
+  try{
+    const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.filter(m=>m.role==='user'||m.role==='assistant').map(m=>({role:m.role,content:m.text}))})});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error||('Помилка сервера: '+response.status));
+    if(typeof data.reply!=='string'||!data.reply.trim())throw new Error('Сервер не повернув текст відповіді.');
+    history.push({role:'assistant',text:data.reply.trim()});save();
+  }catch(error){
+    history.push({role:'assistant',text:'Не вдалося отримати відповідь: '+(error.message||'невідома помилка')});save();
+  }finally{
+    sendButton.disabled=false;sendButton.textContent='Надіслати';draw();input.focus();
+  }
+});
 document.getElementById('clear').addEventListener('click',()=>{if(!history.length)return;if(confirm('Очистити всю локальну історію чату?')){history=[];save();draw()}});
 input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,130)+'px'});
 draw();
