@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<title>YOTA — особистий ШІ</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#101a2b;--line:#22324b;--text:#edf4ff;--muted:#8fa2bd;--blue:#4da3ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#17365b 0,transparent 48%),var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+.app{max-width:760px;margin:auto;min-height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;gap:12px;padding:18px 2px;border-bottom:1px solid var(--line)}
+.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#3da5ff,#695cff);font-size:24px;font-weight:800;box-shadow:0 0 28px #398fff55}
+.brand{font-size:20px;font-weight:750;letter-spacing:2px}.sub{font-size:12px;color:var(--muted);margin-top:3px}
+.status{margin-left:auto;font-size:11px;color:#a9caff;border:1px solid #31527b;padding:6px 9px;border-radius:20px}
+main{flex:1;display:flex;flex-direction:column;padding:24px 0;gap:14px}
+.welcome{text-align:center;margin:auto 0 12px}.orb{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a8dcff,#3b8dff 40%,#263c9d 75%);box-shadow:0 0 50px #328bff66}
+h1{font-size:27px;margin:0 0 9px}.welcome p{color:var(--muted);line-height:1.5;margin:0 auto;max-width:330px}
+.notice{background:#111d30;border:1px solid #263b58;border-radius:14px;padding:12px 14px;color:#a9bdd8;font-size:13px;line-height:1.45}
+#messages{display:flex;flex-direction:column;gap:12px}.msg{max-width:88%;padding:12px 14px;border-radius:17px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}.user{align-self:flex-end;background:#174b80;border-bottom-right-radius:5px}.bot{align-self:flex-start;background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:5px}
+.composer{position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 18%)}
+form{display:flex;gap:9px;background:#111b2b;border:1px solid #2a3d59;border-radius:18px;padding:8px}
+textarea{flex:1;resize:none;border:0;outline:0;background:transparent;color:var(--text);font:16px inherit;min-height:42px;max-height:130px;padding:10px 6px}
+button{border:0;border-radius:13px;background:linear-gradient(135deg,#389fff,#5969ed);color:white;font-weight:700;padding:0 17px;font-size:15px}
+.tools{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;padding:9px 3px 0}.clear{background:transparent;color:#9bb1cf;padding:5px 8px;font-size:12px}
+footer{text-align:center;color:#657994;font-size:11px;padding:8px 0 14px}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="logo">Y</div><div><div class="brand">YOTA</div><div class="sub">Твій особистий ШІ-проєкт</div></div><div class="status">РЕЖИМ РОЗРОБКИ</div></header>
+<main>
+<section class="welcome" id="welcome"><div class="orb"></div><h1>Вітаю. Я YOTA.</h1><p>Починаємо створювати твого власного інтелектуального помічника.</p></section>
+<div class="notice" id="notice">Зараз це перша версія інтерфейсу: повідомлення зберігаються на цьому пристрої. Мовну модель ще не підключено, тому YOTA поки не генерує відповіді.</div>
+<div id="messages" aria-live="polite"></div>
+</main>
+<div class="composer"><form id="chat"><textarea id="input" rows="1" placeholder="Напиши повідомлення..." aria-label="Повідомлення"></textarea><button type="submit">Надіслати</button></form><div class="tools"><span>Історія зберігається на цьому пристрої</span><button class="clear" id="clear" type="button">Очистити чат</button></div></div>
+<footer>YOTA • Перша версія • Розробка триває</footer>
+</div>
+<script>
+const KEY='yota-chat-v1',messages=document.getElementById('messages'),welcome=document.getElementById('welcome'),notice=document.getElementById('notice'),input=document.getElementById('input');
+let history=[];try{history=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){history=[]}
+function draw(){messages.replaceChildren();history.forEach(m=>{const el=document.createElement('div');el.className='msg '+(m.role==='user'?'user':'bot');el.textContent=m.text;messages.append(el)});welcome.hidden=history.length>0;notice.hidden=history.length>0;window.scrollTo(0,document.body.scrollHeight)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(history))}catch(e){alert('Не вдалося зберегти історію на цьому пристрої.')} }
+document.getElementById('chat').addEventListener('submit',e=>{e.preventDefault();const text=input.value.trim();if(!text)return;history.push({role:'user',text});history.push({role:'bot',text:'Повідомлення збережено. Підключення мовної моделі — наступний етап розробки YOTA.'});save();input.value='';draw();input.focus()});
+document.getElementById('clear').addEventListener('click',()=>{if(!history.length)return;if(confirm('Очистити всю локальну історію чату?')){history=[];save();draw()}});
+input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,130)+'px'});
+draw();
+</script>
+</body>
+</html>
