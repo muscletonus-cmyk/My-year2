@@ -56,12 +56,15 @@ export default {
       return json({ error: "Надішли від 1 до 20 повідомлень." }, 400);
     }
 
-    const messages = body.messages.map((item) => {
-      if (!item || !["user", "assistant"].includes(item.role) || typeof item.content !== "string") {
-        throw new Error("invalid_message");
-      }
-      return { role: item.role, content: item.content.slice(0, 4000) };
-    });
+    if (body.messages.some((item) =>
+      !item || !["user", "assistant"].includes(item.role) || typeof item.content !== "string"
+    )) {
+      return json({ error: "Некоректне повідомлення." }, 400);
+    }
+    const messages = body.messages.map((item) => ({
+      role: item.role,
+      content: item.content.slice(0, 4000)
+    }));
 
     try {
       const upstream = await fetch(env.MODEL_API_URL, {
@@ -90,10 +93,7 @@ export default {
         return json({ error: "Модель повернула порожню відповідь." }, 502);
       }
       return json({ reply: answer.trim() });
-    } catch (error) {
-      if (error?.message === "invalid_message") {
-        return json({ error: "Некоректне повідомлення." }, 400);
-      }
+    } catch {
       return json({ error: "Не вдалося зв'язатися з моделлю." }, 502);
     }
   }
