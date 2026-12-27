@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
+  "name": "yota-ai",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-28",
+  "workers_dev": true,
+  "ai": {
+    "binding": "AI"
+  }
+}
