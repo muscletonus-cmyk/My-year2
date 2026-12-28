@@ -56,14 +56,46 @@ export default {
 
       try {
         const startedAt = Date.now();
+        let imagePrompt = prompt;
+        let promptEnhanced = false;
+
+        // Convert the user's request into a precise image prompt without inventing subjects.
+        try {
+          const promptResult = await env.AI.run(MODEL, {
+            messages: [
+              {
+                role: "system",
+                content: "You rewrite image requests for a text-to-image model. Return ONLY one concise, detailed English image prompt, with no explanation or quotes. Preserve the user's exact intended subject, setting, season, weather, composition, and style. Do not add people, animals, buildings, roads, vehicles, sports, balls, logos, text, or other objects unless the user explicitly requested them. Do not replace the main subject with a common association. If the request is broad, depict the literal broad subject clearly rather than guessing a specific event or activity. For a request meaning 'sports ground/playground', depict an empty outdoor public exercise/sports area with visible fixed sports equipment and a clear ground surface; it is NOT a football pitch or match unless football is explicitly requested. Make the requested subject dominate the frame. Include only details that support the user's request."
+              },
+              { role: "user", content: prompt }
+            ],
+            stream: false,
+            max_tokens: 320,
+            chat_template_kwargs: { enable_thinking: false }
+          });
+          const promptContent = promptResult?.response ?? promptResult?.choices?.[0]?.message?.content;
+          const candidate = typeof promptContent === "string" ? promptContent :
+            (Array.isArray(promptContent) ? promptContent
+              .filter(part => part && part.type === "text" && typeof part.text === "string")
+              .map(part => part.text).join(" ") : "");
+          if (candidate.trim()) {
+            imagePrompt = candidate.trim().replace(/^\x60{3}[^\n]*\n?|\x60{3}$/g, "").trim();
+            promptEnhanced = imagePrompt.length > 0;
+          }
+        } catch (promptError) {
+          console.warn("YOTA: prompt enhancement unavailable; using original prompt", promptError?.message || String(promptError));
+        }
+
         const generated = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", {
-          prompt,
+          prompt: imagePrompt,
           steps: 8
         });
         const image = typeof generated?.image === "string" ? generated.image : "";
-        console.log("YOTA: image generation in", Date.now() - startedAt, "ms; image length", image.length);
+        console.log("YOTA: image generation in", Date.now() - startedAt, "ms; prompt enhanced", promptEnhanced, "; image length", image.length);
         if (!image) return json({ error: "Модель зображень не повернула файл." }, 502);
-        return json({ image, mimeType: "image/png" });
+        const mimeType = image.startsWith("/9j/") ? "image/jpeg" :
+          (image.startsWith("iVBOR") ? "image/png" : "image/jpeg");
+        return json({ image, mimeType, promptEnhanced });
       } catch (error) {
         console.error("YOTA: image generation failed", error?.name || "Error", error?.message || String(error));
         return json({ error: "Не вдалося створити зображення.", diagnostic: error?.message || String(error) }, 502);
