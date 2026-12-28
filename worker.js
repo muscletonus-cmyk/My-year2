@@ -72,15 +72,19 @@ export default {
     ];
 
     try {
-      const result = await env.AI.run(MODEL, { messages });
-      const reply =
-        (typeof result?.response === "string" && result.response) ||
-        (typeof result?.choices?.[0]?.message?.content === "string" && result.choices[0].message.content) ||
-        "";
-      if (!reply.trim()) {
-        return json({ error: "Модель повернула порожню відповідь." }, 502);
-      }
-      return json({ reply: reply.trim() });
+      const stream = await env.AI.run(MODEL, { messages, stream: true });
+      return new Response(stream, {
+        status: 200,
+        headers: {
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
+          "Access-Control-Allow-Methods": "POST, OPTIONS",
+          "Access-Control-Allow-Headers": "Content-Type",
+          "Cache-Control": "no-cache, no-transform",
+          "X-Accel-Buffering": "no",
+          "Vary": "Origin"
+        }
+      });
     } catch {
       return json({ error: "Не вдалося отримати відповідь від моделі. Перевір налаштування Workers AI та ліміти." }, 502);
     }
