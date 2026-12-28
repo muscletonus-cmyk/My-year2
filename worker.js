@@ -1,5 +1,5 @@
 const ALLOWED_ORIGIN = "https://muscletonus-cmyk.github.io";
-const MODEL = "@cf/zai-org/glm-4.7-flash";
+const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
