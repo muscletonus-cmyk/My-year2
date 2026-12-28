@@ -52,10 +52,36 @@ document.getElementById('chat').addEventListener('submit',async e=>{
   const pending=document.createElement('div');pending.className='msg bot';pending.textContent='YOTA думає…';messages.append(pending);
   try{
     const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.filter(m=>m.role==='user'||m.role==='assistant').map(m=>({role:m.role,content:m.text}))})});
-    const data=await response.json().catch(()=>({}));
-    if(!response.ok)throw new Error(data.error||('Помилка сервера: '+response.status));
-    if(typeof data.reply!=='string'||!data.reply.trim())throw new Error('Сервер не повернув текст відповіді.');
-    history.push({role:'assistant',text:data.reply.trim()});save();
+    if(!response.ok){
+      const data=await response.json().catch(()=>({}));
+      throw new Error(data.error||('Помилка сервера: '+response.status));
+    }
+    if(!response.body)throw new Error('Браузер не підтримує потокову відповідь.');
+    const reader=response.body.getReader(),decoder=new TextDecoder();
+    let buffer='',answer='';
+    while(true){
+      const {value,done}=await reader.read();
+      if(done)break;
+      buffer=(buffer+decoder.decode(value,{stream:true})).replace(/\\r\\n/g,'\\n');
+      let boundary;
+      while((boundary=buffer.indexOf('\\n\\n'))!==-1){
+        const event=buffer.slice(0,boundary);buffer=buffer.slice(boundary+2);
+        for(const line of event.split('\\n')){
+          if(!line.startsWith('data:'))continue;
+          const raw=line.slice(5).trim();
+          if(!raw||raw==='[DONE]')continue;
+          try{
+            const part=JSON.parse(raw);
+            const piece=typeof part.response==='string'?part.response:
+              (typeof part.choices?.[0]?.delta?.content==='string'?part.choices[0].delta.content:'');
+            if(piece){answer+=piece;pending.textContent=answer;}
+          }catch(e){}
+        }
+      }
+    }
+    answer=answer.trim();
+    if(!answer)throw new Error('Модель не повернула текст відповіді.');
+    history.push({role:'assistant',text:answer});save();
   }catch(error){
     history.push({role:'assistant',text:'Не вдалося отримати відповідь: '+(error.message||'невідома помилка')});save();
   }finally{
