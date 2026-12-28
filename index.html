@@ -62,9 +62,9 @@ document.getElementById('chat').addEventListener('submit',async e=>{
     while(true){
       const {value,done}=await reader.read();
       if(done)break;
-      buffer=(buffer+decoder.decode(value,{stream:true})).replace(/\\r\\n/g,'\\n');
+      buffer=(buffer+decoder.decode(value,{stream:true})).replace(/\r\n/g,'\n');
       let boundary;
-      while((boundary=buffer.indexOf('\\n\\n'))!==-1){
+      while((boundary=buffer.indexOf('\n\n'))!==-1){
         const event=buffer.slice(0,boundary);buffer=buffer.slice(boundary+2);
         for(const line of event.split('\\n')){
           if(!line.startsWith('data:'))continue;
