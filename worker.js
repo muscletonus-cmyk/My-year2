@@ -76,7 +76,7 @@ export default {
       const result = await env.AI.run(MODEL, {
         messages,
         stream: false,
-        max_tokens: 512,
+        max_tokens: 2048,
         chat_template_kwargs: { enable_thinking: false }
       });
       const messageContent = result?.choices?.[0]?.message?.content;
