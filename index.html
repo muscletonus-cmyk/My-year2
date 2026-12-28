@@ -84,11 +84,12 @@ document.getElementById('clear').addEventListener('click',()=>{if(!history.lengt
 input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,130)+'px'});
 
 function requestedEquipmentSvg(prompt){
-  const pullup=/турнік|турника|турніку|pull[- ]?up bar/i.test(prompt);
-  const dip=/брус|parallel bars|dip bars/i.test(prompt);
+  const sportsArea=/спортивн\w* майданчик|спортмайданчик|exercise area|outdoor gym/i.test(prompt);
+  const pullup=sportsArea||/турнік|турника|турніку|pull[- ]?up bar/i.test(prompt);
+  const dip=sportsArea||/брус|parallel bars|dip bars/i.test(prompt);
   if(!pullup&&!dip)return null;
   const p = pullup ? '<g stroke="#26343e" stroke-width="22" stroke-linecap="round" fill="none"><path d="M170 760 L170 365 M430 760 L430 365"/><path d="M170 365 L430 365" stroke="#3a5364" stroke-width="28"/><path d="M170 365 L430 365" stroke="#d7e4eb" stroke-width="5" opacity=".8"/><path d="M170 365 L170 760 M430 365 L430 760" stroke="#71808b" stroke-width="5" opacity=".7"/></g><g fill="#18232d"><ellipse cx="170" cy="765" rx="35" ry="10"/><ellipse cx="430" cy="765" rx="35" ry="10"/></g>' : '';
-  const d = dip ? '<g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M610 575 L610 760 M865 575 L865 760 M700 575 L700 760 M955 575 L955 760" stroke="#26343e" stroke-width="19"/><path d="M610 575 L865 575 M700 575 L955 575" stroke="#3a5364" stroke-width="27"/><path d="M610 575 L865 575 M700 575 L955 575" stroke="#d7e4eb" stroke-width="5" opacity=".8"/><path d="M610 760 L865 760 M700 760 L955 760" stroke="#19242d" stroke-width="9" opacity=".8"/></g><g fill="#18232d"><ellipse cx="610" cy="765" rx="22" ry="8"/><ellipse cx="865" cy="765" rx="22" ry="8"/><ellipse cx="700" cy="765" rx="22" ry="8"/><ellipse cx="955" cy="765" rx="22" ry="8"/></g>' : '';
+  const d = dip ? '<g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M610 575 L610 760 M865 575 L865 760 M700 620 L700 760 M955 620 L955 760" stroke="#26343e" stroke-width="19"/><path d="M610 575 L865 575 M700 620 L955 620" stroke="#3a5364" stroke-width="27"/><path d="M610 575 L865 575 M700 620 L955 620" stroke="#d7e4eb" stroke-width="5" opacity=".8"/><path d="M610 760 L865 760 M700 760 L955 760" stroke="#19242d" stroke-width="9" opacity=".8"/></g><g fill="#18232d"><ellipse cx="610" cy="765" rx="22" ry="8"/><ellipse cx="865" cy="765" rx="22" ry="8"/><ellipse cx="700" cy="765" rx="22" ry="8"/><ellipse cx="955" cy="765" rx="22" ry="8"/></g>' : '';
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><filter id="sh" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="13"/></filter></defs><g opacity=".22" fill="#24313b" filter="url(#sh)">'+(pullup?'<ellipse cx="300" cy="790" rx="190" ry="27"/>':'')+(dip?'<ellipse cx="780" cy="790" rx="220" ry="24"/>':'')+'</g>'+p+d+'</svg>';
 }
 async function compositeEquipment(dataUrl,prompt){
