@@ -83,71 +83,12 @@ document.getElementById('chat').addEventListener('submit',async e=>{
 document.getElementById('clear').addEventListener('click',()=>{if(!history.length)return;if(confirm('Очистити всю локальну історію чату?')){history=[];save();draw()}});
 input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,130)+'px'});
 
-function requestedEquipmentSvg(prompt){
-  const sportsArea=/спортивн\\w* майданчик\\w*|спортмайданчик|exercise area|outdoor gym/i.test(prompt);
-  const pullup=sportsArea||/турнік|турника|турніку|pull[- ]?up bar/i.test(prompt);
-  const dip=sportsArea||/брус|parallel bars|dip bars/i.test(prompt);
-  if(!pullup&&!dip)return null;
-  // Draw solid tubular steel equipment with cylindrical shading, weld collars,
-  // ground plates, bolts and cast shadows. Avoid the previous marker-like strokes.
-  const defs = '<defs>'+
-    '<linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#26343e"/><stop offset=".16" stop-color="#71818b"/><stop offset=".34" stop-color="#dce6e9"/><stop offset=".48" stop-color="#82939c"/><stop offset=".72" stop-color="#344650"/><stop offset=".9" stop-color="#aab8bf"/><stop offset="1" stop-color="#26343e"/></linearGradient>'+
-    '<linearGradient id="post" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#26343e"/><stop offset=".2" stop-color="#87969e"/><stop offset=".43" stop-color="#e0e8eb"/><stop offset=".62" stop-color="#72838d"/><stop offset="1" stop-color="#26343e"/></linearGradient>'+
-    '<linearGradient id="darkSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#17242c"/><stop offset=".25" stop-color="#657781"/><stop offset=".5" stop-color="#c6d1d6"/><stop offset=".72" stop-color="#53636d"/><stop offset="1" stop-color="#17242c"/></linearGradient>'+
-    '<linearGradient id="foot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#71818a"/><stop offset=".35" stop-color="#d5dfe3"/><stop offset="1" stop-color="#34434c"/></linearGradient>'+
-    '<filter id="groundShadow" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="12"/></filter>'+
-    '<filter id="softShadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>'+
-  '</defs>';
-  const feet = (x,y) => '<g><rect x="'+(x-27)+'" y="'+(y-5)+'" width="54" height="12" rx="4" fill="#26343e"/><rect x="'+(x-24)+'" y="'+(y-8)+'" width="48" height="9" rx="3" fill="url(#foot)" stroke="#26343e" stroke-width="2"/><circle cx="'+(x-15)+'" cy="'+(y-3)+'" r="2.8" fill="#18232b"/><circle cx="'+(x+15)+'" cy="'+(y-3)+'" r="2.8" fill="#18232b"/></g>';
-  const pull = pullup ? '<g>'+
-    '<ellipse cx="300" cy="788" rx="205" ry="24" fill="#17232b" opacity=".42" filter="url(#groundShadow)"/>'+
-    '<path d="M174 390 L174 770 M426 390 L426 770" stroke="#15232c" stroke-width="39" stroke-linecap="round" opacity=".45" filter="url(#softShadow)"/>'+
-    '<path d="M160 390 L160 770 M440 390 L440 770" stroke="url(#post)" stroke-width="31" stroke-linecap="round"/>'+
-    '<path d="M153 405 L153 754 M433 405 L433 754" stroke="#e4edf0" stroke-width="4" opacity=".7" stroke-linecap="round"/>'+
-    '<path d="M160 390 L440 390" stroke="#17242d" stroke-width="36" stroke-linecap="round"/>'+
-    '<path d="M160 382 L440 382" stroke="url(#steel)" stroke-width="29" stroke-linecap="round"/>'+
-    '<path d="M170 374 L430 374" stroke="#f0f5f7" stroke-width="3.5" opacity=".85" stroke-linecap="round"/>'+
-    '<path d="M145 414 L175 414 M425 414 L455 414" stroke="#263640" stroke-width="7"/>'+
-    feet(160,770)+feet(440,770)+
-    '<path d="M145 770 L175 770 M425 770 L455 770" stroke="#17242c" stroke-width="5"/>'+
-  '</g>' : '';
-  const parallel = dip ? '<g>'+
-    '<ellipse cx="785" cy="789" rx="235" ry="24" fill="#17232b" opacity=".4" filter="url(#groundShadow)"/>'+
-    // Four independent vertical legs, two per rail, with visible mounting collars.
-    '<path d="M626 588 L626 765 M866 588 L866 765 M704 588 L704 765 M944 588 L944 765" stroke="#17242d" stroke-width="30" stroke-linecap="round" opacity=".45" filter="url(#softShadow)"/>'+
-    '<path d="M615 584 L615 765 M855 584 L855 765 M695 584 L695 765 M935 584 L935 765" stroke="url(#post)" stroke-width="24" stroke-linecap="round"/>'+
-    '<path d="M609 600 L609 751 M849 600 L849 751 M689 600 L689 751 M929 600 L929 751" stroke="#e4edf0" stroke-width="3" opacity=".7" stroke-linecap="round"/>'+
-    // Two distinct, straight, parallel rails at equal height.
-    '<path d="M615 584 L855 584" stroke="#17242d" stroke-width="34" stroke-linecap="round"/>'+
-    '<path d="M615 576 L855 576" stroke="url(#steel)" stroke-width="27" stroke-linecap="round"/>'+
-    '<path d="M621 568 L849 568" stroke="#f0f5f7" stroke-width="3" opacity=".85" stroke-linecap="round"/>'+
-    '<path d="M695 584 L935 584" stroke="#17242d" stroke-width="34" stroke-linecap="round"/>'+
-    '<path d="M695 576 L935 576" stroke="url(#steel)" stroke-width="27" stroke-linecap="round"/>'+
-    '<path d="M701 568 L929 568" stroke="#f0f5f7" stroke-width="3" opacity=".85" stroke-linecap="round"/>'+
-    // Weld collars make the rail-to-leg joints readable.
-    '<g fill="url(#darkSteel)" stroke="#263640" stroke-width="2"><rect x="603" y="570" width="24" height="16" rx="4"/><rect x="843" y="570" width="24" height="16" rx="4"/><rect x="683" y="570" width="24" height="16" rx="4"/><rect x="923" y="570" width="24" height="16" rx="4"/></g>'+
-    feet(615,765)+feet(855,765)+feet(695,765)+feet(935,765)+
-  '</g>' : '';
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">'+defs+pull+parallel+'</svg>';
-}
-async function compositeEquipment(dataUrl,prompt){
-  const svg=requestedEquipmentSvg(prompt);if(!svg)return dataUrl;
-  const base=new Image();base.src=dataUrl;
-  await new Promise((resolve,reject)=>{base.onload=resolve;base.onerror=reject;});
-  const overlay=new Image(),url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
-  try{
-    overlay.src=url;await new Promise((resolve,reject)=>{overlay.onload=resolve;overlay.onerror=reject;});
-    const canvas=document.createElement('canvas');canvas.width=base.naturalWidth||1024;canvas.height=base.naturalHeight||1024;
-    const ctx=canvas.getContext('2d');ctx.drawImage(base,0,0,canvas.width,canvas.height);ctx.drawImage(overlay,0,0,canvas.width,canvas.height);
-    return canvas.toDataURL('image/jpeg',.94);
-  }finally{URL.revokeObjectURL(url);}
-}
 
 document.getElementById('makePhoto').addEventListener('click',async()=>{
   const prompt=document.getElementById('photoPrompt').value.trim(),button=document.getElementById('makePhoto'),status=document.getElementById('photoStatus'),result=document.getElementById('photoResult');
   if(!prompt){status.textContent='Спочатку напиши опис зображення.';return;}
   button.disabled=true;button.textContent='Створюю…';status.textContent='YOTA уточнює твій опис, а потім створює зображення. Це може зайняти трохи більше часу.';result.replaceChildren();
-  try{const response=await fetch(IMAGE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||('Помилка сервера: '+response.status));if(typeof data.image!=='string'||!data.image)throw new Error('Сервер не повернув зображення.');const mime=data.mimeType||'image/jpeg';const card=document.createElement('div');card.className='result';const img=document.createElement('img');img.alt='Зображення, створене YOTA';const original='data:'+mime+';base64,'+data.image;img.src=await compositeEquipment(original,prompt);const link=document.createElement('a');link.className='download';link.href=img.src;link.download='yota-image.jpg';link.textContent='Зберегти зображення';card.append(img,link);result.append(card);status.textContent='Готово! YOTA створила фон і додала спортивне обладнання.';}
+  try{const response=await fetch(IMAGE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||('Помилка сервера: '+response.status));if(typeof data.image!=='string'||!data.image)throw new Error('Сервер не повернув зображення.');const mime=data.mimeType||'image/jpeg';const card=document.createElement('div');card.className='result';const img=document.createElement('img');img.alt='Зображення, створене YOTA';const original='data:'+mime+';base64,'+data.image;img.src=original;const link=document.createElement('a');link.className='download';link.href=img.src;link.download='yota-image.jpg';link.textContent='Зберегти зображення';card.append(img,link);result.append(card);status.textContent='Готово! YOTA створила зображення всієї сцени.';}
   catch(error){status.textContent='Не вдалося створити зображення: '+(error.message||'невідома помилка');}
   finally{button.disabled=false;button.textContent='Створити зображення';}
 });
