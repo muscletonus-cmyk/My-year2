@@ -84,7 +84,7 @@ document.getElementById('clear').addEventListener('click',()=>{if(!history.lengt
 input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,130)+'px'});
 
 function requestedEquipmentSvg(prompt){
-  const sportsArea=/спортивн\w* майданчик|спортмайданчик|exercise area|outdoor gym/i.test(prompt);
+  const sportsArea=/спортивн\w* майданчик\w*|спортмайданчик|exercise area|outdoor gym/i.test(prompt);
   const pullup=sportsArea||/турнік|турника|турніку|pull[- ]?up bar/i.test(prompt);
   const dip=sportsArea||/брус|parallel bars|dip bars/i.test(prompt);
   if(!pullup&&!dip)return null;
