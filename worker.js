@@ -73,7 +73,7 @@ export default {
 
     try {
       const requestStartedAt = Date.now();
-      const stream = await env.AI.run(MODEL, { messages, stream: true });
+      const stream = await env.AI.run(MODEL, { messages, stream: true, max_tokens: 512 });
       console.log("YOTA: AI stream initialized in", Date.now() - requestStartedAt, "ms");
       let firstChunkLogged = false;
       let chunkCount = 0;
