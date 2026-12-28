@@ -73,37 +73,16 @@ export default {
 
     try {
       const requestStartedAt = Date.now();
-      const stream = await env.AI.run(MODEL, { messages, stream: true, max_tokens: 512 });
-      console.log("YOTA: AI stream initialized in", Date.now() - requestStartedAt, "ms");
-      let firstChunkLogged = false;
-      let chunkCount = 0;
-      let byteCount = 0;
-      const measuredStream = stream.pipeThrough(new TransformStream({
-        transform(chunk, controller) {
-          chunkCount++;
-          if (chunk && typeof chunk.byteLength === "number") byteCount += chunk.byteLength;
-          if (!firstChunkLogged) {
-            firstChunkLogged = true;
-            console.log("YOTA: first model chunk after", Date.now() - requestStartedAt, "ms");
-          }
-          controller.enqueue(chunk);
-        },
-        flush() {
-          console.log("YOTA: stream completed in", Date.now() - requestStartedAt, "ms; chunks", chunkCount, "bytes", byteCount);
-        }
-      }));
-      return new Response(measuredStream, {
-        status: 200,
-        headers: {
-          "Content-Type": "text/event-stream; charset=utf-8",
-          "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
-          "Access-Control-Allow-Methods": "POST, OPTIONS",
-          "Access-Control-Allow-Headers": "Content-Type",
-          "Cache-Control": "no-cache, no-transform",
-          "X-Accel-Buffering": "no",
-          "Vary": "Origin"
-        }
-      });
+      const result = await env.AI.run(MODEL, { messages, stream: false, max_tokens: 512 });
+      const answer = typeof result?.response === "string" ? result.response :
+        (typeof result?.choices?.[0]?.message?.content === "string" ? result.choices[0].message.content : "");
+      console.log("YOTA: non-stream response in", Date.now() - requestStartedAt, "ms; text length", answer.length);
+      if (!answer.trim()) {
+        console.log("YOTA: model returned no recognized text; result keys", Object.keys(result || {}).join(","));
+        return json({ error: "Модель повернула відповідь без розпізнаного тексту.", diagnostic: Object.keys(result || {}) }, 502);
+      }
+      return json({ response: answer });
+
     } catch {
       return json({ error: "Не вдалося отримати відповідь від моделі. Перевір налаштування Workers AI та ліміти." }, 502);
     }
