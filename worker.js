@@ -78,13 +78,15 @@ export default {
         (typeof result?.choices?.[0]?.message?.content === "string" ? result.choices[0].message.content : "");
       console.log("YOTA: non-stream response in", Date.now() - requestStartedAt, "ms; text length", answer.length);
       if (!answer.trim()) {
-        console.log("YOTA: model returned no recognized text; result keys", Object.keys(result || {}).join(","));
-        return json({ error: "Модель повернула відповідь без розпізнаного тексту.", diagnostic: Object.keys(result || {}) }, 502);
+        const resultKeys = result && typeof result === "object" ? Object.keys(result) : [];
+        console.log("YOTA: empty model text; result type", typeof result, "keys", resultKeys.join(","));
+        return json({ error: "Модель повернула відповідь без розпізнаного тексту.", diagnostic: { resultType: typeof result, resultKeys } }, 502);
       }
       return json({ response: answer });
 
-    } catch {
-      return json({ error: "Не вдалося отримати відповідь від моделі. Перевір налаштування Workers AI та ліміти." }, 502);
+    } catch (error) {
+      console.error("YOTA: AI request failed", error?.name || "Error", error?.message || String(error));
+      return json({ error: "Помилка під час звернення до моделі.", diagnostic: error?.message || String(error) }, 502);
     }
   }
 };
