@@ -82,11 +82,33 @@ document.getElementById('chat').addEventListener('submit',async e=>{
 });
 document.getElementById('clear').addEventListener('click',()=>{if(!history.length)return;if(confirm('Очистити всю локальну історію чату?')){history=[];save();draw()}});
 input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,130)+'px'});
+
+function requestedEquipmentSvg(prompt){
+  const pullup=/турнік|турника|турніку|pull[- ]?up bar/i.test(prompt);
+  const dip=/брус|parallel bars|dip bars/i.test(prompt);
+  if(!pullup&&!dip)return null;
+  const p = pullup ? '<g stroke="#26343e" stroke-width="22" stroke-linecap="round" fill="none"><path d="M170 760 L170 365 M430 760 L430 365"/><path d="M170 365 L430 365" stroke="#3a5364" stroke-width="28"/><path d="M170 365 L430 365" stroke="#d7e4eb" stroke-width="5" opacity=".8"/><path d="M170 365 L170 760 M430 365 L430 760" stroke="#71808b" stroke-width="5" opacity=".7"/></g><g fill="#18232d"><ellipse cx="170" cy="765" rx="35" ry="10"/><ellipse cx="430" cy="765" rx="35" ry="10"/></g>' : '';
+  const d = dip ? '<g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M610 575 L610 760 M865 575 L865 760 M700 575 L700 760 M955 575 L955 760" stroke="#26343e" stroke-width="19"/><path d="M610 575 L865 575 M700 575 L955 575" stroke="#3a5364" stroke-width="27"/><path d="M610 575 L865 575 M700 575 L955 575" stroke="#d7e4eb" stroke-width="5" opacity=".8"/><path d="M610 760 L865 760 M700 760 L955 760" stroke="#19242d" stroke-width="9" opacity=".8"/></g><g fill="#18232d"><ellipse cx="610" cy="765" rx="22" ry="8"/><ellipse cx="865" cy="765" rx="22" ry="8"/><ellipse cx="700" cy="765" rx="22" ry="8"/><ellipse cx="955" cy="765" rx="22" ry="8"/></g>' : '';
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><filter id="sh" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="13"/></filter></defs><g opacity=".22" fill="#24313b" filter="url(#sh)">'+(pullup?'<ellipse cx="300" cy="790" rx="190" ry="27"/>':'')+(dip?'<ellipse cx="780" cy="790" rx="220" ry="24"/>':'')+'</g>'+p+d+'</svg>';
+}
+async function compositeEquipment(dataUrl,prompt){
+  const svg=requestedEquipmentSvg(prompt);if(!svg)return dataUrl;
+  const base=new Image();base.src=dataUrl;
+  await new Promise((resolve,reject)=>{base.onload=resolve;base.onerror=reject;});
+  const overlay=new Image(),url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+  try{
+    overlay.src=url;await new Promise((resolve,reject)=>{overlay.onload=resolve;overlay.onerror=reject;});
+    const canvas=document.createElement('canvas');canvas.width=base.naturalWidth||1024;canvas.height=base.naturalHeight||1024;
+    const ctx=canvas.getContext('2d');ctx.drawImage(base,0,0,canvas.width,canvas.height);ctx.drawImage(overlay,0,0,canvas.width,canvas.height);
+    return canvas.toDataURL('image/jpeg',.94);
+  }finally{URL.revokeObjectURL(url);}
+}
+
 document.getElementById('makePhoto').addEventListener('click',async()=>{
   const prompt=document.getElementById('photoPrompt').value.trim(),button=document.getElementById('makePhoto'),status=document.getElementById('photoStatus'),result=document.getElementById('photoResult');
   if(!prompt){status.textContent='Спочатку напиши опис зображення.';return;}
   button.disabled=true;button.textContent='Створюю…';status.textContent='YOTA уточнює твій опис, а потім створює зображення. Це може зайняти трохи більше часу.';result.replaceChildren();
-  try{const response=await fetch(IMAGE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||('Помилка сервера: '+response.status));if(typeof data.image!=='string'||!data.image)throw new Error('Сервер не повернув зображення.');const mime=data.mimeType||'image/jpeg';const card=document.createElement('div');card.className='result';const img=document.createElement('img');img.alt='Зображення, створене YOTA';img.src='data:'+mime+';base64,'+data.image;const link=document.createElement('a');link.className='download';link.href=img.src;link.download=mime==='image/png'?'yota-image.png':'yota-image.jpg';link.textContent='Зберегти зображення';card.append(img,link);result.append(card);status.textContent='Готово! YOTA уточнила опис і створила зображення.';}
+  try{const response=await fetch(IMAGE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||('Помилка сервера: '+response.status));if(typeof data.image!=='string'||!data.image)throw new Error('Сервер не повернув зображення.');const mime=data.mimeType||'image/jpeg';const card=document.createElement('div');card.className='result';const img=document.createElement('img');img.alt='Зображення, створене YOTA';const original='data:'+mime+';base64,'+data.image;img.src=await compositeEquipment(original,prompt);const link=document.createElement('a');link.className='download';link.href=img.src;link.download='yota-image.jpg';link.textContent='Зберегти зображення';card.append(img,link);result.append(card);status.textContent='Готово! YOTA створила фон і додала спортивне обладнання.';}
   catch(error){status.textContent='Не вдалося створити зображення: '+(error.message||'невідома помилка');}
   finally{button.disabled=false;button.textContent='Створити зображення';}
 });
