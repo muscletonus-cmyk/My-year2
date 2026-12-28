@@ -66,7 +66,7 @@ document.getElementById('chat').addEventListener('submit',async e=>{
       let boundary;
       while((boundary=buffer.indexOf('\n\n'))!==-1){
         const event=buffer.slice(0,boundary);buffer=buffer.slice(boundary+2);
-        for(const line of event.split('\\n')){
+        for(const line of event.split('\n')){
           if(!line.startsWith('data:'))continue;
           const raw=line.slice(5).trim();
           if(!raw||raw==='[DONE]')continue;
