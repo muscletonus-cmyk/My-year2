@@ -36,6 +36,12 @@ export default {
 
     const pathname = new URL(request.url).pathname;
 
+    // Fail closed: do not call any AI model until zero-cost billing is verified.
+    const AI_BILLING_DISABLED = true;
+    if (AI_BILLING_DISABLED && (pathname === "/api/chat" || pathname === "/api/image")) {
+      return json({ error: "AI generation is paused to prevent any possible model charges. No AI model was called." }, 503);
+    }
+
     if (pathname === "/api/image") {
       if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
       if (!env.AI) return json({ error: "AI binding is not configured on this Worker." }, 503);
