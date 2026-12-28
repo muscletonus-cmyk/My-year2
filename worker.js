@@ -98,6 +98,15 @@ export default {
           imagePrompt += " IMPORTANT REQUIRED EQUIPMENT — include every item below clearly; do not omit, merge, substitute, or hide any item: " + requiredEquipment.join(" ");
         }
 
+        // For a sports-ground request, generate a clean winter background only.
+        // The exact exercise equipment is composited deterministically in the app,
+        // because text-to-image models often omit or distort bars.
+        const wantsPullup = /турнік|турника|турніку|pull[- ]?up bar/i.test(prompt);
+        const wantsDipBars = /брус|parallel bars|dip bars/i.test(prompt);
+        if (wantsPullup || wantsDipBars) {
+          imagePrompt = "Photorealistic empty outdoor public exercise area in winter, wide clear snow-covered flat ground in the foreground, soft overcast winter daylight, snow-covered trees in the distant background, realistic natural environment, eye-level wide shot, no people, absolutely no exercise equipment, no gym apparatus, no bars, no rails, no benches, no buildings, no roads, uncluttered open foreground. This is a clean background plate; all sports equipment will be added separately.";
+        }
+
         const generated = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", {
           prompt: imagePrompt,
           steps: 8
