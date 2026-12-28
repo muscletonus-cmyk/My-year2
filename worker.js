@@ -76,13 +76,20 @@ export default {
       const stream = await env.AI.run(MODEL, { messages, stream: true });
       console.log("YOTA: AI stream initialized in", Date.now() - requestStartedAt, "ms");
       let firstChunkLogged = false;
+      let chunkCount = 0;
+      let byteCount = 0;
       const measuredStream = stream.pipeThrough(new TransformStream({
         transform(chunk, controller) {
+          chunkCount++;
+          if (chunk && typeof chunk.byteLength === "number") byteCount += chunk.byteLength;
           if (!firstChunkLogged) {
             firstChunkLogged = true;
             console.log("YOTA: first model chunk after", Date.now() - requestStartedAt, "ms");
           }
           controller.enqueue(chunk);
+        },
+        flush() {
+          console.log("YOTA: stream completed in", Date.now() - requestStartedAt, "ms; chunks", chunkCount, "bytes", byteCount);
         }
       }));
       return new Response(measuredStream, {
