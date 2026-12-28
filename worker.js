@@ -98,14 +98,19 @@ export default {
           imagePrompt += " IMPORTANT REQUIRED EQUIPMENT — include every item below clearly; do not omit, merge, substitute, or hide any item: " + requiredEquipment.join(" ");
         }
 
-        // For a sports-ground request, generate a clean winter background only.
-        // The exact exercise equipment is composited deterministically in the app,
-        // because text-to-image models often omit or distort bars.
-        const wantsPullup = /турнік|турника|турніку|pull[- ]?up bar/i.test(prompt);
-        const wantsDipBars = /брус|parallel bars|dip bars/i.test(prompt);
-        const wantsSportsArea = /спортивн\w* майданчик\w*|спортмайданчик|exercise area|outdoor gym/i.test(prompt);
-        if (wantsPullup || wantsDipBars || wantsSportsArea) {
-          imagePrompt = "Photorealistic empty outdoor public exercise area in winter, wide clear snow-covered flat ground in the foreground, soft overcast winter daylight, snow-covered trees in the distant background, realistic natural environment, eye-level wide shot, no people, absolutely no exercise equipment, no gym apparatus, no bars, no rails, no benches, no buildings, no roads, uncluttered open foreground. This is a clean background plate; all sports equipment will be added separately.";
+        // Do not replace the user's scene with a blank background plate.
+        // Ask FLUX to render the complete requested scene and equipment itself.
+        const wantsSportsEquipment = /турнік|турника|турніку|pull[- ]?up bar|брус|parallel bars|dip bars|спортивн\\w* майданчик\\w*|спортмайданчик|exercise area|outdoor gym/i.test(prompt);
+        if (wantsSportsEquipment) {
+          imagePrompt = "Create the COMPLETE photorealistic scene described by the user. " +
+            "If an outdoor sports ground or exercise area is requested, show a real outdoor calisthenics park in winter, not a football field. " +
+            "Include clearly visible, full-size, physically realistic galvanized steel exercise equipment integrated naturally into the snow-covered ground. " +
+            "A pull-up bar is one horizontal straight steel crossbar connecting the tops of exactly two vertical steel posts, both posts visible and anchored in the ground. " +
+            "Parallel dip bars are a SEPARATE apparatus: exactly two long straight horizontal steel rails side by side, parallel, at equal height and shoulder-width apart, each rail supported by sturdy legs, with all legs visible. " +
+            "Keep the pull-up bar and dip bars separate, correctly proportioned, structurally plausible, and unobstructed. " +
+            "Render all requested equipment as realistic three-dimensional metal objects with perspective, natural winter lighting, contact shadows, and snow around their bases. " +
+            "Do not draw, sketch, outline, or use cartoon/illustration style. Do not add benches unless requested. " +
+            "User's original request: " + prompt;
         }
 
         const generated = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", {
