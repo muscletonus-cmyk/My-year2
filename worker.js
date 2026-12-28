@@ -73,9 +73,18 @@ export default {
 
     try {
       const requestStartedAt = Date.now();
-      const result = await env.AI.run(MODEL, { messages, stream: false, max_tokens: 512 });
+      const result = await env.AI.run(MODEL, {
+        messages,
+        stream: false,
+        max_tokens: 512,
+        chat_template_kwargs: { enable_thinking: false }
+      });
+      const messageContent = result?.choices?.[0]?.message?.content;
       const answer = typeof result?.response === "string" ? result.response :
-        (typeof result?.choices?.[0]?.message?.content === "string" ? result.choices[0].message.content : "");
+        (typeof messageContent === "string" ? messageContent :
+          (Array.isArray(messageContent) ? messageContent
+            .filter(part => part && part.type === "text" && typeof part.text === "string")
+            .map(part => part.text).join("\\n") : ""));
       console.log("YOTA: non-stream response in", Date.now() - requestStartedAt, "ms; text length", answer.length);
       if (!answer.trim()) {
         const resultKeys = result && typeof result === "object" ? Object.keys(result) : [];
