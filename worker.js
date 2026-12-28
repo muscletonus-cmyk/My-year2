@@ -34,7 +34,43 @@ export default {
       });
     }
 
-    if (new URL(request.url).pathname !== "/api/chat") {
+    const pathname = new URL(request.url).pathname;
+
+    if (pathname === "/api/image") {
+      if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
+      if (!env.AI) return json({ error: "AI binding is not configured on this Worker." }, 503);
+
+      let imageBody;
+      try {
+        const raw = await request.text();
+        if (raw.length > 5000) return json({ error: "Опис зображення завеликий." }, 413);
+        imageBody = JSON.parse(raw);
+      } catch {
+        return json({ error: "Некоректний формат запиту." }, 400);
+      }
+
+      const prompt = typeof imageBody.prompt === "string" ? imageBody.prompt.trim() : "";
+      if (!prompt || prompt.length > 1500) {
+        return json({ error: "Напиши опис зображення до 1500 символів." }, 400);
+      }
+
+      try {
+        const startedAt = Date.now();
+        const generated = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", {
+          prompt,
+          steps: 8
+        });
+        const image = typeof generated?.image === "string" ? generated.image : "";
+        console.log("YOTA: image generation in", Date.now() - startedAt, "ms; image length", image.length);
+        if (!image) return json({ error: "Модель зображень не повернула файл." }, 502);
+        return json({ image, mimeType: "image/png" });
+      } catch (error) {
+        console.error("YOTA: image generation failed", error?.name || "Error", error?.message || String(error));
+        return json({ error: "Не вдалося створити зображення.", diagnostic: error?.message || String(error) }, 502);
+      }
+    }
+
+    if (pathname !== "/api/chat") {
       return json({ error: "Not found" }, 404);
     }
     if (request.method !== "POST") {
