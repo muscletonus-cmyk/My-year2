@@ -34,3 +34,5 @@ POST `/api/chat`:
 ```json
 {"reply":"Привіт! Чим можу допомогти?"}
 ```
+
+Підключення Cloudflare Workers до GitHub активовано.
