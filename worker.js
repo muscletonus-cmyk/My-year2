@@ -72,8 +72,20 @@ export default {
     ];
 
     try {
+      const requestStartedAt = Date.now();
       const stream = await env.AI.run(MODEL, { messages, stream: true });
-      return new Response(stream, {
+      console.log("YOTA: AI stream initialized in", Date.now() - requestStartedAt, "ms");
+      let firstChunkLogged = false;
+      const measuredStream = stream.pipeThrough(new TransformStream({
+        transform(chunk, controller) {
+          if (!firstChunkLogged) {
+            firstChunkLogged = true;
+            console.log("YOTA: first model chunk after", Date.now() - requestStartedAt, "ms");
+          }
+          controller.enqueue(chunk);
+        }
+      }));
+      return new Response(measuredStream, {
         status: 200,
         headers: {
           "Content-Type": "text/event-stream; charset=utf-8",
