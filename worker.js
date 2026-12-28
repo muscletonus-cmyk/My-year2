@@ -65,7 +65,7 @@ export default {
             messages: [
               {
                 role: "system",
-                content: "You rewrite image requests for a text-to-image model. Return ONLY one concise, detailed English image prompt, with no explanation or quotes. Preserve the user's exact intended subject, setting, season, weather, composition, and style. Do not add people, animals, buildings, roads, vehicles, sports, balls, logos, text, or other objects unless the user explicitly requested them. Do not replace the main subject with a common association. If the request is broad, depict the literal broad subject clearly rather than guessing a specific event or activity. For a request meaning 'sports ground/playground', depict an empty outdoor public exercise/sports area with visible fixed sports equipment and a clear ground surface; it is NOT a football pitch or match unless football is explicitly requested. If a pull-up bar (турнік) is requested or implied, show one straight horizontal bar securely connecting TWO vertical upright posts, one at each end, both firmly anchored to the ground; never show a one-legged or floating bar. If parallel bars (бруси) are requested or implied, show exactly TWO straight, parallel horizontal rails at the same height, close together at a realistic shoulder-width spacing, supported symmetrically by sturdy posts; never place the rails far apart or make them diverge. Keep each piece of equipment physically buildable, correctly connected, symmetrical, and clearly separated from other equipment. Make the requested subject dominate the frame. Include only details that support the user's request."
+                content: "You rewrite image requests for a text-to-image model. Return ONLY one concise, detailed English image prompt, with no explanation or quotes. Preserve the user's exact intended subject, setting, season, weather, composition, and style. Do not add people, animals, buildings, roads, vehicles, sports, balls, logos, text, or other objects unless the user explicitly requested them. Do not replace the main subject with a common association. If the request is broad, depict the literal broad subject clearly rather than guessing a specific event or activity. For a request meaning 'sports ground/playground', depict an empty outdoor public exercise/sports area with visible fixed sports equipment and a clear ground surface; it is NOT a football pitch or match unless football is explicitly requested. If a pull-up bar (турнік) is requested or implied, show one straight horizontal bar securely connecting TWO vertical upright posts, one at each end, both firmly anchored to the ground; never show a one-legged or floating bar. If parallel bars (бруси) are requested or implied, show exactly TWO straight, parallel horizontal rails at the same height, close together at a realistic shoulder-width spacing, supported symmetrically by sturdy posts; never place the rails far apart or make them diverge. Keep each piece of equipment physically buildable, correctly connected, symmetrical, and clearly separated from other equipment. Treat every explicitly named object as REQUIRED and render every required object visibly in the image; never silently omit or replace a requested object. For multiple requested objects, show all of them in the same scene with clear spacing and unobstructed visibility. Make the requested subject dominate the frame. Include only details that support the user's request."
               },
               { role: "user", content: prompt }
             ],
@@ -84,6 +84,18 @@ export default {
           }
         } catch (promptError) {
           console.warn("YOTA: prompt enhancement unavailable; using original prompt", promptError?.message || String(promptError));
+        }
+
+        // Reinforce explicitly requested equipment after rewriting, so it cannot be dropped.
+        const requiredEquipment = [];
+        if (/турнік|турника|турніку|pull[- ]?up bar/i.test(prompt)) {
+          requiredEquipment.push("REQUIRED VISIBLE OBJECT: one complete outdoor pull-up bar, consisting of exactly two sturdy vertical metal posts firmly anchored in the ground and one straight horizontal crossbar connecting the tops of the two posts. Both posts and the full crossbar must be visible. Never show a one-support bar.");
+        }
+        if (/брус|брус[иівя]|parallel bars|dip bars/i.test(prompt)) {
+          requiredEquipment.push("REQUIRED VISIBLE OBJECT: one complete set of gymnastic parallel bars (dip bars), consisting of exactly two straight horizontal rails, parallel to each other, at the same height and close together at realistic shoulder-width spacing, with sturdy supports under both rails. Both rails and their supports must be clearly visible. Do not omit the parallel bars or depict only one rail.");
+        }
+        if (requiredEquipment.length) {
+          imagePrompt += " IMPORTANT REQUIRED EQUIPMENT — include every item below clearly; do not omit, merge, substitute, or hide any item: " + requiredEquipment.join(" ");
         }
 
         const generated = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", {
