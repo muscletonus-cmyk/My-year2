@@ -59,28 +59,45 @@ document.getElementById('chat').addEventListener('submit',async e=>{
     if(!response.body)throw new Error('Браузер не підтримує потокову відповідь.');
     const reader=response.body.getReader(),decoder=new TextDecoder();
     let buffer='',answer='';
-    while(true){
-      const {value,done}=await reader.read();
-      if(done)break;
-      buffer=(buffer+decoder.decode(value,{stream:true})).replace(/\r\n/g,'\n');
-      let boundary;
-      while((boundary=buffer.indexOf('\n\n'))!==-1){
-        const event=buffer.slice(0,boundary);buffer=buffer.slice(boundary+2);
-        for(const line of event.split('\n')){
-          if(!line.startsWith('data:'))continue;
-          const raw=line.slice(5).trim();
-          if(!raw||raw==='[DONE]')continue;
-          try{
-            const part=JSON.parse(raw);
-            const piece=typeof part.response==='string'?part.response:
-              (typeof part.choices?.[0]?.delta?.content==='string'?part.choices[0].delta.content:'');
-            if(piece){answer+=piece;pending.textContent=answer;}
-          }catch(e){}
+    function readEvent(event){
+      for(const line of event.split('\n')){
+        if(!line.startsWith('data:'))continue;
+        const raw=line.slice(5).trim();
+        if(!raw||raw==='[DONE]')continue;
+        try{
+          const part=JSON.parse(raw);
+          const candidates=[
+            part.response,
+            part.response?.response,
+            part.choices?.[0]?.delta?.content,
+            part.choices?.[0]?.message?.content,
+            part.delta,
+            part.text
+          ];
+          const piece=candidates.find(value=>typeof value==='string')||'';
+          if(piece){answer+=piece;pending.textContent=answer;}
+          if(part.error)throw new Error(typeof part.error==='string'?part.error:JSON.stringify(part.error));
+        }catch(parseError){
+          if(parseError instanceof SyntaxError)continue;
+          throw parseError;
         }
       }
     }
+    while(true){
+      const {value,done}=await reader.read();
+      if(done)break;
+      buffer+=decoder.decode(value,{stream:true});
+      buffer=buffer.replace(/\r\n/g,'\n');
+      let boundary;
+      while((boundary=buffer.indexOf('\n\n'))!==-1){
+        readEvent(buffer.slice(0,boundary));
+        buffer=buffer.slice(boundary+2);
+      }
+    }
+    buffer+=decoder.decode();
+    if(buffer.trim())readEvent(buffer);
     answer=answer.trim();
-    if(!answer)throw new Error('Модель не повернула текст відповіді.');
+    if(!answer)throw new Error('Потік завершився без тексту. Перевіримо формат відповіді моделі.');
     history.push({role:'assistant',text:answer});save();
   }catch(error){
     history.push({role:'assistant',text:'Не вдалося отримати відповідь: '+(error.message||'невідома помилка')});save();
