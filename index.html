@@ -70,6 +70,13 @@ footer{text-align:center;color:#7186a1;font-size:11px;padding:8px 0 18px}
 </section>
 <section class="screen" id="game">
 <div class="topline"><div><h1>Ігрове поле</h1><div class="turn" id="turn"></div></div><div class="stats" id="stats"></div></div>
+<div class="card" id="onlineLobby" style="display:none">
+<strong id="lobbyTitle">Кімната очікування</strong>
+<p id="lobbyCode" style="margin:7px 0 10px"></p>
+<div id="lobbyPlayers" class="player-fields"></div>
+<div class="notice" id="lobbyStatus">Очікуємо на спортсменів…</div>
+<button type="button" class="primary" id="onlineStart" style="display:none">СТАРТ</button>
+</div>
 <div class="board" id="board" aria-label="Ігрове поле 6 на 12"></div>
 <div class="turnNotice" id="turnNotice" hidden><div class="turnNoticeCard"><div class="turnNoticeLabel">НАСТУПНИЙ ХІД</div><div class="turnNoticeNumber" id="turnNoticeNumber">СПОРТСМЕН №1</div><div class="turnNoticeName" id="turnNoticeName"></div></div></div>
 <div class="legend"><span><i class="dot"></i>Закрита</span><span><i class="dot done"></i>Відкрита</span><span><i class="dot used"></i>Використана</span></div>
@@ -291,7 +298,7 @@ $('backFromRecords').addEventListener('click',()=>showScreen('setup'));
 $('saveRecordProfile').addEventListener('click',saveRecordProfile);
 
 function update(){ $('turn').textContent='Хід: '+players[current];$('stats').textContent='Відкрито '+used.size+' / '+tasks.length+' · Виконано завдань '+completed+' · Пропущено '+skipped;renderHistory()}
-function isMyTurn(){return !onlineMode||(window.currentRoom?.players?.[current]?.id===clientPlayerId)}function buildBoard(){const board=$('board');const size=tasks.length||boardSize;board.className='board level-'+size;board.setAttribute('aria-label','Ігрове поле на '+size+' квадратів');board.replaceChildren();const palette=size===50?{bg:'linear-gradient(145deg,#24513d,#17382f)',border:'#477d66'}:size===100?{bg:'linear-gradient(145deg,#25496e,#193653)',border:'#4779ad'}:{bg:'linear-gradient(145deg,#693b42,#47252d)',border:'#a85b65'};for(let i=0;i<tasks.length;i++){const btn=document.createElement('button');btn.className='tile'+(used.has(i)?' used':'');if(!used.has(i)){btn.style.background=palette.bg;btn.style.borderColor=palette.border;}btn.textContent=used.has(i)?'✓':String(i+1);btn.disabled=used.has(i)||activeTile!==null||turnLocked||(onlineMode&&!isMyTurn());btn.setAttribute('aria-label','Клітинка '+(i+1)+(used.has(i)?', використана':', закрита'));btn.addEventListener('click',()=>reveal(i));board.append(btn)}}
+function isMyTurn(){return !onlineMode||(window.currentRoom?.players?.[current]?.id===clientPlayerId)}function buildBoard(){const board=$('board');const size=tasks.length||boardSize;const total=tasks.length||boardSize;board.className='board level-'+size;board.setAttribute('aria-label','Ігрове поле на '+size+' квадратів');board.replaceChildren();const palette=size===50?{bg:'linear-gradient(145deg,#24513d,#17382f)',border:'#477d66'}:size===100?{bg:'linear-gradient(145deg,#25496e,#193653)',border:'#4779ad'}:{bg:'linear-gradient(145deg,#693b42,#47252d)',border:'#a85b65'};for(let i=0;i<total;i++){const btn=document.createElement('button');btn.className='tile'+(used.has(i)?' used':'');if(!used.has(i)){btn.style.background=palette.bg;btn.style.borderColor=palette.border;}btn.textContent=used.has(i)?'✓':String(i+1);btn.disabled=!tasks.length||used.has(i)||activeTile!==null||turnLocked||(onlineMode&&(!window.currentRoom?.game||!isMyTurn()));btn.setAttribute('aria-label','Клітинка '+(i+1)+(used.has(i)?', використана':', закрита'));btn.addEventListener('click',()=>reveal(i));board.append(btn)}}
 function announceTurn(){clearTimeout(turnTimer);turnLocked=true;$('turnNoticeNumber').textContent='СПОРТСМЕН №'+(current+1);$('turnNoticeName').textContent=players[current]||'';$('turnNotice').hidden=false;buildBoard();turnTimer=setTimeout(()=>{$('turnNotice').hidden=true;turnLocked=false;buildBoard()},2000)}
 function reveal(i){if(turnLocked||activeTile!==null||used.has(i)||(onlineMode&&!isMyTurn()))return;activeTile=i;const task=tasks[i];$('taskText').innerHTML=task.html;$('taskPlayer').textContent=players[current]+' — твій хід';$('taskHint').textContent='Після виконання натисни кнопку. Якщо потрібна перерва — можна пропустити.';$('taskOverlay').hidden=false;buildBoard();syncOnline()}
 function renderHistory(){
@@ -326,17 +333,17 @@ function renderHistory(){
  gameHistory.slice().reverse().forEach(item=>{const li=document.createElement('li');li.textContent=item;list.append(li);});
 }
 function finish(done){if(activeTile===null||(onlineMode&&!isMyTurn()))return;const task=tasks[activeTile],player=players[current];recordProfileActivity(player,task,done);used.add(activeTile);if(done){completed++;playerDone[current]+=task.parts.length;for(const part of task.parts){const m=part.match(/—\s*(\d+)/);if(m){if(/секунд|сек/.test(part))playerSeconds[current]+=Number(m[1]);else playerReps[current]+=Number(m[1]);}}gameHistory.push(player+': '+task.parts.join(' + ')+' — виконано')}else{skipped++;gameHistory.push(player+': '+task.parts.join(' + ')+' — пропущено')}activeTile=null;$('taskOverlay').hidden=true;current=(current+1)%players.length;buildBoard();update();if(used.size===tasks.length){$('turn').textContent='Гру завершено';syncOnline();return}announceTurn();syncOnline()}
-function startGame(){sessionParticipants=new Set();players=onlineMode?(window.currentRoom?.players||[]).map(p=>p.name):[...names.querySelectorAll('input')].map((x,i)=>x.value.trim()||'Спортсмен '+(i+1));boardSize=Number($('level').value)||50;tasks=makeTasks(boardSize);used=new Set();current=0;activeTile=null;completed=0;skipped=0;playerDone=players.map(()=>0);playerReps=players.map(()=>0);playerSeconds=players.map(()=>0);gameHistory=[];$('taskOverlay').hidden=true;buildBoard();update();showScreen('game');announceTurn();syncOnline()}$('start').addEventListener('click',(event)=>{event.preventDefault();try{if(selectedMode==='offline'){onlineMode=false;roomHost=false;window.currentRoom=null;}else if(onlineMode&&!roomHost){$('roomStatus').textContent='Лише творець кімнати може почати гру.';return;}if(!count.value||!$('level').value)throw new Error('Обери кількість спортсменів і рівень складності.');startGame();if(!$('game').classList.contains('active'))throw new Error('Не вдалося відкрити ігрове поле.');}catch(error){console.error('YOTA SPORT start error:',error);alert('Не вдалося створити гру: '+(error?.message||'невідома помилка'));}});function gameSnapshot(){return {boardSize:tasks.length,players,tasks,used:[...used],current,activeTile,completed,skipped,playerDone,playerReps,playerSeconds,gameHistory}}
+function startGame(){sessionParticipants=new Set();players=onlineMode?(window.currentRoom?.players||[]).map(p=>p.name):[...names.querySelectorAll('input')].map((x,i)=>x.value.trim()||'Спортсмен '+(i+1));boardSize=onlineMode?(window.currentRoom?.boardSize||boardSize):(Number($('level').value)||50);tasks=makeTasks(boardSize);used=new Set();current=0;activeTile=null;completed=0;skipped=0;playerDone=players.map(()=>0);playerReps=players.map(()=>0);playerSeconds=players.map(()=>0);gameHistory=[];$('taskOverlay').hidden=true;buildBoard();update();showScreen('game');announceTurn()}$('start').addEventListener('click',(event)=>{event.preventDefault();try{if(selectedMode==='offline'){onlineMode=false;roomHost=false;window.currentRoom=null;}else if(onlineMode&&!roomHost){$('roomStatus').textContent='Лише творець кімнати може почати гру.';return;}if(!count.value||!$('level').value)throw new Error('Обери кількість спортсменів і рівень складності.');startGame();if(!$('game').classList.contains('active'))throw new Error('Не вдалося відкрити ігрове поле.');}catch(error){console.error('YOTA SPORT start error:',error);alert('Не вдалося створити гру: '+(error?.message||'невідома помилка'));}});function gameSnapshot(){return {boardSize:tasks.length,players,tasks,used:[...used],current,activeTile,completed,skipped,playerDone,playerReps,playerSeconds,gameHistory}}
 function syncOnline(){if(onlineMode&&!applyingRemote&&roomSocket?.readyState===1)roomSocket.send(JSON.stringify({type:'state',state:gameSnapshot()}))}
 function applySnapshot(s){if(!s||!Array.isArray(s.players)||!Array.isArray(s.tasks))return;applyingRemote=true;players=s.players;tasks=s.tasks;boardSize=s.boardSize||s.tasks.length;used=new Set(s.used||[]);current=s.current||0;activeTile=s.activeTile??null;completed=s.completed||0;skipped=s.skipped||0;playerDone=s.playerDone||players.map(()=>0);playerReps=s.playerReps||players.map(()=>0);playerSeconds=s.playerSeconds||players.map(()=>0);gameHistory=s.gameHistory||[];buildBoard();update();if(activeTile!==null){$('taskText').innerHTML=tasks[activeTile]?.html||'Завдання';$('taskPlayer').textContent=players[current]+' — твій хід';$('taskOverlay').hidden=false}else $('taskOverlay').hidden=true;$('complete').disabled=!isMyTurn();$('skip').disabled=!isMyTurn();$('turn').textContent=isMyTurn()?'Твій хід: '+players[current]:'Хід іншого учасника';applyingRemote=false}
-function connectRoom(code,mode,name){
+function connectRoom(code,mode,name,level){
  if(roomSocket) roomSocket.close();
  roomCode=code;
  onlineMode=true;
  $('roomStatus').textContent='Підключення до кімнати '+code+'…';
  const socket=new WebSocket('wss://yota-ai.muscle-tonus.workers.dev/api/room?code='+encodeURIComponent(code));
  roomSocket=socket;
- socket.addEventListener('open',()=>socket.send(JSON.stringify({type:mode,name})));
+ socket.addEventListener('open',()=>socket.send(JSON.stringify({type:mode,name,boardSize:level||undefined})));
  socket.addEventListener('message',event=>{
   let msg;
   try{msg=JSON.parse(event.data)}catch{return}
@@ -352,27 +359,15 @@ function connectRoom(code,mode,name){
   }
   if(msg.type==='room'){
    window.currentRoom=msg.room;
-   roomHost=!!msg.room?.players?.[0]&&msg.room.players[0].id===clientPlayerId;
-   $('roomStatus').textContent='Кімната '+roomCode+' · '+(msg.room?.players||[]).map(p=>p.name).join(', ')+(roomHost?' · ти створив кімнату':'');
+   roomHost=msg.room?.hostId===clientPlayerId;
+   $('roomStatus').textContent='Кімната '+roomCode+' · учасників: '+(msg.room?.players||[]).length;
    if(msg.room?.game){
-    showScreen('game');
+    $('onlineLobby').style.display='none';
+    $('onlineStart').style.display='none';
+    if(!$('game').classList.contains('active'))showScreen('game');
     applySnapshot(msg.room.game);
-   }else if(roomHost){
-    if($('game').classList.contains('active')){
-     players=(msg.room?.players||[]).map(p=>p.name);
-     if(players.length){
-      playerDone=players.map((_,i)=>playerDone[i]||0);
-      playerReps=players.map((_,i)=>playerReps[i]||0);
-      playerSeconds=players.map((_,i)=>playerSeconds[i]||0);
-      current=Math.min(current,players.length-1);
-      update();
-      syncOnline();
-     }
-    }else{
-     startGame();
-    }
    }else{
-    $('start').style.display='none';
+    renderLobby(msg.room);
    }
   }
  });
@@ -386,10 +381,40 @@ function connectRoom(code,mode,name){
 function validRoomCode(code){return /^\d{5}$/.test(code)}
 $('shareRoom').addEventListener('click',async()=>{if(!roomCode){$('roomStatus').textContent='Спочатку створи або відкрий кімнату.';return}const invite=location.origin+location.pathname+'?room='+roomCode;try{await navigator.clipboard.writeText(invite);$('roomStatus').textContent='Посилання скопійовано: '+invite}catch{$('roomStatus').textContent='Скопіюй це посилання вручну: '+invite}});
 
-$('createRoom').addEventListener('click',()=>{const code=$('roomCode').value.trim();if(!validRoomCode(code)){$('roomStatus').textContent='Введи будь-які 5 цифр для створення кімнати.';return}const name=$('onlineName').value.trim()||'Спортсмен 1';onlineMode=true;clientPlayerId='local-host';roomHost=true;window.currentRoom={players:[{id:clientPlayerId,name}],game:null};startGame();$('roomStatus').textContent='Ігрове поле відкрите. Підключаємо кімнату '+code+'…';connectRoom(code,'create',name)});
-$('joinRoom').addEventListener('click',()=>{const code=$('roomCode').value.trim().toUpperCase();if(!validRoomCode(code)){$('roomStatus').textContent='Введи код кімнати з 5 цифр.';return}connectRoom(code,'join',$('onlineName').value.trim()||'Спортсмен')});
-const inviteCode=new URLSearchParams(location.search).get('room');if(inviteCode){$('roomCode').value=inviteCode.toUpperCase();$('roomStatus').textContent='Введи ім’я та натисни «Приєднатися до кімнати».'}
+function renderLobby(room){
+ const lobby=$('onlineLobby');lobby.style.display='';
+ $('lobbyCode').textContent='Код кімнати: '+roomCode+' · Поділися ним з іншими спортсменами.';
+ const list=$('lobbyPlayers');list.replaceChildren();
+ (room.players||[]).forEach((p,i)=>{const row=document.createElement('div');row.className='playerStat';row.textContent=(i+1)+'. '+p.name+(p.id===room.hostId?' · творець':'');list.append(row)});
+ $('lobbyStatus').textContent=room.game?'Гра триває. Усі телефони синхронізовані.':'Очікуємо на інших спортсменів. Коли всі приєднаються, творець кімнати натисне «СТАРТ».';
+ $('onlineStart').style.display=roomHost&&!room.game?'':'none';
+ $('onlineStart').disabled=(room.players||[]).length<1;
+ boardSize=room.boardSize||boardSize;
+ if(!room.game){tasks=[];used=new Set();activeTile=null;players=(room.players||[]).map(p=>p.name);buildBoard();$('turn').textContent='Очікуємо на старт';$('stats').textContent='Учасників: '+players.length;showScreen('game')}
+}
+function beginOnlineGame(){
+ if(!roomHost||!roomSocket||roomSocket.readyState!==1||!window.currentRoom||window.currentRoom.game)return;
+ players=(window.currentRoom.players||[]).map(p=>p.name);
+ if(!players.length)return;
+ startGame();
+ roomSocket.send(JSON.stringify({type:'start',state:gameSnapshot()}));
+}
+$('onlineStart').addEventListener('click',beginOnlineGame);
+$('createRoom').addEventListener('click',()=>{
+ const code=$('roomCode').value.trim(),name=$('onlineName').value.trim();
+ if(!name){$('roomStatus').textContent='Спочатку введи своє ім’я.';return}
+ if(!validRoomCode(code)){$('roomStatus').textContent='Введи будь-які 5 цифр для створення кімнати.';return}
+ boardSize=Number($('level').value)||50;
+ connectRoom(code,'create',name,boardSize);
+});
+$('joinRoom').addEventListener('click',()=>{
+ const code=$('roomCode').value.trim(),name=$('onlineName').value.trim();
+ if(!name){$('roomStatus').textContent='Спочатку введи своє ім’я.';return}
+ if(!validRoomCode(code)){$('roomStatus').textContent='Введи код кімнати з 5 цифр.';return}
+ connectRoom(code,'join',name);
+});
+const inviteCode=new URLSearchParams(location.search).get('room');if(inviteCode){$('roomCode').value=inviteCode;$('roomStatus').textContent='Введи ім’я та натисни «Приєднатися до кімнати».'}
 $('complete').addEventListener('click',()=>finish(true));$('skip').addEventListener('click',()=>finish(false));
-$('restart').addEventListener('click',()=>{if(confirm('Почати нову гру? Поточний прогрес буде скинуто.'))showScreen('setup')});
+$('restart').addEventListener('click',()=>{if(confirm('Почати нову гру? Поточний прогрес буде скинуто.')){if(roomSocket){roomSocket.close();roomSocket=null}onlineMode=false;roomHost=false;window.currentRoom=null;roomCode='';$('onlineLobby').style.display='none';showScreen('setup')}});
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 </script></body></html>
