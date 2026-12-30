@@ -127,18 +127,30 @@ const ADMIN_TOKEN_KEY='yotaSportAdminSessionV1';
 async function verifyAdminToken(token){
  try{const r=await fetch('https://yota-ai.muscle-tonus.workers.dev/api/admin/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token})});return r.ok&&(await r.json()).ok===true}catch{return false}
 }
-async function adminLogin(){
- const password=prompt('Введи пароль адміністратора:');
- if(password===null)return;
- try{
-  const r=await fetch('https://yota-ai.muscle-tonus.workers.dev/api/admin/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password})});
-  const data=await r.json();
-  if(!r.ok||!data.token){alert(data.error||'Не вдалося увійти. Перевір пароль і налаштування адміністратора.');return}
-  localStorage.setItem(ADMIN_TOKEN_KEY,data.token);
-  $('openAdmin').hidden=false;
-  history.replaceState({},'',location.pathname+location.search.replace(/[?&]admin-login=1/,'').replace(/^&/,'?'));
-  alert('Доступ адміністратора підтверджено.');
- }catch{alert('Немає зв’язку із сервером адміністратора.')}
+function adminLogin(){
+ if(document.getElementById('adminLoginPanel'))return;
+ const panel=document.createElement('div');
+ panel.id='adminLoginPanel';
+ panel.style.cssText='position:fixed;inset:0;z-index:9999;background:#07111fee;display:grid;place-items:center;padding:20px';
+ panel.innerHTML='<form id="adminLoginForm" style="width:min(100%,380px);background:#fff;color:#111;padding:22px;border-radius:18px;box-shadow:0 12px 40px #0008"><h2 style="margin:0 0 8px;color:#111">Administration</h2><p style="color:#444;margin:0 0 14px">Введи пароль адміністратора.</p><label for="adminPassword" style="color:#333">Пароль</label><input id="adminPassword" type="password" autocomplete="current-password" required style="background:#f7f7f7;color:#111;border:1px solid #bbb"><p id="adminLoginError" role="alert" style="color:#b42318;min-height:20px;margin:8px 0"></p><button type="submit" style="width:100%;background:#111;color:#fff">Увійти</button><button type="button" id="adminLoginCancel" style="width:100%;margin-top:8px;background:#e8e8e8;color:#111">Скасувати</button></form>';
+ document.body.appendChild(panel);
+ $('adminLoginCancel').addEventListener('click',()=>{panel.remove();history.replaceState({},'',location.pathname+location.hash)});
+ $('adminLoginForm').addEventListener('submit',async event=>{
+  event.preventDefault();
+  const password=$('adminPassword').value;
+  const submit=$('adminLoginForm').querySelector('button[type="submit"]');
+  submit.disabled=true;$('adminLoginError').textContent='Перевіряю пароль…';
+  try{
+   const r=await fetch('https://yota-ai.muscle-tonus.workers.dev/api/admin/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password})});
+   const data=await r.json();
+   if(!r.ok||!data.token){$('adminLoginError').textContent=data.error||'Не вдалося увійти.';submit.disabled=false;return}
+   localStorage.setItem(ADMIN_TOKEN_KEY,data.token);
+   $('openAdmin').hidden=false;
+   panel.remove();
+   history.replaceState({},'',location.pathname+location.hash);
+   alert('Доступ адміністратора підтверджено.');
+  }catch{$('adminLoginError').textContent='Немає зв’язку із сервером адміністратора.';submit.disabled=false}
+ });
 }
 async function initAdmin(){
  const token=localStorage.getItem(ADMIN_TOKEN_KEY);
