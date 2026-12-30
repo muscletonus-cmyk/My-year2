@@ -88,6 +88,7 @@ export default {
       return env.SOCIAL_HUB.get(id).fetch(request);
     }
     if(pathname==="/api/room") {
+      if(!allowRequest("room:"+clientKey,30,60*1000))return json({error:"Забагато спроб підключення до кімнат. Спробуй пізніше."},429);
       if(request.method!=="GET" && request.method!=="POST") return json({error:"Method not allowed"},405);
       const code=(url.searchParams.get("code")||"");
       if(!/^\d{5}$/.test(code)) return json({error:"Код кімнати має містити рівно 5 цифр."},400);
@@ -113,6 +114,7 @@ export class GameRoom {
   }
   async onMessage(ws, raw) {
     await this.load();
+    if(typeof raw!=="string"||raw.length>100000)return this.send(ws,{type:"error",message:"Повідомлення завелике або некоректне."});
     let msg; try { msg=JSON.parse(raw); } catch { return this.send(ws,{type:"error",message:"Некоректне повідомлення."}); }
     if(msg.type==="create" || msg.type==="join") {
       const name=String(msg.name||"").trim().slice(0,22);
