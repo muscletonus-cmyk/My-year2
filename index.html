@@ -106,12 +106,16 @@ function showScreen(id){document.querySelectorAll('.screen').forEach(x=>x.classL
 
 const PROFILE_STORAGE_KEY='yotaSportProfilesV1';
 const achievementDefs=[
-{id:'first',icon:'🏅',title:'Перший результат',description:'Виконати перше завдання.',goal:p=>p.completed>=1},
-{id:'ten',icon:'🔟',title:'Перші 10',description:'Виконати 10 завдань.',goal:p=>p.completed>=10},
-{id:'twentyfive',icon:'⭐',title:'Наполегливість',description:'Виконати 25 завдань.',goal:p=>p.completed>=25},
-{id:'fifty',icon:'🏆',title:'Пів сотні',description:'Виконати 50 завдань.',goal:p=>p.completed>=50},
-{id:'variety',icon:'🎯',title:'Різнобічний',description:'Спробувати всі 5 видів вправ.',goal:p=>p.exerciseTypes.length>=5},
-{id:'games',icon:'🎮',title:'У грі',description:'Взяти участь у 3 іграх.',goal:p=>p.games>=3}
+{id:'reps100',icon:'🥉',title:'Перші 100 повторень',description:'Набрати 100 повторень у будь-якому режимі.',goal:p=>p.reps>=100},
+{id:'reps500',icon:'🥈',title:'500 повторень',description:'Набрати 500 повторень у будь-якому режимі.',goal:p=>p.reps>=500},
+{id:'reps1000',icon:'🥇',title:'1 000 повторень',description:'Набрати 1 000 повторень у будь-якому режимі.',goal:p=>p.reps>=1000},
+{id:'reps5000',icon:'💎',title:'5 000 повторень',description:'Набрати 5 000 повторень у будь-якому режимі.',goal:p=>p.reps>=5000},
+{id:'reps10000',icon:'👑',title:'10 000 повторень',description:'Набрати 10 000 повторень у будь-якому режимі.',goal:p=>p.reps>=10000},
+{id:'tasks10',icon:'🎯',title:'Перші 10 завдань',description:'Виконати 10 завдань.',goal:p=>p.completed>=10},
+{id:'tasks50',icon:'⭐',title:'50 завдань',description:'Виконати 50 завдань.',goal:p=>p.completed>=50},
+{id:'tasks100',icon:'🏅',title:'100 завдань',description:'Виконати 100 завдань.',goal:p=>p.completed>=100},
+{id:'plank500',icon:'⏱️',title:'5 хвилин планки',description:'Набрати 500 секунд планки.',goal:p=>p.seconds>=500},
+{id:'games5',icon:'🔥',title:'П’ять ігор',description:'Взяти участь у 5 іграх.',goal:p=>p.games>=5}
 ];
 function readProfiles(){try{return JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY)||'{}')}catch{return {}}}
 function writeProfiles(data){try{localStorage.setItem(PROFILE_STORAGE_KEY,JSON.stringify(data))}catch(error){console.warn('Profile storage unavailable',error)}}
