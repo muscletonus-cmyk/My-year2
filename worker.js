@@ -44,15 +44,12 @@ export class GameRoom {
     if(!this.room) this.room=await this.state.storage.get("room")||null;
     if(request.headers.get("Upgrade")!=="websocket") return new Response("WebSocket required",{status:426});
     const pair=new WebSocketPair(), client=pair[0], server=pair[1];
-    server.accept();
-    const sockets=this.state.getWebSockets();
-    server.addEventListener("message",event=>this.onMessage(server,event.data));
-    server.addEventListener("close",()=>this.broadcast());
-    server.addEventListener("error",()=>this.broadcast());
+    this.state.acceptWebSocket(server);
     server.serializeAttachment({joined:false,playerId:null});
     return new Response(null,{status:101,webSocket:client});
   }
   async onMessage(ws, raw) {
+    if(!this.room) this.room=await this.state.storage.get("room")||null;
     let msg; try { msg=JSON.parse(raw); } catch { return this.send(ws,{type:"error",message:"Некоректне повідомлення."}); }
     if(msg.type==="create" || msg.type==="join") {
       const name=String(msg.name||"Гравець").trim().slice(0,22)||"Гравець";
