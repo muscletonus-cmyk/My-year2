@@ -100,12 +100,12 @@ function renderHistory(){
  const totals=players.map(p=>({p,reps:0,sets:0,seconds:0}));
  let allReps=0,allSeconds=0;
  for(const entry of gameHistory){
-  const match=String(entry).match(/^(.+?):\\s*(.*?)\\s*—\\s*(виконано|пропущено)$/);
+  const match=String(entry).match(/^(.+?):\s*(.*?)\s*—\s*(виконано|пропущено)$/);
   if(!match||match[3]!=='виконано')continue;
   const player=totals.find(x=>x.p===match[1]);if(!player)continue;
   const parts=match[2].split(' + ');
   for(const part of parts){
-   const amount=part.match(/—\\s*(\\d+)\\s*(разів|раз|секунд|сек|с)/i);
+   const amount=part.match(/—\s*(\d+)\s*(разів|раз|секунд|сек|с)/i);
    if(!amount)continue;
    const value=Number(amount[1]);
    if(/сек/i.test(amount[2])){player.seconds+=value;allSeconds+=value;}
