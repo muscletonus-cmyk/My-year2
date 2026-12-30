@@ -4,7 +4,7 @@ const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 async function makeAdminToken(secret, expires) {
   const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
   const sig=new Uint8Array(await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(String(expires))));
-  const encoded=btoa(String.fromCharCode(...sig)).replace(/\\+/g,"-").replace(/\\//g,"_").replace(/=+$/,"");
+  const encoded=Array.from(sig,b=>b.toString(16).padStart(2,"0")).join("");
   return String(expires)+"."+encoded;
 }
 async function validAdminToken(secret, token) {
