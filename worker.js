@@ -15,6 +15,10 @@ function allowRequest(key, limit, windowMs) {
   return true;
 }
 
+async function hashRecoveryToken(token) {
+  const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(token));
+  return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");
+}
 async function makeAdminToken(secret, expires) {
   const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
   const sig=new Uint8Array(await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(String(expires))));
@@ -164,6 +168,11 @@ export class SocialHub {
       let migrated=false;
       for(const user of Object.values(this.data.users||{})){
         if(Object.prototype.hasOwnProperty.call(user,"city")){delete user.city;migrated=true;}
+        if(typeof user.token==="string"){
+          user.tokenHash=await hashRecoveryToken(user.token);
+          delete user.token;
+          migrated=true;
+        }
       }
       if(migrated)await this.state.storage.put("social",this.data);
     }
@@ -179,15 +188,16 @@ export class SocialHub {
       })).sort((a,b)=>String(a.nickname).localeCompare(String(b.nickname)));
       return json({athletes});
     }
-    const me=Object.values(users).find(u=>u.token===token);
+    const suppliedTokenHash=token?await hashRecoveryToken(token):"";
+    const me=Object.values(users).find(u=>u.tokenHash===suppliedTokenHash);
     const pub=u=>({nickname:u.nickname,name:u.name,stats:u.stats||{}});
     if(action==="register"){
       const p=b.profile||{},nickname=String(p.nickname||"").toLowerCase(),key=String(b.recoveryCode||"");
-      if(!/^[a-z0-9_]{3,20}$/.test(nickname)||!key)return json({error:"Перевір нікнейм і код."},400);
-      const old=users[nickname];
-      if(old&&old.token!==key)return json({error:"Цей нікнейм уже зайнятий."},409);
+      if(!/^[a-z0-9_]{3,20}$/.test(nickname)||!/^[A-Fa-f0-9]{16,128}$/.test(key))return json({error:"Перевір нікнейм і код відновлення."},400);
+      const keyHash=await hashRecoveryToken(key),old=users[nickname];
+      if(old&&old.tokenHash!==keyHash)return json({error:"Цей нікнейм уже зайнятий."},409);
       users[nickname]={
-        nickname,name:String(p.name||"").slice(0,40),token:key,
+        nickname,name:String(p.name||"").slice(0,40),tokenHash:keyHash,
         adminVisible:p.adminVisible===true,stats:p.adminVisible===true?(old?.stats||p.stats||{}):{},
         records:p.adminVisible===true?(old?.records||{}):{},updatedAt:Date.now(),
         friends:old?.friends||[],requests:old?.requests||[]
@@ -197,7 +207,7 @@ export class SocialHub {
     }
     if(action==="restore"){
       const u=users[String(b.nickname||"").toLowerCase()];
-      if(!u||u.token!==token)return json({error:"Нікнейм або код відновлення не збігаються."},404);
+      if(!u||u.tokenHash!==suppliedTokenHash)return json({error:"Нікнейм або код відновлення не збігаються."},404);
       return json({ok:true,profile:pub(u)});
     }
     if(!me)return json({error:"Профіль не знайдено. Використай код відновлення."},401);
