@@ -301,7 +301,7 @@ function renderRecordFields(){
   current.className='recordCurrent';current.textContent=latest?'Останній результат: '+formatRecordValue(type,latest.value)+' '+type.unit+' · '+latest.date:'Ще не зафіксовано';
   info.append(title,unit,current);
   const control=document.createElement(latest?'div':'input');
-  if(latest){control.className='recordSavedValue';control.textContent=formatRecordValue(type,latest.value)+' '+type.unit;}
+  if(latest){control.className='recordSavedValue';control.textContent=formatRecordValue(type,latest.value);}
   else{control.type=type.time?'text':'number';control.min='1';control.step='1';control.inputMode=type.time?'numeric':'decimal';control.placeholder=type.time?'хв:сек':type.unit==='метрів'?'Метри':'Кількість';control.setAttribute('aria-label',type.name+' у '+type.unit);}
   const button=document.createElement('button');button.type='button';button.className=latest?'recordSave recordUpdate':'recordSave';button.textContent=latest?'Оновити':'Зберегти';
   let editing=!latest;
