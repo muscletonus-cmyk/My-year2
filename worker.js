@@ -1,6 +1,19 @@
 const ALLOWED_ORIGIN = "https://muscletonus-cmyk.github.io";
 const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 
+async function makeAdminToken(secret, expires) {
+  const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
+  const sig=new Uint8Array(await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(String(expires))));
+  const encoded=btoa(String.fromCharCode(...sig)).replace(/\\+/g,"-").replace(/\\//g,"_").replace(/=+$/,"");
+  return String(expires)+"."+encoded;
+}
+async function validAdminToken(secret, token) {
+  if(!secret||typeof token!=="string")return false;
+  const [rawExpiry,signature,...extra]=token.split(".");
+  const expires=Number(rawExpiry);
+  if(extra.length||!Number.isSafeInteger(expires)||expires<Date.now()||expires>Date.now()+13*60*60*1000)return false;
+  return token===await makeAdminToken(secret,expires);
+}
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: {
     "Content-Type":"application/json; charset=utf-8",
@@ -20,6 +33,20 @@ export default {
       "Access-Control-Allow-Origin":ALLOWED_ORIGIN,"Access-Control-Allow-Methods":"GET, POST, OPTIONS",
       "Access-Control-Allow-Headers":"Content-Type","Vary":"Origin"
     }});
+    if(pathname==="/api/admin/auth") {
+      if(request.method!=="POST")return json({error:"Method not allowed"},405);
+      if(!env.ADMIN_PASSWORD)return json({error:"Адміністратор ще не налаштований на сервері."},503);
+      let body;try{body=await request.json()}catch{return json({error:"Некоректний запит."},400)}
+      if(typeof body.password!=="string"||body.password!==env.ADMIN_PASSWORD)return json({error:"Неправильний пароль адміністратора."},401);
+      const expires=Date.now()+12*60*60*1000;
+      return json({ok:true,token:await makeAdminToken(env.ADMIN_PASSWORD,expires)});
+    }
+    if(pathname==="/api/admin/verify") {
+      if(request.method!=="POST")return json({error:"Method not allowed"},405);
+      if(!env.ADMIN_PASSWORD)return json({ok:false},503);
+      let body;try{body=await request.json()}catch{return json({ok:false},400)}
+      return json({ok:await validAdminToken(env.ADMIN_PASSWORD,body.token)});
+    }
     if(pathname==="/api/social") {if(request.method!=="POST")return json({error:"Method not allowed"},405);const id=env.SOCIAL_HUB.idFromName("global");return env.SOCIAL_HUB.get(id).fetch(request);}
     if(pathname==="/api/room") {
       if(request.method!=="GET" && request.method!=="POST") return json({error:"Method not allowed"},405);
