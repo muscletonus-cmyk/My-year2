@@ -17,7 +17,7 @@ main{padding:18px 0 28px}.screen{display:none}.screen.active{display:block}h1{fo
 label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}input,select{width:100%;padding:13px;border:1px solid #334963;border-radius:12px;background:#0d1726;color:var(--text);font:inherit}
 button{border:0;border-radius:12px;padding:13px 16px;background:linear-gradient(135deg,#389fff,#5969ed);color:#fff;font:700 15px inherit;font-weight:700;cursor:pointer}
 button:disabled{opacity:.45}.primary{width:100%;margin-top:16px}.secondary{background:#22344c}.quiet{background:#17263a;border:1px solid #344a66}
-.player-fields{display:grid;gap:8px}.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.modeSwitch{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}.modeSwitch button{width:100%}.player-fields{display:grid;gap:8px}.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .turn{font-size:14px;color:#b8d7ff}.stats{font-size:12px;color:var(--muted)}
 .board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:14px 0}
 .tile{aspect-ratio:1;min-width:0;padding:0;border:1px solid #385779;border-radius:9px;background:linear-gradient(145deg,#203b5b,#14263d);font-size:13px;color:#d8eaff;display:grid;place-items:center;box-shadow:inset 0 1px #ffffff12}
@@ -34,13 +34,14 @@ footer{text-align:center;color:#7186a1;font-size:11px;padding:8px 0 18px}
 <header><div class="logo">Y</div><div><div class="brand">YOTA SPORT</div><div class="sub">Спільне поле • спортивна гра</div></div></header>
 <main>
 <section class="screen active" id="setup">
-<h1>Спортивний виклик</h1><p>Оберіть учасників і відкривайте клітинки по черзі. Завдання приховані до натискання.</p>
+<h1>Спортивний виклик</h1><p>Спочатку обери режим гри. Його можна змінити до початку матчу.</p>
+<div class="modeSwitch"><button type="button" id="modeOffline" class="secondary">На одному телефоні</button><button type="button" id="modeOnline" class="quiet">Онлайн</button></div>
 <div class="card">
 <label for="count">Кількість учасників</label><select id="count"><option value="1">1 учасник</option><option value="2">2 учасники</option><option value="3">3 учасники</option><option value="4">4 учасники</option></select>
 <div id="names" class="player-fields"></div>
 <button class="primary" id="start">Створити ігрове поле</button>
 </div>
-<div class="card" id="onlineCard"><strong>Онлайн-гра з товаришем</strong><p>Створи кімнату та надішли код. Друг відкриє це посилання на своєму телефоні.</p><label for="onlineName">Твоє ім’я в грі</label><input id="onlineName" maxlength="22" placeholder="Твоє ім’я"><button class="primary" id="createRoom">Створити онлайн-кімнату</button><button class="quiet" id="offlineMode" style="width:100%;margin-top:10px">Грати офлайн на одному телефоні</button><label for="roomCode">Або введи код кімнати</label><input id="roomCode" maxlength="6" autocapitalize="characters" placeholder="6 символів"><button class="primary secondary" id="joinRoom">Приєднатися до кімнати</button><div class="notice" id="roomStatus" aria-live="polite">Безкоштовний сервер має ліміти; при їх вичерпанні гра може тимчасово бути недоступною.</div><button class="quiet" id="shareRoom" style="width:100%;margin-top:10px">Скопіювати посилання-запрошення</button></div><div class="notice">Виконуйте вправи лише у комфортному темпі. Можна відпочити або пропустити будь-яке завдання. Не потрібно виконувати вправу через біль чи погане самопочуття.</div>
+<div class="card" id="onlineCard"><strong>Онлайн-гра з товаришем</strong><p>Створи кімнату та надішли код. Друг відкриє це посилання на своєму телефоні.</p><label for="onlineName">Твоє ім’я в грі</label><input id="onlineName" maxlength="22" placeholder="Твоє ім’я"><button class="primary" id="createRoom">Створити онлайн-кімнату</button><label for="roomCode">Або введи код кімнати</label><input id="roomCode" maxlength="6" autocapitalize="characters" placeholder="6 символів"><button class="primary secondary" id="joinRoom">Приєднатися до кімнати</button><div class="notice" id="roomStatus" aria-live="polite">Безкоштовний сервер має ліміти; при їх вичерпанні гра може тимчасово бути недоступною.</div><button class="quiet" id="shareRoom" style="width:100%;margin-top:10px">Скопіювати посилання-запрошення</button></div><div class="notice">Виконуйте вправи лише у комфортному темпі. Можна відпочити або пропустити будь-яке завдання. Не потрібно виконувати вправу через біль чи погане самопочуття.</div>
 </section>
 <section class="screen" id="game">
 <div class="topline"><div><h1>Ігрове поле</h1><div class="turn" id="turn"></div></div><div class="stats" id="stats"></div></div>
@@ -58,6 +59,34 @@ const $=id=>document.getElementById(id),count=$('count'),names=$('names');
 let players=[],tasks=[],used=new Set(),current=0,activeTile=null,completed=0,skipped=0,playerDone=[],playerReps=[],playerSeconds=[],history=[],turnLocked=false,turnTimer=null;let onlineMode=false,roomSocket=null,roomCode='',clientPlayerId='',roomHost=false,applyingRemote=false;
 function renderNames(){const n=Number(count.value);names.replaceChildren();for(let i=0;i<n;i++){const label=document.createElement('label');label.textContent='Учасник '+(i+1);const input=document.createElement('input');input.maxLength=22;input.placeholder='Ім’я учасника '+(i+1);input.value='Гравець '+(i+1);names.append(label,input)}}
 count.addEventListener('change',renderNames);renderNames();
+let selectedMode='offline';
+function setMode(mode){
+ selectedMode=mode;
+ const offline=mode==='offline';
+ $('count').parentElement.style.display=offline?'':'none';
+ $('start').style.display=offline?'':'none';
+ $('onlineName').parentElement.style.display=offline?'none':'';
+ $('createRoom').style.display=offline?'none':'';
+ $('roomCode').parentElement.style.display=offline?'none':'';
+ $('joinRoom').style.display=offline?'none':'';
+ $('shareRoom').style.display=offline?'none':'';
+ $('roomStatus').style.display=offline?'none':'';
+ $('modeOffline').className=offline?'':'quiet';
+ $('modeOnline').className=offline?'quiet':'';
+ $('modeOffline').setAttribute('aria-pressed',String(offline));
+ $('modeOnline').setAttribute('aria-pressed',String(!offline));
+ if(offline){
+  if(roomSocket){const old=roomSocket;roomSocket=null;old.close();}
+  onlineMode=false;roomCode='';clientPlayerId='';roomHost=false;window.currentRoom=null;
+  history.replaceState({},'',location.pathname);
+  $('start').textContent='Створити ігрове поле';
+ }else{
+  $('roomStatus').textContent='Створи кімнату або введи код, щоб приєднатися.';
+ }
+}
+$('modeOffline').addEventListener('click',()=>setMode('offline'));
+$('modeOnline').addEventListener('click',()=>setMode('online'));
+setMode('offline');
 const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 function one(type){switch(type){case 'Підтягування':return rand(5,12)+' разів';case 'Віджимання':return rand(5,20)+' разів';case 'Присідання':return rand(10,30)+' разів';case 'Прес':return rand(5,30)+' разів';default:return rand(10,40)+' секунд';}}
 const types=['Підтягування','Віджимання','Присідання','Прес','Планка'];
@@ -74,7 +103,7 @@ function applySnapshot(s){if(!s||!Array.isArray(s.players)||!Array.isArray(s.tas
 function connectRoom(code,mode,name){if(roomSocket)roomSocket.close();roomCode=code;onlineMode=true;$('roomStatus').textContent='Підключення до кімнати '+code+'…';const socket=new WebSocket('wss://yota-ai.muscle-tonus.workers.dev/api/room?code='+encodeURIComponent(code));roomSocket=socket;socket.addEventListener('open',()=>socket.send(JSON.stringify({type:mode,name})));socket.addEventListener('message',event=>{let msg;try{msg=JSON.parse(event.data)}catch{return}if(msg.type==='joined'){clientPlayerId=msg.playerId;$('roomStatus').textContent='Підключено. Код: '+roomCode;history.replaceState({},'',location.pathname+'?room='+roomCode);return}if(msg.type==='error'){$('roomStatus').textContent=msg.message;return}if(msg.type==='room'){window.currentRoom=msg.room;roomHost=!!msg.room?.players?.[0]&&msg.room.players[0].id===clientPlayerId;$('roomStatus').textContent='Кімната '+roomCode+' · '+(msg.room?.players||[]).map(p=>p.name).join(', ')+(roomHost?' · ти створив кімнату':'');if(msg.room?.game){showScreen('game');applySnapshot(msg.room.game)}else if(roomHost)$('start').textContent='Почати онлайн-гру ('+(msg.room?.players?.length||0)+' учасн.)'}}});socket.addEventListener('close',()=>{if(roomSocket===socket)$('roomStatus').textContent='З’єднання перервано. Перезавантаж сторінку та приєднайся знову.'});socket.addEventListener('error',()=>{if(roomSocket===socket)$('roomStatus').textContent='Не вдалося підключитися. Перевір налаштування Worker.'})}
 function randomCode(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=chars[Math.floor(Math.random()*chars.length)];return s}
 $('shareRoom').addEventListener('click',async()=>{if(!roomCode){$('roomStatus').textContent='Спочатку створи або відкрий кімнату.';return}const invite=location.origin+location.pathname+'?room='+roomCode;try{await navigator.clipboard.writeText(invite);$('roomStatus').textContent='Посилання скопійовано: '+invite}catch{$('roomStatus').textContent='Скопіюй це посилання вручну: '+invite}});
-$('offlineMode').addEventListener('click',()=>{if(roomSocket){const old=roomSocket;roomSocket=null;old.close()}onlineMode=false;roomCode='';clientPlayerId='';roomHost=false;window.currentRoom=null;history.replaceState({},'',location.pathname);$('roomStatus').textContent='Офлайн-режим: гра проходить на цьому телефоні.';$('start').textContent='Створити ігрове поле';$('count').value='1';renderNames();showScreen('setup')});
+
 $('createRoom').addEventListener('click',()=>connectRoom(randomCode(),'create',$('onlineName').value.trim()||'Гравець 1'));
 $('joinRoom').addEventListener('click',()=>{const code=$('roomCode').value.trim().toUpperCase();if(!/^[A-HJ-NP-Z2-9]{6}$/.test(code)){$('roomStatus').textContent='Введи код із 6 символів.';return}connectRoom(code,'join',$('onlineName').value.trim()||'Гравець')});
 const inviteCode=new URLSearchParams(location.search).get('room');if(inviteCode){$('roomCode').value=inviteCode.toUpperCase();$('roomStatus').textContent='Введи ім’я та натисни «Приєднатися».'}
