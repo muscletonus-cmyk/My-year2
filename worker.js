@@ -47,6 +47,14 @@ export default {
       let body;try{body=await request.json()}catch{return json({ok:false},400)}
       return json({ok:await validAdminToken(env.ADMIN_PASSWORD,body.token)});
     }
+    if(pathname==="/api/admin/athletes") {
+      if(request.method!=="POST")return json({error:"Method not allowed"},405);
+      if(!env.ADMIN_PASSWORD)return json({error:"Адміністратор не налаштований."},503);
+      let body;try{body=await request.json()}catch{return json({error:"Некоректний запит."},400)}
+      if(!await validAdminToken(env.ADMIN_PASSWORD,body.token))return json({error:"Сеанс адміністратора завершився."},401);
+      const id=env.SOCIAL_HUB.idFromName("global");
+      return env.SOCIAL_HUB.get(id).fetch(new Request("https://social.internal/admin-list",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"adminList"})}));
+    }
     if(pathname==="/api/social") {if(request.method!=="POST")return json({error:"Method not allowed"},405);const id=env.SOCIAL_HUB.idFromName("global");return env.SOCIAL_HUB.get(id).fetch(request);}
     if(pathname==="/api/room") {
       if(request.method!=="GET" && request.method!=="POST") return json({error:"Method not allowed"},405);
@@ -123,4 +131,97 @@ export class GameRoom {
   async webSocketClose(){await this.load();this.broadcast();}
   async webSocketError(){await this.load();this.broadcast();}
 }
-export class SocialHub{constructor(state,env){this.state=state;this.env=env;this.data=null}async load(){if(!this.data)this.data=await this.state.storage.get("social")||{users:{}}}async fetch(request){await this.load();let b;try{b=await request.json()}catch{return json({error:"Некоректний запит."},400)}const users=this.data.users,action=String(b.action||""),token=String(b.token||"");const me=Object.values(users).find(u=>u.token===token);const pub=u=>({nickname:u.nickname,name:u.name,city:u.city,stats:u.stats||{}});if(action==="register"){const p=b.profile||{},nickname=String(p.nickname||"").toLowerCase(),key=String(b.recoveryCode||"");if(!/^[a-z0-9_]{3,20}$/.test(nickname)||!key)return json({error:"Перевір нікнейм і код."},400);const old=users[nickname];if(old&&old.token!==key)return json({error:"Цей нікнейм уже зайнятий."},409);users[nickname]={nickname,name:String(p.name||"").slice(0,40),city:String(p.city||"").slice(0,40),token:key,stats:p.stats||old?.stats||{},friends:old?.friends||[],requests:old?.requests||[]};await this.state.storage.put("social",this.data);return json({ok:true,token:key})}if(action==="restore"){const u=users[String(b.nickname||"").toLowerCase()];if(!u||u.token!==token)return json({error:"Нікнейм або код відновлення не збігаються."},404);return json({ok:true,profile:pub(u)})}if(!me)return json({error:"Профіль не знайдено. Використай код відновлення."},401);if(action==="search"){const u=users[String(b.nickname||"").toLowerCase()];if(!u)return json({error:"Нікнейм не знайдено."},404);if(u===me)return json({error:"Це твій профіль."},400);return json({profile:pub(u)})}if(action==="request"){const u=users[String(b.target||"").toLowerCase()];if(!u||u===me)return json({error:"Користувача не знайдено."},404);u.requests=u.requests||[];if(!u.requests.includes(me.nickname))u.requests.push(me.nickname);await this.state.storage.put("social",this.data);return json({ok:true})}if(action==="friends")return json({requests:(me.requests||[]).map(n=>users[n]).filter(Boolean).map(pub),friends:(me.friends||[]).map(n=>users[n]).filter(Boolean).map(pub)});if(action==="accept"){const u=users[String(b.nickname||"").toLowerCase()];if(!u||!(me.requests||[]).includes(u.nickname))return json({error:"Запит не знайдено."},404);me.requests=me.requests.filter(n=>n!==u.nickname);me.friends=me.friends||[];u.friends=u.friends||[];if(!me.friends.includes(u.nickname))me.friends.push(u.nickname);if(!u.friends.includes(me.nickname))u.friends.push(me.nickname);await this.state.storage.put("social",this.data);return json({ok:true})}return json({error:"Невідома дія."},400)}}
+export class SocialHub {
+  constructor(state,env){this.state=state;this.env=env;this.data=null}
+  async load(){
+    if(!this.data){
+      this.data=await this.state.storage.get("social")||{users:{}};
+      let migrated=false;
+      for(const user of Object.values(this.data.users||{})){
+        if(Object.prototype.hasOwnProperty.call(user,"city")){delete user.city;migrated=true;}
+      }
+      if(migrated)await this.state.storage.put("social",this.data);
+    }
+  }
+  async fetch(request){
+    await this.load();
+    let b;try{b=await request.json()}catch{return json({error:"Некоректний запит."},400)}
+    const users=this.data.users,action=String(b.action||""),token=String(b.token||"");
+    if(action==="adminList"){
+      const athletes=Object.values(users).filter(u=>u.adminVisible===true).map(u=>({
+        nickname:u.nickname,name:u.name,stats:u.stats||{},records:u.records||{},updatedAt:u.updatedAt||null
+      })).sort((a,b)=>String(a.nickname).localeCompare(String(b.nickname)));
+      return json({athletes});
+    }
+    const me=Object.values(users).find(u=>u.token===token);
+    const pub=u=>({nickname:u.nickname,name:u.name,stats:u.stats||{}});
+    if(action==="register"){
+      const p=b.profile||{},nickname=String(p.nickname||"").toLowerCase(),key=String(b.recoveryCode||"");
+      if(!/^[a-z0-9_]{3,20}$/.test(nickname)||!key)return json({error:"Перевір нікнейм і код."},400);
+      const old=users[nickname];
+      if(old&&old.token!==key)return json({error:"Цей нікнейм уже зайнятий."},409);
+      users[nickname]={
+        nickname,name:String(p.name||"").slice(0,40),token:key,
+        adminVisible:p.adminVisible===true,stats:p.stats||old?.stats||{},
+        records:old?.records||{},updatedAt:Date.now(),
+        friends:old?.friends||[],requests:old?.requests||[]
+      };
+      await this.state.storage.put("social",this.data);
+      return json({ok:true,token:key});
+    }
+    if(action==="restore"){
+      const u=users[String(b.nickname||"").toLowerCase()];
+      if(!u||u.token!==token)return json({error:"Нікнейм або код відновлення не збігаються."},404);
+      return json({ok:true,profile:pub(u)});
+    }
+    if(!me)return json({error:"Профіль не знайдено. Використай код відновлення."},401);
+    if(action==="stats"){
+      const stats=b.stats&&typeof b.stats==="object"?b.stats:{};
+      me.stats={
+        completed:Math.max(0,Number(stats.completed)||0),reps:Math.max(0,Number(stats.reps)||0),
+        seconds:Math.max(0,Number(stats.seconds)||0),sets:Math.max(0,Number(stats.sets)||0),
+        games:Math.max(0,Number(stats.games)||0),
+        unlocked:Array.isArray(stats.unlocked)?stats.unlocked.slice(0,30).map(x=>String(x).slice(0,40)):[],
+        history:Array.isArray(stats.history)?stats.history.slice(0,20).map(x=>({
+          date:String(x.date||"").slice(0,40),text:String(x.text||"").slice(0,180)
+        })):[],
+      };
+      me.updatedAt=Date.now();await this.state.storage.put("social",this.data);return json({ok:true});
+    }
+    if(action==="records"){
+      const records=b.records&&typeof b.records==="object"?b.records:{};
+      if(JSON.stringify(records).length>20000)return json({error:"Забагато даних рекордів."},413);
+      const safe={};
+      for(const [key,entries] of Object.entries(records).slice(0,20)){
+        if(!/^[a-zA-Z0-9_-]{1,30}$/.test(key)||!Array.isArray(entries))continue;
+        safe[key]=entries.slice(-20).map(e=>({value:Number(e.value)||0,date:String(e.date||"").slice(0,40),timestamp:Number(e.timestamp)||0}));
+      }
+      me.records=safe;me.updatedAt=Date.now();await this.state.storage.put("social",this.data);return json({ok:true});
+    }
+    if(action==="search"){
+      const u=users[String(b.nickname||"").toLowerCase()];
+      if(!u)return json({error:"Нікнейм не знайдено."},404);
+      if(u===me)return json({error:"Це твій профіль."},400);
+      return json({profile:pub(u)});
+    }
+    if(action==="request"){
+      const u=users[String(b.target||"").toLowerCase()];
+      if(!u||u===me)return json({error:"Користувача не знайдено."},404);
+      u.requests=u.requests||[];if(!u.requests.includes(me.nickname))u.requests.push(me.nickname);
+      await this.state.storage.put("social",this.data);return json({ok:true});
+    }
+    if(action==="friends")return json({
+      requests:(me.requests||[]).map(n=>users[n]).filter(Boolean).map(pub),
+      friends:(me.friends||[]).map(n=>users[n]).filter(Boolean).map(pub)
+    });
+    if(action==="accept"){
+      const u=users[String(b.nickname||"").toLowerCase()];
+      if(!u||!(me.requests||[]).includes(u.nickname))return json({error:"Запит не знайдено."},404);
+      me.requests=me.requests.filter(n=>n!==u.nickname);me.friends=me.friends||[];u.friends=u.friends||[];
+      if(!me.friends.includes(u.nickname))me.friends.push(u.nickname);
+      if(!u.friends.includes(me.nickname))u.friends.push(me.nickname);
+      await this.state.storage.put("social",this.data);return json({ok:true});
+    }
+    return json({error:"Невідома дія."},400);
+  }
+}
