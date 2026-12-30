@@ -153,10 +153,11 @@ function adminLogin(){
  });
 }
 async function initAdmin(){
+ const loginRequested=new URLSearchParams(location.search).get('admin-login')==='1'||location.hash==='#admin-login';
+ if(loginRequested)adminLogin();
  const token=localStorage.getItem(ADMIN_TOKEN_KEY);
  if(token&&await verifyAdminToken(token))$('openAdmin').hidden=false;
- else localStorage.removeItem(ADMIN_TOKEN_KEY);
- if(new URLSearchParams(location.search).get('admin-login')==='1')await adminLogin();
+ else if(token)localStorage.removeItem(ADMIN_TOKEN_KEY);
 }
 $('openAdmin').addEventListener('click',async()=>{const token=localStorage.getItem(ADMIN_TOKEN_KEY);if(!token||!await verifyAdminToken(token)){localStorage.removeItem(ADMIN_TOKEN_KEY);$('openAdmin').hidden=true;alert('Сеанс адміністратора завершився. Увійди повторно.');return}showScreen('admin')});
 $('backFromAdmin').addEventListener('click',()=>showScreen('setup'));
