@@ -7,7 +7,9 @@
   "observability": { "enabled": true },
   "ai": { "binding": "AI" },
   "durable_objects": {
-    "bindings": [{ "name": "GAME_ROOMS", "class_name": "GameRoom" }]
+    "bindings": [{ "name": "GAME_ROOMS", "class_name": "GameRoom" },
+    { "name": "SOCIAL_HUB", "class_name": "SocialHub" }]
   },
-  "migrations": [{ "tag": "v1-game-rooms", "new_sqlite_classes": ["GameRoom"] }]
+  "migrations": [{ "tag": "v1-game-rooms", "new_sqlite_classes": ["GameRoom"] },
+    { "tag": "v2-social-hub", "new_sqlite_classes": ["SocialHub"] }]
 }
