@@ -53,7 +53,7 @@ export default {
       let body;try{body=await request.json()}catch{return json({error:"Некоректний запит."},400)}
       if(!await validAdminToken(env.ADMIN_PASSWORD,body.token))return json({error:"Сеанс адміністратора завершився."},401);
       const id=env.SOCIAL_HUB.idFromName("global");
-      return env.SOCIAL_HUB.get(id).fetch(new Request("https://social.internal/admin-list",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"adminList"})}));
+      return env.SOCIAL_HUB.get(id).fetch(new Request("https://social.internal/admin-list",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"adminList",adminKey:env.ADMIN_PASSWORD})}));
     }
     if(pathname==="/api/social") {if(request.method!=="POST")return json({error:"Method not allowed"},405);const id=env.SOCIAL_HUB.idFromName("global");return env.SOCIAL_HUB.get(id).fetch(request);}
     if(pathname==="/api/room") {
@@ -148,6 +148,7 @@ export class SocialHub {
     let b;try{b=await request.json()}catch{return json({error:"Некоректний запит."},400)}
     const users=this.data.users,action=String(b.action||""),token=String(b.token||"");
     if(action==="adminList"){
+      if(!this.env.ADMIN_PASSWORD||b.adminKey!==this.env.ADMIN_PASSWORD)return json({error:"Доступ заборонено."},403);
       const athletes=Object.values(users).filter(u=>u.adminVisible===true).map(u=>({
         nickname:u.nickname,name:u.name,stats:u.stats||{},records:u.records||{},updatedAt:u.updatedAt||null
       })).sort((a,b)=>String(a.nickname).localeCompare(String(b.nickname)));
@@ -162,8 +163,8 @@ export class SocialHub {
       if(old&&old.token!==key)return json({error:"Цей нікнейм уже зайнятий."},409);
       users[nickname]={
         nickname,name:String(p.name||"").slice(0,40),token:key,
-        adminVisible:p.adminVisible===true,stats:p.stats||old?.stats||{},
-        records:old?.records||{},updatedAt:Date.now(),
+        adminVisible:p.adminVisible===true,stats:p.adminVisible===true?(old?.stats||p.stats||{}):{},
+        records:p.adminVisible===true?(old?.records||{}):{},updatedAt:Date.now(),
         friends:old?.friends||[],requests:old?.requests||[]
       };
       await this.state.storage.put("social",this.data);
