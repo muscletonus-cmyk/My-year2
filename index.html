@@ -202,16 +202,16 @@ function renderRecordFields(){
    if(!Number.isSafeInteger(value)||value<1){input.setCustomValidity('Введи ціле число більше нуля.');input.reportValidity();return}
    input.setCustomValidity('');
    const allRecords=readRecordData(),profileRecords=allRecords[name]||{},entries=profileRecords[type.id]||[],old=entries.length?entries[entries.length-1].value:null,date=new Date().toLocaleString('uk-UA');
-   entries.push({value,date,previous:old});profileRecords[type.id]=entries;allRecords[name]=profileRecords;saveRecordData(allRecords);
+   entries.push({value,date,previous:old,timestamp:Date.now()});profileRecords[type.id]=entries;allRecords[name]=profileRecords;saveRecordData(allRecords);
    renderRecordFields();
   });
   row.append(info,input,save);wrap.append(row);
  });
  const entries=[];
  for(const type of recordTypes)(data[type.id]||[]).forEach((entry,index)=>entries.push({type,entry,index}));
- entries.sort((a,b)=>b.index-a.index);
+ entries.sort((a,b)=>(b.entry.timestamp||0)-(a.entry.timestamp||0));
  if(!entries.length){journal.textContent='Поки немає записів.';return}
- entries.reverse().forEach(({type,entry})=>{
+ entries.forEach(({type,entry})=>{
   const item=document.createElement('div');item.className='recordLog';
   const change=entry.previous===null?'Перший зафіксований результат':(entry.value>entry.previous?'Покращення на '+(entry.value-entry.previous):entry.value<entry.previous?'Зміна на '+(entry.value-entry.previous):'Без змін')+' '+type.unit+' (попередній: '+entry.previous+')';
   const strong=document.createElement('strong');strong.textContent=type.name+': '+entry.value+' '+type.unit;
