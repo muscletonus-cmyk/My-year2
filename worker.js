@@ -65,6 +65,7 @@ export class GameRoom {
       const id=crypto.randomUUID();
       this.room.players.push({id,name});
       ws.serializeAttachment({joined:true,playerId:id});
+      this.send(ws,{type:"joined",playerId:id});
       await this.save(); this.broadcast(); return;
     }
     const attachment=ws.deserializeAttachment()||{};
