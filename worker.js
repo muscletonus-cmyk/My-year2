@@ -41,6 +41,7 @@ export default {
 export class GameRoom {
   constructor(state, env) { this.state=state; this.env=env; this.room=null; }
   async fetch(request) {
+    if(!this.room) this.room=await this.state.storage.get("room")||null;
     if(request.headers.get("Upgrade")!=="websocket") return new Response("WebSocket required",{status:426});
     const pair=new WebSocketPair(), client=pair[0], server=pair[1];
     server.accept();
