@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="YOTA SPORT">
 <title>YOTA — спортивна гра</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--panel:#121e30;--line:#263850;--text:#f1f6ff;--muted:#9aacc5;--blue:#398cff;--green:#1b9b70}
@@ -109,4 +114,5 @@ $('joinRoom').addEventListener('click',()=>{const code=$('roomCode').value.trim(
 const inviteCode=new URLSearchParams(location.search).get('room');if(inviteCode){$('roomCode').value=inviteCode.toUpperCase();$('roomStatus').textContent='Введи ім’я та натисни «Приєднатися до кімнати».'}
 $('complete').addEventListener('click',()=>finish(true));$('skip').addEventListener('click',()=>finish(false));$('closeTask').addEventListener('click',()=>{if(activeTile!==null){activeTile=null;$('taskOverlay').hidden=true;announceTurn();syncOnline();$('taskHint').textContent='Клітинка не використана. Можна обрати її знову.'}});
 $('restart').addEventListener('click',()=>{if(confirm('Почати нову гру? Поточний прогрес буде скинуто.'))showScreen('setup')});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 </script></body></html>
