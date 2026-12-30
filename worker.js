@@ -25,7 +25,7 @@ export default {
     if(pathname==="/api/room") {
       if(request.method!=="GET" && request.method!=="POST") return json({error:"Method not allowed"},405);
       const code=(url.searchParams.get("code")||"").toUpperCase();
-      if(!/^\\d{5}$/.test(code)) return json({error:"Код кімнати має містити рівно 5 цифр."},400);
+      if(!/^\d{5}$/.test(code)) return json({error:"Код кімнати має містити рівно 5 цифр."},400);
       const id=env.GAME_ROOMS.idFromName(code);
       return env.GAME_ROOMS.get(id).fetch(request);
     }
