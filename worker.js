@@ -47,7 +47,9 @@ export default {
       "Access-Control-Allow-Origin":ALLOWED_ORIGIN,"Access-Control-Allow-Methods":"GET, POST, OPTIONS",
       "Access-Control-Allow-Headers":"Content-Type","Vary":"Origin"
     }});
-    const clientKey=request.headers.get("CF-Connecting-IP")||"unknown";\n    if(pathname==="/api/admin/auth") {\n      if(!allowRequest("admin-auth:"+clientKey,5,15*60*1000))return json({error:"Забагато спроб входу. Спробуй пізніше."},429);
+    const clientKey=request.headers.get("CF-Connecting-IP")||"unknown";
+    if(pathname==="/api/admin/auth") {
+      if(!allowRequest("admin-auth:"+clientKey,5,15*60*1000))return json({error:"Забагато спроб входу. Спробуй пізніше."},429);
       if(request.method!=="POST")return json({error:"Method not allowed"},405);
       if(!env.ADMIN_PASSWORD)return json({error:"Адміністратор ще не налаштований на сервері."},503);
       let body;try{body=await request.json()}catch{return json({error:"Некоректний запит."},400)}
@@ -55,13 +57,15 @@ export default {
       const expires=Date.now()+12*60*60*1000;
       return json({ok:true,token:await makeAdminToken(env.ADMIN_PASSWORD,expires)});
     }
-    if(pathname==="/api/admin/verify") {\n      if(!allowRequest("admin-verify:"+clientKey,40,60*1000))return json({ok:false,error:"Забагато запитів."},429);
+    if(pathname==="/api/admin/verify") {
+      if(!allowRequest("admin-verify:"+clientKey,40,60*1000))return json({ok:false,error:"Забагато запитів."},429);
       if(request.method!=="POST")return json({error:"Method not allowed"},405);
       if(!env.ADMIN_PASSWORD)return json({ok:false},503);
       let body;try{body=await request.json()}catch{return json({ok:false},400)}
       return json({ok:await validAdminToken(env.ADMIN_PASSWORD,body.token)});
     }
-    if(pathname==="/api/admin/athletes") {\n      if(!allowRequest("admin-list:"+clientKey,20,60*1000))return json({error:"Забагато запитів."},429);
+    if(pathname==="/api/admin/athletes") {
+      if(!allowRequest("admin-list:"+clientKey,20,60*1000))return json({error:"Забагато запитів."},429);
       if(request.method!=="POST")return json({error:"Method not allowed"},405);
       if(!env.ADMIN_PASSWORD)return json({error:"Адміністратор не налаштований."},503);
       let body;try{body=await request.json()}catch{return json({error:"Некоректний запит."},400)}
@@ -224,7 +228,8 @@ export class SocialHub {
       const u=users[String(b.nickname||"").toLowerCase()];
       if(!u)return json({error:"Нікнейм не знайдено."},404);
       if(u===me)return json({error:"Це твій профіль."},400);
-      return json({profile:pub(u)});
+      // Discovery reveals identity only; sports statistics are available only after friendship acceptance.
+      return json({profile:{nickname:u.nickname,name:u.name}});
     }
     if(action==="request"){
       const u=users[String(b.target||"").toLowerCase()];
