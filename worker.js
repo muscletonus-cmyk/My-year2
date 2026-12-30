@@ -59,8 +59,10 @@ export class GameRoom {
       }
       if(msg.type==="create" && this.room.players.length) return this.send(ws,{type:"error",message:"Кімната вже існує."});
       if(this.room.players.length>=4) return this.send(ws,{type:"error",message:"У кімнаті вже 4 учасники."});
-      const id=crypto.randomUUID();
-      this.room.players.push({id,name});
+      if(msg.type==="join" && this.room.game) return this.send(ws,{type:"error",message:"Гра вже почалася. Приєднатися можна до наступної гри."});
+      const existing=this.room.players.find(p=>p.name===name);
+      const id=existing?.id||crypto.randomUUID();
+      if(!existing) this.room.players.push({id,name});
       ws.serializeAttachment({joined:true,playerId:id});
       this.send(ws,{type:"joined",playerId:id});
       await this.save(); this.broadcast(); return;
@@ -68,6 +70,8 @@ export class GameRoom {
     const attachment=ws.deserializeAttachment()||{};
     if(!attachment.joined || !this.room) return this.send(ws,{type:"error",message:"Спочатку приєднайтеся до кімнати."});
     if(msg.type==="state") {
+      const activeId=this.room.game ? this.room.players[this.room.game.current]?.id : this.room.players[0]?.id;
+      if(activeId!==attachment.playerId) return this.send(ws,{type:"error",message:"Зараз не твій хід."});
       if(msg.state && typeof msg.state==="object" && JSON.stringify(msg.state).length<90000) {
         this.room.game=msg.state; await this.save(); this.broadcast();
       }
