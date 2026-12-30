@@ -82,6 +82,8 @@ export default {
       if(!allowRequest("social:"+clientKey,90,60*1000))return json({error:"Забагато запитів. Спробуй за хвилину."},429);
       const length=Number(request.headers.get("Content-Length")||0);
       if(length>32000)return json({error:"Запит завеликий."},413);
+      const actualLength=(await request.clone().arrayBuffer()).byteLength;
+      if(actualLength>32000)return json({error:"Запит завеликий."},413);
       const id=env.SOCIAL_HUB.idFromName("global");
       return env.SOCIAL_HUB.get(id).fetch(request);
     }
@@ -212,6 +214,7 @@ export class SocialHub {
     }
     if(!me)return json({error:"Профіль не знайдено. Використай код відновлення."},401);
     if(action==="stats"){
+      if(me.adminVisible!==true)return json({error:"Спочатку надай дозвіл на синхронізацію спортивної активності."},403);
       const stats=b.stats&&typeof b.stats==="object"?b.stats:{};
       me.stats={
         completed:Math.max(0,Number(stats.completed)||0),reps:Math.max(0,Number(stats.reps)||0),
@@ -225,6 +228,7 @@ export class SocialHub {
       me.updatedAt=Date.now();await this.state.storage.put("social",this.data);return json({ok:true});
     }
     if(action==="records"){
+      if(me.adminVisible!==true)return json({error:"Спочатку надай дозвіл на синхронізацію спортивних рекордів."},403);
       const records=b.records&&typeof b.records==="object"?b.records:{};
       if(JSON.stringify(records).length>20000)return json({error:"Забагато даних рекордів."},413);
       const safe={};
@@ -244,17 +248,23 @@ export class SocialHub {
     if(action==="request"){
       const u=users[String(b.target||"").toLowerCase()];
       if(!u||u===me)return json({error:"Користувача не знайдено."},404);
-      u.requests=u.requests||[];if(!u.requests.includes(me.nickname))u.requests.push(me.nickname);
+      u.requests=u.requests||[];
+      if(!u.requests.includes(me.nickname)){
+        if(u.requests.length>=100)return json({error:"Забагато запитів у друзі. Спробуй пізніше."},429);
+        u.requests.push(me.nickname);
+      }
       await this.state.storage.put("social",this.data);return json({ok:true});
     }
     if(action==="friends")return json({
-      requests:(me.requests||[]).map(n=>users[n]).filter(Boolean).map(pub),
+      // Pending requests reveal identity only; sports stats are shared only after acceptance.
+      requests:(me.requests||[]).map(n=>users[n]).filter(Boolean).map(u=>({nickname:u.nickname,name:u.name})),
       friends:(me.friends||[]).map(n=>users[n]).filter(Boolean).map(pub)
     });
     if(action==="accept"){
       const u=users[String(b.nickname||"").toLowerCase()];
       if(!u||!(me.requests||[]).includes(u.nickname))return json({error:"Запит не знайдено."},404);
       me.requests=me.requests.filter(n=>n!==u.nickname);me.friends=me.friends||[];u.friends=u.friends||[];
+      if(me.friends.length>=100||u.friends.length>=100)return json({error:"Досягнуто ліміту друзів."},429);
       if(!me.friends.includes(u.nickname))me.friends.push(u.nickname);
       if(!u.friends.includes(me.nickname))u.friends.push(me.nickname);
       await this.state.storage.put("social",this.data);return json({ok:true});
