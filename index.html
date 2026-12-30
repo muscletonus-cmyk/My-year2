@@ -36,7 +36,7 @@ footer{text-align:center;color:#7186a1;font-size:11px;padding:8px 0 18px}
 .turnNotice{position:fixed;inset:0;z-index:15;background:#07101df2;display:grid;place-items:center;padding:20px}.turnNotice[hidden]{display:none}.turnNoticeCard{width:min(100%,520px);padding:38px 20px;text-align:center;border:1px solid #42658a;border-radius:24px;background:linear-gradient(145deg,#1b4268,#111f34);box-shadow:0 24px 80px #0009;animation:turnPop .25s ease-out}.turnNoticeLabel{font-size:13px;letter-spacing:3px;color:#a9c9ed;font-weight:800}.turnNoticeNumber{font-size:clamp(30px,8vw,48px);font-weight:900;margin:18px 0;color:#fff}.turnNoticeName{font-size:18px;color:#b9d9ff}@keyframes turnPop{from{transform:scale(.94);opacity:.4}to{transform:scale(1);opacity:1}}.taskOverlay{position:fixed;inset:0;z-index:20;background:#07101def;display:grid;place-items:center;padding:18px;padding-top:max(18px,env(safe-area-inset-top));padding-bottom:max(18px,env(safe-area-inset-bottom))}.taskOverlay[hidden]{display:none}.taskPanel{width:min(100%,650px);min-height:58vh;background:linear-gradient(155deg,#1b3554,#101d30);border:1px solid #42658a;border-radius:24px;padding:22px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 24px 80px #0009}.taskTop{display:flex;align-items:center;justify-content:space-between;position:absolute;top:max(24px,env(safe-area-inset-top));left:22px;right:22px;color:#b8d7ff;font-weight:700}.closeTask{background:#263a53;font-size:24px;padding:6px 14px}.taskPanel .exercise{font-size:clamp(27px,7vw,44px);font-weight:850;line-height:1.45;text-align:center;overflow-wrap:anywhere}.taskPanel .hint{text-align:center;font-size:14px;color:#b2c3d9;margin-top:18px}.taskPanel .actions{margin-top:32px;grid-template-columns:1fr}.achievementGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:16px}.achievement{padding:12px;border-radius:12px;background:#0d1929;border:1px solid #314761}.achievement.locked{opacity:.48;filter:saturate(.35)}.achievement .medal{font-size:25px}.achievement strong{display:block;margin:5px 0;font-size:13px}.achievement small{color:var(--muted);line-height:1.35;display:block}.gameHistory{padding:14px}.historyHead{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:12px}.playerStat{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px;border-radius:10px;background:#0d1929;margin:6px 0;font-size:13px}.playerStat b{color:#9bd6ff;white-space:normal;text-align:right}#turn,#stats{font-size:clamp(18px,4.8vw,22px);font-weight:700;line-height:1.45}#turn{margin-bottom:8px}#stats{margin-top:8px}.playerName{flex:1;min-width:90px}.gameHistory ol{padding-left:22px;margin:12px 0 0;color:#c4d3e6;font-size:12px;line-height:1.5}.gameHistory li{padding:4px 0}.empty{color:var(--muted)}</style>
 </head>
 <body><div class="app">
-<header><div class="logo">Y</div><div><div class="brand">YOTA SPORT</div><div class="sub">Спільне поле • спортивна гра</div></div></header>
+<header><div class="logo">Y</div><div><div class="brand">YOTA SPORT</div><div class="sub">Режим тренування</div></div></header>
 <main>
 <section class="screen active" id="setup">
 <h1>Спортивний виклик</h1><p>Спочатку обери режим тренування. Його можна змінити до початку матчу.</p><div class="card"><label for="level">Рівень складності та розмір поля</label><select id="level"><option value="50">Легкий — 50 квадратів</option><option value="100">Середній — 100 квадратів</option><option value="150">Важкий — 150 квадратів</option></select></div>
@@ -64,7 +64,7 @@ footer{text-align:center;color:#7186a1;font-size:11px;padding:8px 0 18px}
 <section class="screen" id="records">
 <div class="topline"><h1>Мої рекорди</h1><button type="button" class="quiet" id="backFromRecords">Назад</button></div>
 <p>Записуй результати у чотирьох напрямах: сила, витривалість, швидкість і координація. Графік покаже динаміку останніх записів.</p>
-<div class="card"><label for="recordsProfile">Профіль спортсмена</label><select id="recordsProfile"><option value="">Обери спортсмена</option></select><div id="recordFields"></div></div>
+<div class="card"><label for="recordName">Ім’я</label><input id="recordName" maxlength="40" autocomplete="name" placeholder="Введи своє ім’я"><label for="recordWeight">Вага</label><input id="recordWeight" type="number" min="1" max="500" step="0.1" inputmode="decimal" placeholder="Вага у кг"><button type="button" class="primary" id="saveRecordProfile">Зберегти дані</button><div id="recordProfileStatus" class="notice">Введи ім’я та вагу. Дані зберігатимуться на цьому пристрої.</div><div id="recordFields"></div></div>
 <div class="card"><strong>Журнал рекордів</strong><div id="recordJournal" class="notice">Поки немає записів.</div></div>
 <div class="notice">Кожне збереження додає запис із датою. Для бігу та човникового бігу менший час означає покращення. Виконуй тести у комфортному темпі, з розминкою та відпочинком; не перевіряй результат через біль або погане самопочуття.</div>
 </section>
@@ -184,15 +184,25 @@ const recordTypes=[
 ];
 function readRecordData(){try{return JSON.parse(localStorage.getItem(RECORD_STORAGE_KEY)||'{}')}catch{return {}}}
 function saveRecordData(data){try{localStorage.setItem(RECORD_STORAGE_KEY,JSON.stringify(data))}catch(error){console.warn('Record storage unavailable',error)}}
+const RECORD_PROFILE_KEY='yotaSportRecordProfileV1';
+function readRecordProfile(){try{return JSON.parse(localStorage.getItem(RECORD_PROFILE_KEY)||'{}')}catch{return {}}}
 function refreshRecords(){
- const select=$('recordsProfile'),all=readProfiles(),names=Object.keys(all).sort((a,b)=>a.localeCompare(b,'uk')),previous=select.value;
- select.replaceChildren();
- if(!names.length){const o=document.createElement('option');o.value='';o.textContent='Спочатку створи профіль у грі';select.append(o);renderRecordFields();return}
- names.forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;select.append(o)});
- select.value=names.includes(previous)?previous:names[0];renderRecordFields();
+ const profile=readRecordProfile();
+ $('recordName').value=profile.name||'';
+ $('recordWeight').value=profile.weight||'';
+ renderRecordFields();
+}
+function saveRecordProfile(){
+ const name=$('recordName').value.trim(),weight=Number($('recordWeight').value);
+ if(!name){$('recordName').setCustomValidity('Введи ім’я.');$('recordName').reportValidity();return}
+ $('recordName').setCustomValidity('');
+ if(!Number.isFinite(weight)||weight<=0||weight>500){$('recordWeight').setCustomValidity('Введи коректне значення ваги.');$('recordWeight').reportValidity();return}
+ $('recordWeight').setCustomValidity('');
+ try{localStorage.setItem(RECORD_PROFILE_KEY,JSON.stringify({name,weight}));$('recordProfileStatus').textContent='Дані збережено.';renderRecordFields()}
+ catch(error){$('recordProfileStatus').textContent='Не вдалося зберегти дані на цьому пристрої.';console.warn(error)}
 }
 function renderRecordFields(){
- const name=$('recordsProfile').value,wrap=$('recordFields'),journal=$('recordJournal');wrap.replaceChildren();journal.replaceChildren();
+ const name=$('recordName').value.trim(),wrap=$('recordFields'),journal=$('recordJournal');wrap.replaceChildren();journal.replaceChildren();
  if(!name){journal.textContent='Поки немає записів.';return}
  const data=readRecordData()[name]||{};
  let lastCategory='';
@@ -255,7 +265,7 @@ function renderRecordFields(){
 }
 $('openRecords').addEventListener('click',()=>{refreshRecords();showScreen('records')});
 $('backFromRecords').addEventListener('click',()=>showScreen('setup'));
-$('recordsProfile').addEventListener('change',renderRecordFields);
+$('saveRecordProfile').addEventListener('click',saveRecordProfile);
 
 function update(){ $('turn').textContent='Хід: '+players[current];$('stats').textContent='Відкрито '+used.size+' / '+tasks.length+' · Виконано завдань '+completed+' · Пропущено '+skipped;renderHistory()}
 function isMyTurn(){return !onlineMode||(window.currentRoom?.players?.[current]?.id===clientPlayerId)}function buildBoard(){const board=$('board');const size=tasks.length||boardSize;board.className='board level-'+size;board.setAttribute('aria-label','Ігрове поле на '+size+' квадратів');board.replaceChildren();const palette=size===50?{bg:'linear-gradient(145deg,#24513d,#17382f)',border:'#477d66'}:size===100?{bg:'linear-gradient(145deg,#25496e,#193653)',border:'#4779ad'}:{bg:'linear-gradient(145deg,#693b42,#47252d)',border:'#a85b65'};for(let i=0;i<tasks.length;i++){const btn=document.createElement('button');btn.className='tile'+(used.has(i)?' used':'');if(!used.has(i)){btn.style.background=palette.bg;btn.style.borderColor=palette.border;}btn.textContent=used.has(i)?'✓':String(i+1);btn.disabled=used.has(i)||activeTile!==null||turnLocked||(onlineMode&&!isMyTurn());btn.setAttribute('aria-label','Клітинка '+(i+1)+(used.has(i)?', використана':', закрита'));btn.addEventListener('click',()=>reveal(i));board.append(btn)}}
