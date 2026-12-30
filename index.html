@@ -52,7 +52,8 @@ footer{text-align:center;color:#7186a1;font-size:11px;padding:8px 0 18px}
 </section>
 <section class="screen" id="profile">
 <div class="topline"><h1>Особистий кабінет</h1><button type="button" class="quiet" id="backFromProfile">Назад</button></div>
-<p>Твоя спортивна історія, результати та відкриті досягнення на цьому телефоні.</p>
+<p>Особисті дані, спортивна історія та відкриті досягнення.</p>
+<div class="card"><div id="recordProfileForm"><label for="recordName">Ім’я</label><input id="recordName" maxlength="40" autocomplete="name" placeholder="Введи своє ім’я"><label for="recordNickname">Унікальний нікнейм</label><input id="recordNickname" maxlength="20" autocapitalize="none" autocomplete="off" placeholder="Наприклад, sport_fox"><label for="recordCity">Місто</label><input id="recordCity" maxlength="40" placeholder="Твоє місто"><label for="recordWeight">Вага (приватно)</label><input id="recordWeight" type="number" min="1" max="500" step="0.1" inputmode="decimal" placeholder="Вага у кг"><button type="button" class="primary" id="saveRecordProfile">Зберегти дані та створити профіль</button><div id="recordProfileStatus" class="notice">Нікнейм має бути унікальним. Вага залишиться приватною.</div></div><div id="recordProfileDisplay" class="recordProfileDisplay" hidden><button type="button" class="quiet profileEdit" id="editRecordProfile">Редагувати</button><div id="recordDisplayName" class="recordDisplayName"></div><div id="recordDisplayNickname" class="recordDisplayWeight"></div><div id="recordDisplayCity" class="recordDisplayWeight"></div><div id="recordDisplayWeight" class="recordDisplayWeight"></div><div id="recordRecovery" class="notice"></div></div>
 <div class="card">
 <label for="profileSelect">Профіль спортсмена</label><select id="profileSelect"><option value="">Поки немає профілів</option></select>
 <div id="profileSummary" class="notice">Заверши перше завдання, щоб створити особисту статистику.</div>
@@ -64,7 +65,7 @@ footer{text-align:center;color:#7186a1;font-size:11px;padding:8px 0 18px}
 <section class="screen" id="records">
 <div class="topline"><h1>Мої рекорди</h1><button type="button" class="quiet" id="backFromRecords">Назад</button></div>
 <p>Записуй результати у чотирьох напрямах: сила, витривалість, швидкість і координація. Графік покаже динаміку останніх записів.</p>
-<div class="card"><div id="recordProfileForm"><label for="recordName">Ім’я</label><input id="recordName" maxlength="40" autocomplete="name" placeholder="Введи своє ім’я"><label for="recordNickname">Унікальний нікнейм</label><input id="recordNickname" maxlength="20" autocapitalize="none" autocomplete="off" placeholder="Наприклад, sport_fox"><label for="recordCity">Місто</label><input id="recordCity" maxlength="40" placeholder="Твоє місто"><label for="recordWeight">Вага (приватно)</label><input id="recordWeight" type="number" min="1" max="500" step="0.1" inputmode="decimal" placeholder="Вага у кг"><button type="button" class="primary" id="saveRecordProfile">Зберегти дані та створити профіль</button><div id="recordProfileStatus" class="notice">Нікнейм має бути унікальним. Вага залишиться приватною.</div></div><div id="recordProfileDisplay" class="recordProfileDisplay" hidden><button type="button" class="quiet profileEdit" id="editRecordProfile">Редагувати</button><div id="recordDisplayName" class="recordDisplayName"></div><div id="recordDisplayNickname" class="recordDisplayWeight"></div><div id="recordDisplayCity" class="recordDisplayWeight"></div><div id="recordDisplayWeight" class="recordDisplayWeight"></div><div id="recordRecovery" class="notice"></div></div><div id="recordFields"></div></div>
+<div class="card"><div id="recordFields"></div></div></div>
 <div class="card"><strong>Журнал рекордів</strong><div id="recordJournal" class="notice">Поки немає записів.</div></div>
 <div class="notice">Кожне збереження додає запис із датою. Для бігу та човникового бігу менший час означає покращення. Виконуй тести у комфортному темпі, з розминкою та відпочинком; не перевіряй результат через біль або погане самопочуття.</div>
 </section>
@@ -173,7 +174,7 @@ function renderProfile(){
  achievementDefs.forEach(a=>{const unlocked=p.unlocked.includes(a.id);const card=document.createElement('div');card.className='achievement'+(unlocked?'':' locked');const icon=document.createElement('div');icon.className='medal';icon.textContent=a.icon;const title=document.createElement('strong');title.textContent=a.title;const desc=document.createElement('small');desc.textContent=a.description;const status=document.createElement('small');status.textContent=unlocked?'Відкрито ✓':'Ще не відкрито';card.append(icon,title,desc,status);grid.append(card)});
  if(!p.history.length){const li=document.createElement('li');li.className='empty';li.textContent='Поки немає записів.';history.append(li)}else p.history.forEach(entry=>{const li=document.createElement('li');li.textContent=entry.date+' · '+entry.text;history.append(li)});
 }
-$('openProfile').addEventListener('click',()=>{refreshProfileSelect();showScreen('profile')});
+$('openProfile').addEventListener('click',()=>{refreshRecords();refreshProfileSelect();showScreen('profile')});
 $('backFromProfile').addEventListener('click',()=>showScreen('setup'));
 $('profileSelect').addEventListener('change',renderProfile);
 
