@@ -1,6 +1,20 @@
 const ALLOWED_ORIGIN = "https://muscletonus-cmyk.github.io";
 const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 
+// Short-lived in-memory throttling only: no IP addresses or device identifiers are persisted.
+const requestWindows = new Map();
+function allowRequest(key, limit, windowMs) {
+  const now=Date.now(), current=requestWindows.get(key);
+  if(!current || now-current.started>=windowMs) {
+    requestWindows.set(key,{started:now,count:1});
+    if(requestWindows.size>5000) for(const [k,v] of requestWindows) if(now-v.started>windowMs*2) requestWindows.delete(k);
+    return true;
+  }
+  if(current.count>=limit) return false;
+  current.count++;
+  return true;
+}
+
 async function makeAdminToken(secret, expires) {
   const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
   const sig=new Uint8Array(await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(String(expires))));
@@ -33,7 +47,7 @@ export default {
       "Access-Control-Allow-Origin":ALLOWED_ORIGIN,"Access-Control-Allow-Methods":"GET, POST, OPTIONS",
       "Access-Control-Allow-Headers":"Content-Type","Vary":"Origin"
     }});
-    if(pathname==="/api/admin/auth") {
+    const clientKey=request.headers.get("CF-Connecting-IP")||"unknown";\n    if(pathname==="/api/admin/auth") {\n      if(!allowRequest("admin-auth:"+clientKey,5,15*60*1000))return json({error:"Забагато спроб входу. Спробуй пізніше."},429);
       if(request.method!=="POST")return json({error:"Method not allowed"},405);
       if(!env.ADMIN_PASSWORD)return json({error:"Адміністратор ще не налаштований на сервері."},503);
       let body;try{body=await request.json()}catch{return json({error:"Некоректний запит."},400)}
@@ -41,13 +55,13 @@ export default {
       const expires=Date.now()+12*60*60*1000;
       return json({ok:true,token:await makeAdminToken(env.ADMIN_PASSWORD,expires)});
     }
-    if(pathname==="/api/admin/verify") {
+    if(pathname==="/api/admin/verify") {\n      if(!allowRequest("admin-verify:"+clientKey,40,60*1000))return json({ok:false,error:"Забагато запитів."},429);
       if(request.method!=="POST")return json({error:"Method not allowed"},405);
       if(!env.ADMIN_PASSWORD)return json({ok:false},503);
       let body;try{body=await request.json()}catch{return json({ok:false},400)}
       return json({ok:await validAdminToken(env.ADMIN_PASSWORD,body.token)});
     }
-    if(pathname==="/api/admin/athletes") {
+    if(pathname==="/api/admin/athletes") {\n      if(!allowRequest("admin-list:"+clientKey,20,60*1000))return json({error:"Забагато запитів."},429);
       if(request.method!=="POST")return json({error:"Method not allowed"},405);
       if(!env.ADMIN_PASSWORD)return json({error:"Адміністратор не налаштований."},503);
       let body;try{body=await request.json()}catch{return json({error:"Некоректний запит."},400)}
@@ -55,7 +69,14 @@ export default {
       const id=env.SOCIAL_HUB.idFromName("global");
       return env.SOCIAL_HUB.get(id).fetch(new Request("https://social.internal/admin-list",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"adminList",adminKey:env.ADMIN_PASSWORD})}));
     }
-    if(pathname==="/api/social") {if(request.method!=="POST")return json({error:"Method not allowed"},405);const id=env.SOCIAL_HUB.idFromName("global");return env.SOCIAL_HUB.get(id).fetch(request);}
+    if(pathname==="/api/social") {
+      if(request.method!=="POST")return json({error:"Method not allowed"},405);
+      if(!allowRequest("social:"+clientKey,90,60*1000))return json({error:"Забагато запитів. Спробуй за хвилину."},429);
+      const length=Number(request.headers.get("Content-Length")||0);
+      if(length>32000)return json({error:"Запит завеликий."},413);
+      const id=env.SOCIAL_HUB.idFromName("global");
+      return env.SOCIAL_HUB.get(id).fetch(request);
+    }
     if(pathname==="/api/room") {
       if(request.method!=="GET" && request.method!=="POST") return json({error:"Method not allowed"},405);
       const code=(url.searchParams.get("code")||"");
@@ -150,7 +171,7 @@ export class SocialHub {
     if(action==="adminList"){
       if(!this.env.ADMIN_PASSWORD||b.adminKey!==this.env.ADMIN_PASSWORD)return json({error:"Доступ заборонено."},403);
       const athletes=Object.values(users).filter(u=>u.adminVisible===true).map(u=>({
-        nickname:u.nickname,name:u.name,stats:u.stats||{},records:u.records||{},updatedAt:u.updatedAt||null
+        nickname:u.nickname,name:u.name,stats:u.stats||{},records:u.records||{}
       })).sort((a,b)=>String(a.nickname).localeCompare(String(b.nickname)));
       return json({athletes});
     }
