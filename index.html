@@ -63,10 +63,10 @@ footer{text-align:center;color:#7186a1;font-size:11px;padding:8px 0 18px}
 </section>
 <section class="screen" id="records">
 <div class="topline"><h1>Мої рекорди</h1><button type="button" class="quiet" id="backFromRecords">Назад</button></div>
-<p>Записуй особисті результати та відстежуй, як змінюються твої показники.</p>
+<p>Записуй результати у чотирьох напрямах: сила, витривалість, швидкість і координація. Графік покаже динаміку останніх записів.</p>
 <div class="card"><label for="recordsProfile">Профіль спортсмена</label><select id="recordsProfile"><option value="">Обери спортсмена</option></select><div id="recordFields"></div></div>
 <div class="card"><strong>Журнал рекордів</strong><div id="recordJournal" class="notice">Поки немає записів.</div></div>
-<div class="notice">Кожне збереження додає новий запис із датою та порівнянням із попереднім результатом. Старі записи не видаляються.</div>
+<div class="notice">Кожне збереження додає запис із датою. Для бігу та човникового бігу менший час означає покращення. Виконуй тести у комфортному темпі, з розминкою та відпочинком; не перевіряй результат через біль або погане самопочуття.</div>
 </section>
 <section class="screen" id="game">
 <div class="topline"><div><h1>Ігрове поле</h1><div class="turn" id="turn"></div></div><div class="stats" id="stats"></div></div>
@@ -170,11 +170,17 @@ $('profileSelect').addEventListener('change',renderProfile);
 
 const RECORD_STORAGE_KEY='yotaSportPersonalRecordsV1';
 const recordTypes=[
-{id:'pullups',name:'Рекорд підтягувань',unit:'повторень'},
-{id:'pushups',name:'Рекорд віджимань',unit:'повторень'},
-{id:'squats',name:'Рекорд присідань',unit:'повторень'},
-{id:'plank',name:'Рекорд планки',unit:'секунд'},
-{id:'wallSit',name:'Рекорд позиції в напівприсяді',unit:'секунд'}
+{id:'pullups',category:'СИЛА',name:'Підтягування',unit:'повторень'},
+{id:'pushups',category:'СИЛА',name:'Віджимання',unit:'повторень'},
+{id:'squats',category:'СИЛА',name:'Присідання',unit:'повторень'},
+{id:'plank',category:'СИЛА',name:'Планка',unit:'секунд'},
+{id:'wallSit',category:'СИЛА',name:'Утримання напівприсяду біля стіни',unit:'секунд'},
+{id:'ropeSkips',category:'ВИТРИВАЛІСТЬ',name:'Стрибки на скакалці за 1 хвилину',unit:'разів'},
+{id:'walk6min',category:'ВИТРИВАЛІСТЬ',name:'Дистанція ходьби за 6 хвилин',unit:'метрів'},
+{id:'run1km',category:'ВИТРИВАЛІСТЬ',name:'Біг 1 км',unit:'секунд'},
+{id:'sprint30m',category:'ШВИДКІСТЬ',name:'Біг 30 метрів',unit:'секунд',lowerBetter:true},
+{id:'shuttleRun',category:'ШВИДКІСТЬ',name:'Човниковий біг 4 × 10 м',unit:'секунд',lowerBetter:true},
+{id:'balance',category:'КООРДИНАЦІЯ',name:'Баланс на одній нозі',unit:'секунд'}
 ];
 function readRecordData(){try{return JSON.parse(localStorage.getItem(RECORD_STORAGE_KEY)||'{}')}catch{return {}}}
 function saveRecordData(data){try{localStorage.setItem(RECORD_STORAGE_KEY,JSON.stringify(data))}catch(error){console.warn('Record storage unavailable',error)}}
@@ -189,13 +195,15 @@ function renderRecordFields(){
  const name=$('recordsProfile').value,wrap=$('recordFields'),journal=$('recordJournal');wrap.replaceChildren();journal.replaceChildren();
  if(!name){journal.textContent='Поки немає записів.';return}
  const data=readRecordData()[name]||{};
+ let lastCategory='';
  recordTypes.forEach(type=>{
+  if(type.category!==lastCategory){const heading=document.createElement('div');heading.textContent=type.category;heading.style.cssText='margin:18px 0 5px;color:#9fc8f5;font-size:12px;font-weight:850;letter-spacing:1.5px';wrap.append(heading);lastCategory=type.category;}
   const history=data[type.id]||[],latest=history[history.length-1],row=document.createElement('div');row.className='recordRow';
   const info=document.createElement('div'),title=document.createElement('div'),unit=document.createElement('div'),current=document.createElement('div');
   title.className='recordName';title.textContent=type.name;unit.className='recordUnit';unit.textContent=type.unit;
-  current.className='recordCurrent';current.textContent=latest?'Поточний показник: '+latest.value+' '+type.unit+' · '+latest.date:'Ще не зафіксовано';
+  current.className='recordCurrent';current.textContent=latest?'Останній результат: '+latest.value+' '+type.unit+' · '+latest.date:'Ще не зафіксовано';
   info.append(title,unit,current);
-  const input=document.createElement('input');input.type='number';input.min='1';input.step='1';input.inputMode='numeric';input.placeholder=type.unit==='секунд'?'Секунди':'Повторення';input.setAttribute('aria-label',type.name+' у '+type.unit);
+  const input=document.createElement('input');input.type='number';input.min='1';input.step='1';input.inputMode='numeric';input.placeholder=type.unit==='секунд'?'Секунди':type.unit==='метрів'?'Метри':'Кількість';input.setAttribute('aria-label',type.name+' у '+type.unit);
   const save=document.createElement('button');save.type='button';save.className='recordSave';save.textContent='Зберегти';
   save.addEventListener('click',()=>{
    const value=Number(input.value);
@@ -208,12 +216,37 @@ function renderRecordFields(){
   row.append(info,input,save);wrap.append(row);
  });
  const entries=[];
- for(const type of recordTypes)(data[type.id]||[]).forEach((entry,index)=>entries.push({type,entry,index}));
+ for(const type of recordTypes)(data[type.id]||[]).forEach(entry=>entries.push({type,entry}));
  entries.sort((a,b)=>(b.entry.timestamp||0)-(a.entry.timestamp||0));
  if(!entries.length){journal.textContent='Поки немає записів.';return}
+ const chartTitle=document.createElement('div');chartTitle.textContent='ГРАФІК ПРОГРЕСУ';chartTitle.style.cssText='margin:4px 0 10px;color:#9fc8f5;font-size:12px;font-weight:850;letter-spacing:1.5px';journal.append(chartTitle);
+ recordTypes.forEach(type=>{
+  const values=(data[type.id]||[]).slice(-8);
+  if(values.length<2)return;
+  const panel=document.createElement('div');panel.className='recordLog';
+  const heading=document.createElement('strong');heading.textContent=type.name+' · '+type.unit;panel.append(heading);
+  const chart=document.createElement('div');chart.style.cssText='display:flex;align-items:end;gap:6px;height:92px;margin-top:12px;padding:0 2px 18px;border-bottom:1px solid #38516c';
+  const max=Math.max(...values.map(v=>v.value),1),min=Math.min(...values.map(v=>v.value));
+  values.forEach((entry,i)=>{
+   const col=document.createElement('div');col.style.cssText='flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:4px';
+   const val=document.createElement('small');val.textContent=String(entry.value);val.style.cssText='font-size:10px;color:#cfe4ff;white-space:nowrap';
+   const bar=document.createElement('div');const height=18+((entry.value-min)/(max-min||1))*42;bar.style.cssText='width:100%;max-width:28px;height:'+height+'px;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#5bb6ff,#2673bd)';
+   const label=document.createElement('small');label.textContent=String(i+1);label.style.cssText='font-size:9px;color:#9aacc5';
+   col.append(val,bar,label);chart.append(col);
+  });
+  panel.append(chart);journal.append(panel);
+ });
+ const journalTitle=document.createElement('div');journalTitle.textContent='ІСТОРІЯ ЗАПИСІВ';journalTitle.style.cssText='margin:18px 0 8px;color:#9fc8f5;font-size:12px;font-weight:850;letter-spacing:1.5px';journal.append(journalTitle);
  entries.forEach(({type,entry})=>{
   const item=document.createElement('div');item.className='recordLog';
-  const change=entry.previous===null?'Перший зафіксований результат':(entry.value>entry.previous?'Покращення на '+(entry.value-entry.previous):entry.value<entry.previous?'Зміна на '+(entry.value-entry.previous):'Без змін')+' '+type.unit+' (попередній: '+entry.previous+')';
+  let change='Перший зафіксований результат';
+  if(entry.previous!==null&&entry.previous!==undefined){
+   const improved=type.lowerBetter?entry.value<entry.previous:entry.value>entry.previous;
+   const worsened=type.lowerBetter?entry.value>entry.previous:entry.value<entry.previous;
+   const delta=Math.abs(entry.value-entry.previous);
+   change=improved?'Покращення на '+delta:worsened?'Зміна на '+delta:'Без змін';
+   change+=' '+type.unit+' (попередній: '+entry.previous+')';
+  }
   const strong=document.createElement('strong');strong.textContent=type.name+': '+entry.value+' '+type.unit;
   const detail=document.createElement('div');detail.textContent=change;
   const date=document.createElement('small');date.textContent=entry.date;
