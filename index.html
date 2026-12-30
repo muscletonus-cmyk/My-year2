@@ -162,6 +162,14 @@ async function initAdmin(){
 $('openAdmin').addEventListener('click',async()=>{const token=localStorage.getItem(ADMIN_TOKEN_KEY);if(!token||!await verifyAdminToken(token)){localStorage.removeItem(ADMIN_TOKEN_KEY);$('openAdmin').hidden=true;alert('Сеанс адміністратора завершився. Увійди повторно.');return}showScreen('admin')});
 $('backFromAdmin').addEventListener('click',()=>showScreen('setup'));
 $('adminLogout').addEventListener('click',()=>{localStorage.removeItem(ADMIN_TOKEN_KEY);$('openAdmin').hidden=true;showScreen('setup')});
+// Hidden administrator entry: tap the YOTA logo five times within 3 seconds.
+let adminSecretGestureCount=0,adminSecretGestureTimer=null;
+document.querySelector('.logo').addEventListener('click',()=>{
+ adminSecretGestureCount++;
+ clearTimeout(adminSecretGestureTimer);
+ adminSecretGestureTimer=setTimeout(()=>{adminSecretGestureCount=0},3000);
+ if(adminSecretGestureCount>=5){adminSecretGestureCount=0;clearTimeout(adminSecretGestureTimer);adminLogin();}
+});
 initAdmin();
 
 
