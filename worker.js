@@ -5,7 +5,7 @@ function json(data, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: {
     "Content-Type":"application/json; charset=utf-8",
     "Access-Control-Allow-Origin":ALLOWED_ORIGIN,
-    "Access-Control-Allow-Methods":"POST, OPTIONS",
+    "Access-Control-Allow-Methods":"GET, POST, OPTIONS",
     "Access-Control-Allow-Headers":"Content-Type",
     "Vary":"Origin","Cache-Control":"no-store"
   }});
@@ -20,17 +20,13 @@ export default {
       "Access-Control-Allow-Origin":ALLOWED_ORIGIN,"Access-Control-Allow-Methods":"GET, POST, OPTIONS",
       "Access-Control-Allow-Headers":"Content-Type","Vary":"Origin"
     }});
-
-    // Multiplayer rooms use Durable Objects only. No AI model is called.
     if(pathname==="/api/room") {
       if(request.method!=="GET" && request.method!=="POST") return json({error:"Method not allowed"},405);
-      const code=(url.searchParams.get("code")||"").toUpperCase();
+      const code=(url.searchParams.get("code")||"");
       if(!/^\d{5}$/.test(code)) return json({error:"Код кімнати має містити рівно 5 цифр."},400);
       const id=env.GAME_ROOMS.idFromName(code);
       return env.GAME_ROOMS.get(id).fetch(request);
     }
-
-    // Fail closed: no paid or metered AI generation.
     const AI_BILLING_DISABLED=true;
     if(AI_BILLING_DISABLED && (pathname==="/api/chat"||pathname==="/api/image"))
       return json({error:"AI generation is paused to prevent any possible model charges. No AI model was called."},503);
@@ -40,8 +36,8 @@ export default {
 
 export class GameRoom {
   constructor(state, env) { this.state=state; this.env=env; this.room=null; }
+  async load(){if(!this.room)this.room=await this.state.storage.get("room")||null;}
   async fetch(request) {
-    if(!this.room) this.room=await this.state.storage.get("room")||null;
     if(request.headers.get("Upgrade")!=="websocket") return new Response("WebSocket required",{status:426});
     const pair=new WebSocketPair(), client=pair[0], server=pair[1];
     this.state.acceptWebSocket(server);
@@ -49,47 +45,53 @@ export class GameRoom {
     return new Response(null,{status:101,webSocket:client});
   }
   async onMessage(ws, raw) {
-    if(!this.room) this.room=await this.state.storage.get("room")||null;
+    await this.load();
     let msg; try { msg=JSON.parse(raw); } catch { return this.send(ws,{type:"error",message:"Некоректне повідомлення."}); }
     if(msg.type==="create" || msg.type==="join") {
-      const name=String(msg.name||"Гравець").trim().slice(0,22)||"Гравець";
-      if(!this.room) {
-        if(msg.type!=="create") return this.send(ws,{type:"error",message:"Кімнату ще не створено."});
-        this.room={players:[],game:null,createdAt:Date.now()};
-      }
-      if(msg.type==="create" && this.room.players.length) return this.send(ws,{type:"error",message:"Кімната вже існує."});
-      if(this.room.players.length>=4) return this.send(ws,{type:"error",message:"У кімнаті вже 4 учасники."});
-      if(msg.type==="join" && this.room.game) return this.send(ws,{type:"error",message:"Гра вже почалася. Приєднатися можна до наступної гри."});
-      const existing=this.room.players.find(p=>p.name===name);
-      const id=existing?.id||crypto.randomUUID();
-      if(!existing) this.room.players.push({id,name});
+      const name=String(msg.name||"").trim().slice(0,22);
+      if(!name) return this.send(ws,{type:"error",message:"Введи ім’я спортсмена."});
+      if(msg.type==="create") {
+        if(this.room && this.room.players?.length) return this.send(ws,{type:"error",message:"Кімната з таким кодом уже існує. Обери інші 5 цифр."});
+        this.room={hostId:crypto.randomUUID(),players:[],game:null,boardSize:[50,100,150].includes(Number(msg.boardSize))?Number(msg.boardSize):50,createdAt:Date.now()};
+      } else if(!this.room) return this.send(ws,{type:"error",message:"Кімнату ще не створено. Перевір код."});
+      if(this.room.game) return this.send(ws,{type:"error",message:"Гра вже почалася. Приєднатися можна до наступної гри."});
+      if(this.room.players.length>=4) return this.send(ws,{type:"error",message:"У кімнаті вже 4 спортсмени."});
+      const id=msg.type==="create"?this.room.hostId:crypto.randomUUID();
+      this.room.players.push({id,name});
       ws.serializeAttachment({joined:true,playerId:id});
       this.send(ws,{type:"joined",playerId:id});
       await this.save(); this.broadcast(); return;
     }
     const attachment=ws.deserializeAttachment()||{};
-    if(!attachment.joined || !this.room) return this.send(ws,{type:"error",message:"Спочатку приєднайтеся до кімнати."});
+    if(!attachment.joined || !this.room) return this.send(ws,{type:"error",message:"Спочатку приєднайся до кімнати."});
+    if(msg.type==="start") {
+      if(attachment.playerId!==this.room.hostId) return this.send(ws,{type:"error",message:"Почати гру може лише творець кімнати."});
+      if(this.room.game) return this.send(ws,{type:"error",message:"Гра вже розпочалася."});
+      if(!msg.state || !Array.isArray(msg.state.tasks) || msg.state.tasks.length!==this.room.boardSize)
+        return this.send(ws,{type:"error",message:"Не вдалося підготувати ігрове поле."});
+      msg.state.players=this.room.players.map(p=>p.name);
+      this.room.game=msg.state;
+      await this.save();this.broadcast();return;
+    }
     if(msg.type==="state") {
-      const activeId=this.room.game ? this.room.players[this.room.game.current]?.id : this.room.players[0]?.id;
-      if(activeId!==attachment.playerId) return this.send(ws,{type:"error",message:"Зараз не твій хід."});
-      if(msg.state && typeof msg.state==="object" && JSON.stringify(msg.state).length<90000) {
-        this.room.game=msg.state; await this.save(); this.broadcast();
+      if(!this.room.game) return this.send(ws,{type:"error",message:"Гра ще не почалася."});
+      const previousIndex=this.room.game.current||0;
+      const previousPlayer=this.room.players[previousIndex]?.id;
+      if(previousPlayer!==attachment.playerId) return this.send(ws,{type:"error",message:"Зараз не твій хід."});
+      if(msg.state && typeof msg.state==="object" && Array.isArray(msg.state.tasks) && msg.state.tasks.length===this.room.boardSize && JSON.stringify(msg.state).length<90000) {
+        msg.state.players=this.room.players.map(p=>p.name);
+        this.room.game=msg.state;await this.save();this.broadcast();
       }
-    } else if(msg.type==="rename") {
-      const player=this.room.players.find(p=>p.id===attachment.playerId);
-      if(player && typeof msg.name==="string") { player.name=msg.name.trim().slice(0,22)||player.name; await this.save(); this.broadcast(); }
     }
   }
   async save(){await this.state.storage.put("room",this.room);}
   send(ws,data){try{ws.send(JSON.stringify(data));}catch{}}
   broadcast(){
+    if(!this.room)return;
     const payload=JSON.stringify({type:"room",room:this.room});
-    for(const ws of this.state.getWebSockets()) try{ws.send(payload);}catch{}
+    for(const ws of this.state.getWebSockets())try{ws.send(payload);}catch{}
   }
   async webSocketMessage(ws,message){await this.onMessage(ws,message);}
-  async webSocketClose(){this.broadcast();}
-  async webSocketError(){this.broadcast();}
-  async alarm(){}
-  async blockConcurrencyWhileInit(){}
-  async fetchInit(){this.room=await this.state.storage.get("room")||null;}
+  async webSocketClose(){await this.load();this.broadcast();}
+  async webSocketError(){await this.load();this.broadcast();}
 }
