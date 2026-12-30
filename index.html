@@ -108,7 +108,7 @@ function setMode(mode){
  if(offline){
   if(roomSocket){const old=roomSocket;roomSocket=null;old.close();}
   onlineMode=false;roomCode='';clientPlayerId='';roomHost=false;window.currentRoom=null;
-  window.history.replaceState({},'',location.pathname);
+  if(!(location.hash==='#admin-login'||new URLSearchParams(location.search).get('admin-login')==='1'))window.history.replaceState({},'',location.pathname);
   $('start').textContent='Створити ігрове поле';
  }else{
   $('roomStatus').textContent='Створи кімнату або введи код, щоб приєднатися.';
