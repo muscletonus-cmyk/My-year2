@@ -41,12 +41,12 @@ footer{text-align:center;color:#7186a1;font-size:11px;padding:8px 0 18px}
 <section class="screen active" id="setup">
 <h1>Спортивний виклик</h1><p>Спочатку обери режим гри. Його можна змінити до початку матчу.</p>
 <div class="modeSwitch"><button type="button" id="modeOffline" class="secondary">На одному телефоні</button><button type="button" id="modeOnline" class="quiet">Онлайн</button></div>
-<div class="card">
+<div class="card" id="offlineCard">
 <label for="count">Кількість учасників</label><select id="count"><option value="1">1 учасник</option><option value="2">2 учасники</option><option value="3">3 учасники</option><option value="4">4 учасники</option></select>
 <div id="names" class="player-fields"></div>
 <button class="primary" id="start">Створити ігрове поле</button>
 </div>
-<div class="card" id="onlineCard"><strong>Онлайн-гра з товаришем</strong><p>Введи будь-які 5 цифр і створи кімнату. Надішли цей код друзям, щоб вони приєдналися зі своїх телефонів.</p><label for="onlineName">Твоє ім’я в грі</label><input id="onlineName" maxlength="22" placeholder="Твоє ім’я"><button class="primary" id="createRoom">Створити кімнату за кодом</button><label for="roomCode">Або введи код кімнати</label><input id="roomCode" maxlength="5" inputmode="numeric" pattern="[0-9]{5}" placeholder="5 цифр"><button class="primary secondary" id="joinRoom">Приєднатися до кімнати</button><div class="notice" id="roomStatus" aria-live="polite">Безкоштовний сервер має ліміти; при їх вичерпанні гра може тимчасово бути недоступною.</div><button class="quiet" id="shareRoom" style="width:100%;margin-top:10px">Скопіювати посилання-запрошення</button></div><div class="notice">Виконуйте вправи лише у комфортному темпі. Можна відпочити або пропустити будь-яке завдання. Не потрібно виконувати вправу через біль чи погане самопочуття.</div>
+<div class="card" id="onlineCard" style="display:none"><strong>Онлайн-гра з товаришем</strong><p>Введи будь-які 5 цифр і створи кімнату. Надішли цей код друзям, щоб вони приєдналися зі своїх телефонів.</p><label for="onlineName">Твоє ім’я в грі</label><input id="onlineName" maxlength="22" placeholder="Твоє ім’я"><button class="primary" id="createRoom">Створити кімнату за кодом</button><label for="roomCode">Або введи код кімнати</label><input id="roomCode" maxlength="5" inputmode="numeric" pattern="[0-9]{5}" placeholder="5 цифр"><button class="primary secondary" id="joinRoom">Приєднатися до кімнати</button><div class="notice" id="roomStatus" aria-live="polite">Безкоштовний сервер має ліміти; при їх вичерпанні гра може тимчасово бути недоступною.</div><button class="quiet" id="shareRoom" style="width:100%;margin-top:10px">Скопіювати посилання-запрошення</button></div><div class="notice">Виконуйте вправи лише у комфортному темпі. Можна відпочити або пропустити будь-яке завдання. Не потрібно виконувати вправу через біль чи погане самопочуття.</div>
 </section>
 <section class="screen" id="game">
 <div class="topline"><div><h1>Ігрове поле</h1><div class="turn" id="turn"></div></div><div class="stats" id="stats"></div></div>
@@ -68,14 +68,8 @@ let selectedMode='offline';
 function setMode(mode){
  selectedMode=mode;
  const offline=mode==='offline';
- $('count').parentElement.style.display=offline?'':'none';
- $('start').style.display=offline?'':'none';
- $('onlineName').parentElement.style.display=offline?'none':'';
- $('createRoom').style.display=offline?'none':'';
- $('roomCode').parentElement.style.display=offline?'none':'';
- $('joinRoom').style.display=offline?'none':'';
- $('shareRoom').style.display=offline?'none':'';
- $('roomStatus').style.display=offline?'none':'';
+ $('offlineCard').style.display=offline?'':'none';
+ $('onlineCard').style.display=offline?'none':'';
  $('modeOffline').className=offline?'modeActive':'quiet';
  $('modeOnline').className=offline?'quiet':'modeActive';
  $('modeOffline').setAttribute('aria-pressed',String(offline));
