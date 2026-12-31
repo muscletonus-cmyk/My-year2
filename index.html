@@ -565,6 +565,12 @@ main{padding:8px 0 112px!important}
 }
 @media(max-height:740px){.yotaHomeHero{height:205px}.yotaAction{min-height:90px}}
 
+
+/* Shared YOTA SPORT wordmark on every inner screen */
+.screen:not(#menu):not(#duelSetup) .topline{position:relative;padding-top:27px}
+.screen:not(#menu):not(#duelSetup) .topline:before{content:"╱╱  YOTA SPORT";position:absolute;top:0;left:4px;color:#e8f4ff;font-size:11px;font-style:italic;font-weight:950;letter-spacing:1.15px}
+.screen:not(#menu):not(#duelSetup) .topline:before::first-letter{color:var(--cyan)}
+
 </style>
 </head>
 <body><div class="app">
