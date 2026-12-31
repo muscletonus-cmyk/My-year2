@@ -206,6 +206,41 @@ footer{text-align:center;color:#7186a1;font-size:11px;padding:8px 0 18px}
 #menu button:active{filter:brightness(1.12);transform:scale(.985)}
 @media(max-width:370px){#menu .homeHero{height:205px}#menu .homeFeature{height:137px}#menu .homeFeature strong{font-size:15px}#menu .homeSectionHead h2{font-size:16px}}
 
+
+/* Compact home layout for common phone screens */
+#menu{padding-top:8px!important;padding-bottom:76px!important}
+#menu .homeWelcome{margin:1px 2px 11px;gap:8px}
+#menu .homeEyebrow{font-size:9px;margin-bottom:5px}
+#menu .homeWelcome h1{font-size:clamp(25px,6.5vw,32px);line-height:1}
+#menu .homeWelcome p{font-size:11px;line-height:1.25;margin-top:6px;max-width:260px}
+#menu .homeAvatar{width:38px;height:38px;flex-basis:38px;border-radius:13px;font-size:20px}
+#menu .homeHero{height:clamp(132px,24vh,178px);border-radius:17px}
+#menu .homeHeroText{left:14px;bottom:12px;gap:5px}
+#menu .homeHeroText small,#menu .homeTileText small,#menu .homeFeature small,#menu .homeFriends small{font-size:8px}
+#menu .homeHeroText strong{font-size:clamp(23px,6vw,28px)}
+#menu .homeHeroText em{font-size:10px}
+#menu .homeHeroIcon{width:30px;height:30px;right:11px;top:11px;border-radius:10px;font-size:18px}
+#menu .homeSectionHead{margin:13px 3px 7px}
+#menu .homeSectionHead h2{font-size:16px}
+#menu .homeSectionHead>span{font-size:8px}
+#menu .homeDuel{height:clamp(88px,15vh,118px);border-radius:15px}
+#menu .homeTileText{left:13px;bottom:10px;gap:4px}
+#menu .homeTileText strong{font-size:23px}
+#menu .homeTileText em{font-size:9px}
+#menu .homeFeatureGrid{gap:8px}
+#menu .homeFeature{height:clamp(92px,16vh,118px);border-radius:14px}
+#menu .homeFeature>span:last-child{left:10px;bottom:8px;gap:3px}
+#menu .homeFeature strong{font-size:14px}
+#menu .homeFeature em{font-size:9px}
+#menu .homeFriends{min-height:52px;margin-top:8px;padding:7px 10px;gap:9px;border-radius:13px}
+#menu .homeFriendsIcon{width:32px;height:32px;border-radius:10px;font-size:20px}
+#menu .homeFriends strong{font-size:12px}
+#menu .homeFriends>b{font-size:22px}
+#menu .homeBottomNav{padding:5px 10px calc(5px + env(safe-area-inset-bottom))}
+#menu .homeBottomNav button{font-size:9px;gap:2px;padding:3px 2px}
+#menu .homeBottomNav button span{font-size:18px}
+@media(max-height:740px){#menu .homeHero{height:125px}#menu .homeDuel{height:84px}#menu .homeFeature{height:86px}#menu .homeSectionHead{margin:10px 3px 6px}#menu .homeWelcome{margin-bottom:8px}#menu .homeWelcome p{display:none}}
+
 </style>
 </head>
 <body><div class="app">
@@ -214,15 +249,15 @@ footer{text-align:center;color:#7186a1;font-size:11px;padding:8px 0 18px}
 <section class="screen active" id="menu">
 <div class="homeWelcome"><div><div class="homeEyebrow">ТВІЙ СПОРТИВНИЙ ПРОСТІР</div><h1>Час рухатись<br><span>до перемоги!</span></h1><p>Тренуйся, кидай виклики та фіксуй власні досягнення.</p></div><div class="homeAvatar">Y</div></div>
 <button type="button" class="homeHero" id="openClassic">
-<img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=85" alt="Сучасний спортивний зал">
+<img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1200&q=85" alt="Сучасний спортивний зал">
 <span class="homePhotoShade"></span><span class="homeHeroText"><small>ГОЛОВНИЙ ВИКЛИК</small><strong>СПОРТИВНИЙ<br>ВИКЛИК</strong><em>Обрати тренування <b>›</b></em></span><span class="homeHeroIcon">↗</span>
 </button>
 <div class="homeSectionHead"><h2>Обирай свій режим</h2><span>YOTA SPORT</span></div>
-<button type="button" class="homeDuel" id="openDuel"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1000&q=85" alt="Спортсмен тренується"><span class="homePhotoShade"></span><span class="homeTileText"><small>ЗМАГАЙСЯ З ДРУГОМ</small><strong>ДУЕЛЬ</strong><em>Хто сильніший сьогодні? <b>›</b></em></span></button>
+<button type="button" class="homeDuel" id="openDuel"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1000&q=85" alt="Спортсмен тренується"><span class="homePhotoShade"></span><span class="homeTileText"><small>ЗМАГАЙСЯ З ДРУГОМ</small><strong>ДУЕЛЬ</strong><em>Хто сильніший сьогодні? <b>›</b></em></span></button>
 <div class="homeSectionHead"><h2>Твій прогрес</h2><span>ТВОЇ РЕЗУЛЬТАТИ</span></div>
 <div class="homeFeatureGrid">
-<button type="button" class="homeFeature homeAchievements" id="menuProfile"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=85" alt="Спортивне тренування"><span class="homePhotoShade"></span><span><small>ТВІЙ ШЛЯХ</small><strong>Досягнення</strong><em>Особистий кабінет ›</em></span></button>
-<button type="button" class="homeFeature homeRecords" id="menuRecords"><img src="https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&fit=crop&w=800&q=85" alt="Спортивні гантелі"><span class="homePhotoShade"></span><span><small>НОВІ ВЕРШИНИ</small><strong>Мої рекорди</strong><em>Переглянути ›</em></span></button>
+<button type="button" class="homeFeature homeAchievements" id="menuProfile"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=85" alt="Спортивне тренування"><span class="homePhotoShade"></span><span><small>ТВІЙ ШЛЯХ</small><strong>Досягнення</strong><em>Особистий кабінет ›</em></span></button>
+<button type="button" class="homeFeature homeRecords" id="menuRecords"><img src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=800&q=85" alt="Спортивні гантелі"><span class="homePhotoShade"></span><span><small>НОВІ ВЕРШИНИ</small><strong>Мої рекорди</strong><em>Переглянути ›</em></span></button>
 </div>
 <button type="button" class="homeFriends" id="menuFriends"><span class="homeFriendsIcon">♧</span><span><small>ТВОЯ КОМАНДА</small><strong>Друзі та їхні досягнення</strong></span><b>›</b></button>
 <nav class="homeBottomNav" aria-label="Головна навігація"><button type="button" class="selected" data-menu-nav="home"><span>⌂</span>Головна</button><button type="button" data-menu-nav="friends"><span>♧</span>Друзі</button><button type="button" data-menu-nav="records"><span>▤</span>Рекорди</button><button type="button" data-menu-nav="profile"><span>◉</span>Профіль</button></nav>
