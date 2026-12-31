@@ -160,12 +160,73 @@ footer{text-align:center;color:#7186a1;font-size:11px;padding:8px 0 18px}
 #duelGame .duelBidCell input{width:100%;max-width:100%;min-width:0;min-height:42px;font-size:19px}
 #duelGame .duelBidCell small{font-size:12px;text-align:left}
 @media(max-width:350px){#duelGame .duelBidCell{grid-template-columns:76px minmax(0,1fr);gap:9px;padding:8px}.duelExerciseSilhouette{width:72px;height:78px}#duelGame .duelExerciseName{font-size:15px}}
+
+/* Photo-led YOTA SPORT home — selected concept #2 */
+#menu{padding:13px 0 92px!important}
+#menu .homeWelcome{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:4px 2px 17px}
+#menu .homeEyebrow{font-size:10px;font-weight:900;letter-spacing:1.7px;color:#8fb8ff;margin-bottom:8px}
+#menu .homeWelcome h1{font-size:clamp(29px,7.5vw,38px);line-height:1.02;letter-spacing:-1px;margin:0;font-weight:950}
+#menu .homeWelcome h1 span{color:#76aaff}
+#menu .homeWelcome p{font-size:13px;line-height:1.4;color:#a9bad1;margin:9px 0 0;max-width:290px}
+#menu .homeAvatar{width:45px;height:45px;flex:0 0 45px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#397fff,#754bdb);border:1px solid #8cbaff;font-size:23px;font-weight:950;box-shadow:0 5px 18px #315fbb55}
+#menu .homeHero,#menu .homeDuel,#menu .homeFeature{position:relative;display:block;overflow:hidden;width:100%;padding:0;text-align:left;border:1px solid #46658b;border-radius:21px;background:#14243a;box-shadow:0 12px 28px #0005}
+#menu .homeHero{height:225px}
+#menu .homeHero>img,#menu .homeDuel>img,#menu .homeFeature>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#menu .homePhotoShade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,12,25,.94) 0%,rgba(7,17,34,.67) 48%,rgba(7,17,34,.08) 100%),linear-gradient(0deg,rgba(4,10,22,.55),transparent 58%)}
+#menu .homeHeroText{position:absolute;left:19px;bottom:17px;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+#menu .homeHeroText small,#menu .homeTileText small,#menu .homeFeature small,#menu .homeFriends small{font-size:9px;font-weight:950;letter-spacing:1.5px;color:#9ec7ff}
+#menu .homeHeroText strong{font-size:30px;line-height:.98;font-weight:950;letter-spacing:-.5px}
+#menu .homeHeroText em,#menu .homeTileText em{font-style:normal;font-size:12px;font-weight:750;color:#e3edff}
+#menu .homeHeroText em b,#menu .homeTileText em b{display:inline-grid;place-items:center;margin-left:6px;width:22px;height:22px;border-radius:50%;background:#347ff0;font-size:20px;vertical-align:middle}
+#menu .homeHeroIcon{position:absolute;right:15px;top:15px;width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:#347ff0;color:#fff;font-size:22px}
+#menu .homeSectionHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:21px 3px 10px}
+#menu .homeSectionHead h2{font-size:18px;font-weight:900;margin:0;letter-spacing:-.2px}
+#menu .homeSectionHead>span{font-size:9px;font-weight:850;letter-spacing:1px;color:#8199b9}
+#menu .homeDuel{height:143px}
+#menu .homeDuel .homePhotoShade{background:linear-gradient(90deg,rgba(10,13,34,.95),rgba(26,23,63,.52) 55%,rgba(11,18,37,.1)),linear-gradient(0deg,#080d1d77,transparent)}
+#menu .homeTileText{position:absolute;left:17px;bottom:14px;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+#menu .homeTileText strong{font-size:27px;font-weight:950;line-height:1}
+#menu .homeTileText em{font-size:11px}
+#menu .homeFeatureGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#menu .homeFeature{height:146px;border-radius:17px}
+#menu .homeFeature .homePhotoShade{background:linear-gradient(0deg,rgba(5,12,25,.95),rgba(5,12,25,.05) 100%)}
+#menu .homeFeature>span:last-child{position:absolute;left:12px;right:8px;bottom:11px;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+#menu .homeFeature strong{font-size:17px;font-weight:950;line-height:1.05}
+#menu .homeFeature em{font-style:normal;font-size:10px;color:#d2e1f6}
+#menu .homeRecords{border-color:#397b75}
+#menu .homeFriends{width:100%;min-height:67px;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 13px;margin-top:11px;border:1px solid #455a86;border-radius:16px;background:linear-gradient(110deg,#172a49,#201b43);color:#f3f7ff}
+#menu .homeFriendsIcon{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:#6745c9;font-size:24px}
+#menu .homeFriends>span:nth-child(2){display:flex;flex-direction:column;gap:4px;flex:1}
+#menu .homeFriends strong{font-size:14px;font-weight:850}
+#menu .homeFriends>b{font-size:27px;color:#9bbcff}
+#menu .homeBottomNav{position:fixed;z-index:10;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,760px);padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:rgba(8,16,30,.96);border-top:1px solid #2b3f5e;backdrop-filter:blur(16px)}
+#menu .homeBottomNav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 2px;background:transparent;color:#8195b2;font-size:10px;font-weight:750;border-radius:10px}
+#menu .homeBottomNav button span{font-size:21px;line-height:1.1}
+#menu .homeBottomNav button.selected{color:#8dbaff;background:#172b49}
+#menu button:active{filter:brightness(1.12);transform:scale(.985)}
+@media(max-width:370px){#menu .homeHero{height:205px}#menu .homeFeature{height:137px}#menu .homeFeature strong{font-size:15px}#menu .homeSectionHead h2{font-size:16px}}
+
 </style>
 </head>
 <body><div class="app">
 <header><div class="logo">Y</div><div><div class="brand">YOTA SPORT</div><div class="tagline">YOTA - як символ Сили маленьких але постійних кроків!</div><div class="sub">Режим тренування</div></div></header>
 <main>
-<section class="screen active" id="menu"><h1>Тренування</h1><p>Обери гру для тренування.</p><div class="card"><button type="button" class="primary" id="openClassic">СПОРТИВНИЙ ВИКЛИК</button><button type="button" class="primary secondary" id="openDuel">Дуель</button></div><button type="button" class="profile-cta" id="menuProfile">🏆 ОСОБИСТИЙ КАБІНЕТ І ДОСЯГНЕННЯ</button><button type="button" class="records-cta" id="menuRecords">🟢 МОЇ РЕКОРДИ</button><button type="button" class="friends-cta" id="menuFriends">🏋️ 👊 ДРУЗІ</button></section><section class="screen" id="setup">
+<section class="screen active" id="menu">
+<div class="homeWelcome"><div><div class="homeEyebrow">ТВІЙ СПОРТИВНИЙ ПРОСТІР</div><h1>Час рухатись<br><span>до перемоги!</span></h1><p>Тренуйся, кидай виклики та фіксуй власні досягнення.</p></div><div class="homeAvatar">Y</div></div>
+<button type="button" class="homeHero" id="openClassic">
+<img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=85" alt="Сучасний спортивний зал">
+<span class="homePhotoShade"></span><span class="homeHeroText"><small>ГОЛОВНИЙ ВИКЛИК</small><strong>СПОРТИВНИЙ<br>ВИКЛИК</strong><em>Обрати тренування <b>›</b></em></span><span class="homeHeroIcon">↗</span>
+</button>
+<div class="homeSectionHead"><h2>Обирай свій режим</h2><span>YOTA SPORT</span></div>
+<button type="button" class="homeDuel" id="openDuel"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1000&q=85" alt="Спортсмен тренується"><span class="homePhotoShade"></span><span class="homeTileText"><small>ЗМАГАЙСЯ З ДРУГОМ</small><strong>ДУЕЛЬ</strong><em>Хто сильніший сьогодні? <b>›</b></em></span></button>
+<div class="homeSectionHead"><h2>Твій прогрес</h2><span>ТВОЇ РЕЗУЛЬТАТИ</span></div>
+<div class="homeFeatureGrid">
+<button type="button" class="homeFeature homeAchievements" id="menuProfile"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=85" alt="Спортивне тренування"><span class="homePhotoShade"></span><span><small>ТВІЙ ШЛЯХ</small><strong>Досягнення</strong><em>Особистий кабінет ›</em></span></button>
+<button type="button" class="homeFeature homeRecords" id="menuRecords"><img src="https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&fit=crop&w=800&q=85" alt="Спортивні гантелі"><span class="homePhotoShade"></span><span><small>НОВІ ВЕРШИНИ</small><strong>Мої рекорди</strong><em>Переглянути ›</em></span></button>
+</div>
+<button type="button" class="homeFriends" id="menuFriends"><span class="homeFriendsIcon">♧</span><span><small>ТВОЯ КОМАНДА</small><strong>Друзі та їхні досягнення</strong></span><b>›</b></button>
+<nav class="homeBottomNav" aria-label="Головна навігація"><button type="button" class="selected" data-menu-nav="home"><span>⌂</span>Головна</button><button type="button" data-menu-nav="friends"><span>♧</span>Друзі</button><button type="button" data-menu-nav="records"><span>▤</span>Рекорди</button><button type="button" data-menu-nav="profile"><span>◉</span>Профіль</button></nav>
+</section><section class="screen" id="setup">
 <div class="topline"><h1>Спортивний виклик</h1><button type="button" class="quiet" id="backToMenu">Ігри</button></div><p>Спочатку обери режим тренування. Його можна змінити до початку матчу.</p><div class="card"><label for="level">Рівень складності та розмір поля</label><select id="level"><option value="50">Легкий — 50 квадратів</option><option value="100">Середній — 100 квадратів</option><option value="150">Важкий — 150 квадратів</option></select></div>
 <div class="modeSwitch"><button type="button" id="modeOffline" class="secondary">На одному телефоні</button><button type="button" id="modeOnline" class="quiet">Онлайн</button></div>
 <div class="card" id="offlineCard">
@@ -248,7 +309,7 @@ const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 function one(type){switch(type){case 'Підтягування':return rand(5,12)+' разів';case 'Віджимання':return rand(5,20)+' разів';case 'Присідання':return rand(10,30)+' разів';case 'Прес':return rand(5,30)+' разів';default:return rand(10,40)+' секунд';}}
 const types=['Підтягування','Віджимання','Присідання','Прес','Планка'];
 function makeTasks(size=boardSize){const list=[];for(let i=0;i<size;i++){if(Math.random()<.38){const a=types[rand(0,4)],b=types.filter(x=>x!==a)[rand(0,3)];const amount=t=>t==='Планка'?rand(10,25)+' сек':rand(3,Math.max(4,Math.floor(({Підтягування:12,Віджимання:20,Присідання:30,Прес:30}[t]||12)*.65)))+' разів';const parts=[a+' — '+amount(a),b+' — '+amount(b)];list.push({parts,html:parts.join('<br>')})}else{const a=types[rand(0,4)],part=a+' — '+one(a);list.push({parts:[part],html:part})}}return list.sort(()=>Math.random()-.5)}
-function showScreen(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id))} $('backToMenu').addEventListener('click',()=>showScreen('menu'));$('openClassic').addEventListener('click',()=>{duelMode=false;duelOnline=false;showScreen('setup')});$('openDuel').addEventListener('click',()=>{duelMode=true;showScreen('duelSetup')});$('menuProfile').addEventListener('click',()=> $('openProfile').click());$('menuRecords').addEventListener('click',()=> $('openRecords').click());$('menuFriends').addEventListener('click',()=> $('openFriends').click());$('backDuelMenu').addEventListener('click',()=>showScreen('menu'));$('duelOffline').addEventListener('click',()=>{duelOnline=false;$('duelLocal').style.display='';$('duelRemote').style.display='none';$('duelOffline').className='modeActive';$('duelOnline').className='quiet'});$('duelOnline').addEventListener('click',()=>{duelOnline=true;$('duelLocal').style.display='none';$('duelRemote').style.display='';$('duelOffline').className='quiet';$('duelOnline').className='modeActive'});
+function showScreen(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id))} $('backToMenu').addEventListener('click',()=>showScreen('menu'));$('openClassic').addEventListener('click',()=>{duelMode=false;duelOnline=false;showScreen('setup')});$('openDuel').addEventListener('click',()=>{duelMode=true;showScreen('duelSetup')});$('menuProfile').addEventListener('click',()=> $('openProfile').click());$('menuRecords').addEventListener('click',()=> $('openRecords').click());$('menuFriends').addEventListener('click',()=> $('openFriends').click());document.querySelectorAll('[data-menu-nav]').forEach(button=>button.addEventListener('click',()=>{const target=button.dataset.menuNav;document.querySelectorAll('[data-menu-nav]').forEach(x=>x.classList.toggle('selected',x===button));if(target==='friends')$('menuFriends').click();else if(target==='records')$('menuRecords').click();else if(target==='profile')$('menuProfile').click();else showScreen('menu')}));$('backDuelMenu').addEventListener('click',()=>showScreen('menu'));$('duelOffline').addEventListener('click',()=>{duelOnline=false;$('duelLocal').style.display='';$('duelRemote').style.display='none';$('duelOffline').className='modeActive';$('duelOnline').className='quiet'});$('duelOnline').addEventListener('click',()=>{duelOnline=true;$('duelLocal').style.display='none';$('duelRemote').style.display='';$('duelOffline').className='quiet';$('duelOnline').className='modeActive'});
 
 const ADMIN_TOKEN_KEY='yotaSportAdminSessionV1';
 async function verifyAdminToken(token){
