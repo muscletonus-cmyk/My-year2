@@ -431,183 +431,35 @@ main{padding-top:14px}
 @media(max-width:360px){#duelGame .duelBidInputs{gap:8px}#duelGame .duelPhotoOverlay{left:4px;right:4px;bottom:4px;padding:8px 7px;border-radius:14px;gap:5px}#duelGame .duelExerciseName{font-size:12px}#duelGame .duelBidCell input{height:36px;min-height:36px}}
 
 
-/* YOTA SPORT — unified neon stadium design system */
-:root{color-scheme:dark;--bg:#050d19;--panel:#101d30;--line:#334a68;--text:#f4f7ff;--muted:#aabbd0;--cyan:#27e2e7;--cyan2:#0daebc;--violet:#8c68ec;--pink:#e47bd4}
-html,body{background:#050d19}
-body{background:radial-gradient(ellipse at 50% 0%,#153d5b 0,transparent 42%),radial-gradient(ellipse at 100% 45%,#291c4b 0,transparent 36%),#050d19;color:var(--text)}
-.app{max-width:520px;padding-left:12px;padding-right:12px}
-body>.app>header{display:none!important}
-main{padding:8px 0 112px!important}
-.screen{min-height:calc(100dvh - 120px)}
-.screen h1,.screen .topline h1{font-size:clamp(25px,7vw,34px);font-weight:950;letter-spacing:-.7px;color:#fff;text-shadow:0 2px 18px #35d9ed35}
-.screen>p{color:#b8c8dc;font-size:13px;line-height:1.5}
-.screen .topline{margin:5px 2px 13px;align-items:center}
-.screen .topline button{min-height:38px;padding:8px 13px;border-radius:22px;background:#182a40;border:1px solid #58708f;color:#eaf4ff}
-.screen .card,.screen:not(#menu)>.card{background:linear-gradient(145deg,rgba(23,43,66,.94),rgba(11,23,40,.97) 58%,rgba(35,27,61,.94));border:1px solid #405c7c;border-radius:20px;box-shadow:0 12px 30px #0007,inset 0 1px #ffffff12}
-.screen label{color:#c4d3e7;font-weight:750}
-.screen input,.screen select{background:rgba(5,16,31,.86);border:1px solid #526b8c;border-radius:13px;color:#fff;min-height:45px;box-shadow:inset 0 2px 8px #0005}
-.screen button:not(.tile):not(.duelAmountStep):not(.homeBottomNav button){font-family:-apple-system,BlinkMacSystemFont,sans-serif}
-.screen button.primary,.screen button.duelStartButton{background:linear-gradient(110deg,#22e1df,#08a6b8);border:1px solid #83ffff;color:#031b2a;border-radius:25px;font-weight:950;box-shadow:0 0 18px #14cbdc55,0 7px 18px #0005}
-.screen button.secondary,.screen button.quiet{background:linear-gradient(145deg,#243b56,#17283e);border:1px solid #526c8d;color:#f1f6ff}
-.screen button:active{transform:scale(.985);filter:brightness(1.12)}
-.screen .notice{color:#aebfd5}
-#menu{padding:0 0 112px!important}
-.yotaHomeTop{height:43px;display:flex;align-items:center;justify-content:space-between;padding:0 5px 7px}
-.yotaWordmark{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:950;font-style:italic;letter-spacing:1.1px}
-.yotaMark{font-size:22px;font-weight:1000;letter-spacing:-6px;color:var(--cyan);padding-right:6px;text-shadow:0 0 13px #21dce7}
-.yotaBell{width:31px;height:31px;display:grid;place-items:center;border:1px solid #60738f88;border-radius:50%;color:#dceaff;background:#17263b}
-.yotaHomeHero{height:clamp(230px,36vh,300px);position:relative;margin:0 -12px;overflow:hidden}
-.yotaHomeHero img{width:100%;height:100%;object-fit:cover;object-position:center 28%;filter:saturate(.85) contrast(1.05)}
-.yotaHeroShade{position:absolute;inset:0;background:linear-gradient(90deg,#06101be8 0%,#07132190 40%,transparent 100%),linear-gradient(0deg,#07101b 0%,transparent 54%)}
-.yotaGreeting{position:absolute;left:20px;top:31%;font-size:clamp(27px,7.5vw,36px);font-style:italic;font-weight:850;line-height:1.04;text-shadow:0 3px 14px #000b}
-.yotaGreeting strong{font-weight:950}.yotaGreeting i{display:block;width:42px;height:4px;margin-top:13px;border-radius:9px;background:linear-gradient(90deg,var(--cyan),transparent);box-shadow:0 0 12px #25dfe8}
-.yotaMainActions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:-4px 2px 18px;position:relative;z-index:2}
-.yotaAction{min-height:105px;display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto;align-items:center;text-align:left;padding:12px 13px;border-radius:18px;border:1px solid #4c9fae;background:linear-gradient(145deg,#123d50,#0c263b 70%,#0b1b30);box-shadow:0 7px 22px #0007,inset 0 1px #ffffff20}
-.yotaAction strong{font-size:16px;font-weight:900;align-self:end}
-.yotaAction b{grid-column:2;grid-row:2;font-size:25px;font-weight:500;align-self:end}
-.yotaActionIcon{grid-column:1/3;font-size:29px;color:var(--cyan);line-height:1;text-shadow:0 0 15px #20dce8}
-.yotaAction.duelAction{background:linear-gradient(145deg,#38235d,#241d48 72%,#141d36);border-color:#8b69d8}
-.yotaAction.duelAction .yotaActionIcon{color:#c6a8ff;text-shadow:0 0 14px #a47aff}
-.yotaSectionTitle{display:flex;align-items:center;justify-content:space-between;margin:13px 4px 9px}
-.yotaSectionTitle h2{margin:0;font-size:17px;font-weight:900}
-.yotaSectionTitle span{font-size:9px;letter-spacing:1.2px;color:#94a9c5}
-.yotaStatsGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.yotaStat{min-width:0;padding:11px 9px;border:1px solid #3e5878;border-radius:15px;background:linear-gradient(145deg,#172c43,#101d30 70%,#1b1d3b);box-shadow:0 6px 15px #0005}
-.yotaStat .statIcon{display:block;font-size:20px;margin-bottom:6px}
-.yotaStat .cyan{color:var(--cyan)}.yotaStat .pink{color:#ff8c9d}
-.yotaStat strong{display:block;font-size:11px;color:#dce8f7}
-.yotaStat b{display:block;font-size:22px;font-weight:950;margin:3px 0}
-.yotaStat small{font-size:9px;color:#9eb1ca}
-.yotaQuickLinks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.yotaQuickCard{position:relative;min-width:0;min-height:86px;text-align:left;padding:10px 12px 10px 43px;border:1px solid #435b7a;border-radius:15px;background:linear-gradient(145deg,#172a40,#101b2e 75%,#252047);color:#fff}
-.yotaQuickCard .quickIcon{position:absolute;left:11px;top:13px;font-size:22px}
-.quickIcon.cyan{color:var(--cyan)}.quickIcon.violet{color:#c0a2ff}
-.yotaQuickCard strong,.yotaFriendsLink strong{display:block;font-size:13px;font-weight:900}
-.yotaQuickCard small,.yotaFriendsLink small{display:block;font-size:10px;color:#aebfd4;margin-top:4px}
-.yotaQuickCard>b{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:22px;color:#c2d5ed}
-.yotaFriendsLink{width:100%;display:flex;align-items:center;gap:12px;text-align:left;margin-top:9px;padding:10px 13px;border:1px solid #594b83;border-radius:15px;background:linear-gradient(100deg,#202344,#18243b);color:#fff}
-.yotaFriendsLink .quickIcon{font-size:24px}.yotaFriendsLink span:nth-child(2){flex:1}.yotaFriendsLink>b{font-size:23px;color:#d6c4ff}
-.homeBottomNav{position:fixed;z-index:100;left:50%;bottom:0;transform:translateX(-50%);width:min(calc(100% - 16px),500px);padding:7px 8px calc(7px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;background:rgba(13,25,42,.91);border:1px solid #61748e66;border-bottom:0;border-radius:22px 22px 0 0;box-shadow:0 -8px 30px #0008,inset 0 1px #ffffff1c;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
-.homeBottomNav button{min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px;background:transparent;border:1px solid transparent;border-radius:14px;color:#9eafc6;font-size:10px;font-weight:800;box-shadow:none}
-.homeBottomNav button span{font-size:21px;line-height:1}
-.homeBottomNav button.selected{color:var(--cyan);background:linear-gradient(145deg,#1c5061aa,#29305caa);border-color:#4bcbdc66;box-shadow:inset 0 1px #ffffff1c,0 0 14px #1acbd522}
-#duelSetup{padding:0 0 105px!important}
-#duelSetup:before{inset:0 -12px auto;height:330px;background:radial-gradient(ellipse at 10% 0%,#176b8b55,transparent 48%),radial-gradient(ellipse at 95% 12%,#7548c455,transparent 48%)}
-#duelSetup .duelMinimalTop{height:38px;padding:0 5px}
-#duelSetup .duelMinimalBrand{font-style:italic;font-size:13px;letter-spacing:1.2px}
-#duelSetup .duelMinimalHero{height:clamp(190px,29vh,245px);margin:0 -12px}
-#duelSetup .duelMinimalAthlete{background-image:linear-gradient(0deg,#07111e 0%,transparent 50%),linear-gradient(90deg,#07111e55,transparent 60%),url("https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1200&q=85");background-position:center 30%}
-#duelSetup .duelMinimalHeroText{left:50%;top:48%;transform:translate(-50%,-50%);max-width:90%;text-align:center}
-#duelSetup .duelMinimalHeroText h1{font-size:clamp(36px,10vw,46px);font-style:italic;letter-spacing:-1px;text-shadow:0 4px 18px #000b}
-#duelSetup .duelMinimalHeroText p{display:none}
-#duelSetup .duelMinimalPanel{margin:-22px 0 0;border-color:#536f8d;background:linear-gradient(145deg,#172d43ee,#0b1b30f5 65%,#292047f0);box-shadow:0 14px 35px #0009}
-#duelSetup .duelMinimalSectionTitle{font-size:14px}
-#duelSetup .duelDifficultyChoices{gap:7px}
-#duelSetup .duelDifficulty{border-radius:24px!important;background:linear-gradient(145deg,#27384b,#1b2a3d)!important;border:1px solid #53677f!important;color:#d9e6f5!important}
-#duelSetup .duelDifficulty.easy.chosen{background:linear-gradient(110deg,#20d9d5,#0d9fae)!important;border-color:#86ffff!important;color:#06232c!important;box-shadow:0 0 16px #18d3d866!important}
-#duelSetup .duelDifficulty.medium.chosen{background:linear-gradient(110deg,#4b9fff,#2464cf)!important;border-color:#a4d1ff!important}
-#duelSetup .duelDifficulty.hard.chosen{background:linear-gradient(110deg,#a47aff,#6941c8)!important;border-color:#d3baff!important}
-#duelSetup .duelMinimalModes{gap:9px}
-#duelSetup .duelModeCard{min-height:112px;align-items:flex-start;text-align:left;padding:13px;border-radius:17px;background:linear-gradient(145deg,#123d50,#10263c)!important;border-color:#388f9c!important;font-size:14px}
-#duelSetup .duelModeCard:last-child{background:linear-gradient(145deg,#38235d,#211b43)!important;border-color:#8262c5!important}
-#duelSetup .duelModeIcon{font-size:23px;color:var(--cyan)}
-#duelSetup .duelModeCard:last-child .duelModeIcon{color:#c7aaff}
-#duelSetup .duelModeCard.modeActive{box-shadow:inset 0 0 0 1px #a3ffff,0 0 17px #22cddc35!important}
-#duelSetup .duelStartButton{min-height:51px;background:linear-gradient(110deg,#25e2df,#08a6b7)!important;color:#06202b!important;border:1px solid #9affff!important}
-#duelSetup .duelJoinButton{border-radius:24px;background:#1a2c45;border:1px solid #607895}
-#duelSetup .duelMinimalFootnote{text-align:center;color:#91a6bf}
-#setup .card,#profile .card,#records .card,#friends .card,#admin .card{padding:15px}
-#setup .modeSwitch{gap:8px}
-#setup .modeSwitch button{border-radius:24px;min-height:47px}
-#setup .modeSwitch button.modeActive{background:linear-gradient(110deg,#24deda,#0b9eae)!important;color:#05212b!important;border-color:#8dffff!important}
-#setup #start,#setup #createRoom,#setup #joinRoom{border-radius:24px}
-#game .board{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-#game .tile{border-radius:10px;border:1px solid #47708c;background:linear-gradient(145deg,#163c51,#10283c);box-shadow:inset 0 1px #ffffff20,0 4px 9px #0005;font-weight:900}
-#game .tile.open{background:linear-gradient(145deg,#0e9c83,#08715f);border-color:#62f4cf;color:#fff;box-shadow:0 0 12px #12c9a555}
-#game .tile.used{background:linear-gradient(145deg,#172234,#101827);border-color:#334257;color:#7f91a8}
-#game .gameHistory{padding:14px}
-#game .playerStat{border-radius:13px}
-#game .legend{padding:8px 3px;color:#bdcce0}
-#game .taskOverlay{background:radial-gradient(ellipse at 50% 15%,#194d69 0,transparent 48%),#040b16f5;backdrop-filter:blur(12px)}
-#game .taskPanel{background:linear-gradient(145deg,#183b51,#0c1c30 62%,#292047);border:1px solid #4a8d9d;border-radius:24px;box-shadow:0 25px 90px #000c,0 0 25px #18cdd533}
-#game .taskPanel .exercise{color:#fff;text-shadow:0 0 18px #39dbe855}
-#game .taskPanel .actions button:first-child{background:linear-gradient(110deg,#24e0b2,#079d81);color:#04261e}
-#game .taskPanel .actions button:last-child{background:linear-gradient(110deg,#ff7188,#c52d5b);color:#fff}
-#duelGame .duelGameCard{background:linear-gradient(145deg,#12283e,#0b192c 65%,#211b3d)!important;border-color:#54718e}
-#duelGame .duelScoreCard{background:linear-gradient(145deg,#16364c,#14233a 70%,#2b2149);border-color:#466c87}
-#duelGame .duelScoreCard b{color:var(--cyan)}
-#duelGame .duelTurnBanner{background:linear-gradient(100deg,#104456,#20284b);border-color:#4a8d9c}
-#duelGame .duelBidCell{border-color:#5c80a1!important}
-#duelGame .duelPhotoOverlay{background:linear-gradient(145deg,#102b40e8,#10152deF)!important;border-color:#b3f5ff66}
-#duelGame .duelAmountStep{background:linear-gradient(145deg,#267a91,#17405c);border-color:#7deeff}
-#duelGame #duelRaise{background:linear-gradient(110deg,#22e5b2,#079d83)!important;color:#03271f!important;border-color:#9affd8!important}
-#duelGame #duelPass{background:linear-gradient(110deg,#ff6d86,#c22d58)!important;border-color:#ffafbd!important}
-#profile .recordProfileDisplay,#profile .achievement,#profile .recordProfileDisplay .notice{border-radius:15px}
-#profile .achievement{background:linear-gradient(145deg,#173047,#121f33);border-color:#3c687c}
-#profile .achievement.locked{filter:saturate(.5);opacity:.62}
-#profile .medal{filter:drop-shadow(0 0 8px #28dce955)}
-#records .recordCategory{border-radius:12px}
-#records .recordRow{background:linear-gradient(90deg,#152c42,#101d30);border-bottom-color:#ffffff15}
-#records .recordSave{background:linear-gradient(110deg,#20ddb0,#087f6a)!important;color:#04271f!important;border:1px solid #8affd5!important;border-radius:12px}
-#friends .socialPerson,#friends .socialList>div{background:linear-gradient(145deg,#172e45,#111d31);border:1px solid #405d7b;border-radius:14px}
-#admin .admin-cta,#admin button{border-radius:14px}
-#admin .socialPerson{background:linear-gradient(145deg,#172d43,#101c30);border-color:#3c5c79}
-@media(max-width:390px){
- .app{padding-left:10px;padding-right:10px}
- .yotaHomeHero{height:clamp(210px,33vh,255px);margin-left:-10px;margin-right:-10px}
- .yotaMainActions{gap:7px}
- .yotaAction{min-height:96px;padding:10px}
- .yotaStat{padding:9px 7px}
- .yotaStat b{font-size:20px}
- #game .board{gap:4px}
- #game .tile{border-radius:7px;font-size:11px}
- #duelGame .duelBidInputs{gap:8px}
-}
-@media(max-height:740px){.yotaHomeHero{height:205px}.yotaAction{min-height:90px}}
-
-
-/* Shared YOTA SPORT wordmark on every inner screen */
-.screen:not(#menu):not(#duelSetup) .topline{position:relative;padding-top:27px}
-.screen:not(#menu):not(#duelSetup) .topline:before{content:"╱╱  YOTA SPORT";position:absolute;top:0;left:4px;color:#e8f4ff;font-size:11px;font-style:italic;font-weight:950;letter-spacing:1.15px}
-.screen:not(#menu):not(#duelSetup) .topline:before::first-letter{color:var(--cyan)}
-
-
-#duelGame .duelStopwatch{margin:12px 0 8px;padding:14px 12px;text-align:center;border:1px solid #4c8c9d;border-radius:18px;background:linear-gradient(145deg,#12394c,#101c32 65%,#292044);box-shadow:inset 0 1px #ffffff18,0 8px 20px #0005}
-#duelGame .duelStopwatch strong{display:block;font-size:10px;letter-spacing:2px;color:#a8d9e9}
-#duelGame .duelTimerValue{font-variant-numeric:tabular-nums;font-size:clamp(36px,10vw,48px);font-weight:950;letter-spacing:1.5px;color:#4af0e8;text-shadow:0 0 20px #21dfe477;margin:5px 0}
-#duelGame .duelStopwatch small{font-size:10px;color:#a9bdd4}
+#duelGame .duelStopwatch{margin:12px 0 8px;padding:14px 12px;text-align:center;border:1px solid #8a9bb8;border-radius:18px;background:linear-gradient(145deg,#263d67,#182744);box-shadow:inset 0 1px #ffffff18,0 8px 20px #0005}
+#duelGame .duelStopwatch strong{display:block;font-size:10px;letter-spacing:2px;color:#d4e2ff}
+#duelGame .duelTimerValue{font-variant-numeric:tabular-nums;font-size:clamp(36px,10vw,48px);font-weight:950;letter-spacing:1.5px;color:#fff;text-shadow:0 0 16px #91b7ff77;margin:5px 0}
+#duelGame .duelStopwatch small{font-size:10px;color:#c1cee3}
 #duelGame .duelTimerStart,#duelGame .duelTimerStop{min-height:52px;border-radius:16px;font-size:15px;font-weight:950;letter-spacing:.4px}
-#duelGame .duelTimerStart{background:linear-gradient(110deg,#24e1b0,#079d83);border:1px solid #9affdc;color:#03271f}
-#duelGame .duelTimerStop{background:linear-gradient(110deg,#ff7188,#c32e59);border:1px solid #ffb2c1;color:#fff}
+#duelGame .duelTimerStart{background:linear-gradient(110deg,#39c98a,#15945e);border:1px solid #9affc6;color:#052b1b}
+#duelGame .duelTimerStop{background:linear-gradient(110deg,#ed7183,#bd3656);border:1px solid #ffb2c1;color:#fff}
 #duelGame .duelTimerStart:disabled,#duelGame .duelTimerStop:disabled{opacity:.38;filter:saturate(.5)}
+#duelGame .duelPlayerTime{display:block;margin-top:4px;font-size:11px;opacity:.8;font-variant-numeric:tabular-nums}
 
-#duelGame .duelPlayerTime{display:block;margin-top:4px;color:#55e7e3;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body><div class="app">
 <header><div class="logo">Y</div><div><div class="brand">YOTA SPORT</div><div class="tagline">YOTA - як символ Сили маленьких але постійних кроків!</div><div class="sub">Режим тренування</div></div></header>
 <main>
 <section class="screen active" id="menu">
-<div class="yotaHomeTop"><div class="yotaWordmark"><span class="yotaMark">╱╱</span><span>YOTA SPORT</span></div><span class="yotaBell" aria-hidden="true">♧</span></div>
-<div class="yotaHomeHero">
-<img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=1200&q=85" alt="Спортсмен на тренуванні">
-<div class="yotaHeroShade"></div><div class="yotaGreeting">Привіт,<br><strong>спортсмене!</strong><i></i></div>
+<div class="homeWelcome"><div><div class="homeEyebrow">ТВІЙ СПОРТИВНИЙ ПРОСТІР</div><h1>Час рухатись<br><span>до перемоги!</span></h1><p>Тренуйся, кидай виклики та фіксуй власні досягнення.</p></div><div class="homeAvatar">Y</div></div>
+<button type="button" class="homeHero" id="openClassic">
+<img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1200&q=85" alt="Сучасний спортивний зал">
+<span class="homePhotoShade"></span><span class="homeHeroText"><small>ГОЛОВНИЙ ВИКЛИК</small><strong>СПОРТИВНИЙ<br>ВИКЛИК</strong><em>Обрати тренування <b>›</b></em></span><span class="homeHeroIcon">↗</span>
+</button>
+<div class="homeSectionHead"><h2>Обирай свій режим</h2><span>YOTA SPORT</span></div>
+<button type="button" class="homeDuel" id="openDuel"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1000&q=85" alt="Спортсмен тренується"><span class="homePhotoShade"></span><span class="homeTileText"><small>ЗМАГАЙСЯ З ДРУГОМ</small><strong>ДУЕЛЬ</strong><em>Хто сильніший сьогодні? <b>›</b></em></span></button>
+<div class="homeSectionHead"><h2>Твій прогрес</h2><span>ТВОЇ РЕЗУЛЬТАТИ</span></div>
+<div class="homeFeatureGrid">
+<button type="button" class="homeFeature homeAchievements" id="menuProfile"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=85" alt="Спортивне тренування"><span class="homePhotoShade"></span><span><small>ТВІЙ ШЛЯХ</small><strong>Досягнення</strong><em>Особистий кабінет ›</em></span></button>
+<button type="button" class="homeFeature homeRecords" id="menuRecords"><img src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=800&q=85" alt="Спортивні гантелі"><span class="homePhotoShade"></span><span><small>НОВІ ВЕРШИНИ</small><strong>Мої рекорди</strong><em>Переглянути ›</em></span></button>
 </div>
-<div class="yotaMainActions">
-<button type="button" class="yotaAction trainingAction" id="openClassic"><span class="yotaActionIcon">⚊</span><strong>Тренування</strong><b>›</b></button>
-<button type="button" class="yotaAction duelAction" id="openDuel"><span class="yotaActionIcon">⚔</span><strong>Дуель</strong><b>›</b></button>
-</div>
-<div class="yotaSectionTitle"><h2>Твоя активність</h2><span>YOTA SPORT</span></div>
-<div class="yotaStatsGrid">
-<div class="yotaStat"><span class="statIcon cyan">▦</span><strong>Ігри</strong><b id="homeGamesStat">—</b><small>зіграно</small></div>
-<div class="yotaStat"><span class="statIcon cyan">◷</span><strong>Вправи</strong><b id="homeExercisesStat">—</b><small>виконано</small></div>
-<div class="yotaStat"><span class="statIcon pink">♜</span><strong>Рекорди</strong><b id="homeRecordsStat">—</b><small>збережено</small></div>
-</div>
-<div class="yotaQuickLinks">
-<button type="button" class="yotaQuickCard" id="menuProfile"><span class="quickIcon cyan">◉</span><strong>Профіль</strong><small>Досягнення та історія</small><b>›</b></button>
-<button type="button" class="yotaQuickCard" id="menuRecords"><span class="quickIcon violet">⌁</span><strong>Мої рекорди</strong><small>Особисті результати</small><b>›</b></button>
-</div>
-<button type="button" class="yotaFriendsLink" id="menuFriends"><span class="quickIcon violet">♧</span><span><strong>Друзі та команда</strong><small>Досягнення й результати друзів</small></span><b>›</b></button>
+<button type="button" class="homeFriends" id="menuFriends"><span class="homeFriendsIcon">♧</span><span><small>ТВОЯ КОМАНДА</small><strong>Друзі та їхні досягнення</strong></span><b>›</b></button>
 </section><section class="screen" id="setup">
 <div class="topline"><h1>Спортивний виклик</h1><button type="button" class="quiet" id="backToMenu">Ігри</button></div><p>Спочатку обери режим тренування. Його можна змінити до початку матчу.</p><div class="card"><label for="level">Рівень складності та розмір поля</label><select id="level"><option value="50">Легкий — 50 квадратів</option><option value="100">Середній — 100 квадратів</option><option value="150">Важкий — 150 квадратів</option></select></div>
 <div class="modeSwitch"><button type="button" id="modeOffline" class="secondary">На одному телефоні</button><button type="button" id="modeOnline" class="quiet">Онлайн</button></div>
