@@ -466,7 +466,7 @@ function renderLobby(room){
  (room.players||[]).forEach((p,i)=>{const row=document.createElement('div');row.className='playerStat';row.textContent=(i+1)+'. '+p.name+(p.id===room.hostId?' · творець':'');list.append(row)});
  $('lobbyStatus').textContent=room.game?'Гра триває. Усі телефони синхронізовані.':'Очікуємо на інших спортсменів. Коли всі приєднаються, творець кімнати натисне «СТАРТ».';
  $('onlineStart').style.display=roomHost&&!room.game?'':'none';
- $('onlineStart').disabled=(room.players||[]).length<1;
+ $('onlineStart').disabled=duelMode?(room.players||[]).length!==2:(room.players||[]).length<1;if(duelMode)$('lobbyStatus').textContent='Для дуелі потрібні рівно два спортсмени. Творець кімнати натисне «СТАРТ».';
  boardSize=room.boardSize||boardSize;
  if(!room.game){tasks=[];used=new Set();activeTile=null;players=(room.players||[]).map(p=>p.name);buildBoard();$('turn').textContent='Очікуємо на старт';$('stats').textContent='Учасників: '+players.length;showScreen('game')}
 }
