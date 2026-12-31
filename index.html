@@ -85,6 +85,56 @@ footer{text-align:center;color:#7186a1;font-size:11px;padding:8px 0 18px}
 .duelHistory ol{padding-left:18px;line-height:1.45}
 @media(max-width:360px){.duelBidInputs{gap:5px}.duelBidCell{padding:8px 5px}.duelBidCell .duelTask{font-size:15px}.duelActions button{min-height:48px}}
 
+
+/* Vivid sports theme — Duel setup + live duel */
+#duelSetup,#duelGame{--sport-lime:#b7ff35;--sport-cyan:#28e7f2;--sport-orange:#ff8b36;--sport-pink:#ff4fa3}
+#duelSetup{position:relative;padding:15px 0 26px;isolation:isolate}
+#duelSetup:before{content:"";position:absolute;z-index:-1;inset:0 -14px auto;height:330px;background:radial-gradient(ellipse at 12% 10%,#a9ff3033,transparent 42%),radial-gradient(ellipse at 90% 20%,#00d9ff38,transparent 45%),linear-gradient(145deg,#172a42,#15152d 72%,transparent);pointer-events:none}
+#duelSetup>.topline{align-items:center;margin:0 2px 12px}
+#duelSetup>.topline h1,#duelGame>.topline h1{font-size:clamp(30px,8vw,39px);font-weight:1000;letter-spacing:-1px;text-transform:uppercase;background:linear-gradient(100deg,#d8ff68,#42f0e9 52%,#ff9a4b);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+#duelSetup>.topline h1:before{content:"⚡ ";color:#d4ff45;-webkit-text-fill-color:#d4ff45}
+#duelSetup>.topline button,#duelGame>.topline button{border:1px solid #7d94a8;background:#1a2b42;border-radius:13px}
+#duelSetup>p{padding:14px 15px;margin:0 0 14px;border:1px solid #41617b;border-radius:15px;background:linear-gradient(105deg,#193b45eF,#202747ed);color:#e5f8ff;font-weight:650;line-height:1.45;box-shadow:0 8px 22px #0004}
+#duelSetup>.card{padding:17px;border:1px solid #59768a;border-radius:22px;background:linear-gradient(145deg,#1b3346,#20213d 60%,#30213a);box-shadow:0 14px 32px #0006}
+#duelSetup label{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#c6f5ff;margin:14px 0 7px}
+#duelSetup select,#duelSetup input{min-height:50px;border:1px solid #69869b;border-radius:13px;background:#101d30;color:#fff;font-weight:750;box-shadow:inset 0 1px #ffffff12}
+#duelSetup .modeSwitch{gap:10px;margin:17px 0 12px}
+#duelSetup .modeSwitch button{min-height:58px;border-radius:15px;border:1px solid #58718a;background:linear-gradient(145deg,#263b52,#17283b);font-size:14px;font-weight:900;line-height:1.2}
+#duelSetup .modeSwitch button.modeActive{color:#14220a;background:linear-gradient(115deg,#d5ff42,#5bf0a0 55%,#28dbe8);border:1px solid #e5ff9a;box-shadow:0 0 0 2px #c9ff4655,0 8px 20px #7aff4540}
+#duelSetup #duelLocal,#duelSetup #duelRemote{padding:4px 0 0}
+#duelSetup #startDuel,#duelSetup #duelCreate,#duelSetup #duelJoin{min-height:57px;border-radius:15px;font-size:16px;font-weight:950;letter-spacing:.5px;text-transform:uppercase;box-shadow:0 8px 20px #0005}
+#duelSetup #startDuel,#duelSetup #duelCreate{color:#17220b;background:linear-gradient(110deg,#d6ff42,#75f05c 52%,#28e7cf);border:1px solid #eaff9c}
+#duelSetup #duelJoin{background:linear-gradient(110deg,#20c9ed,#397bff 55%,#795bff);border:1px solid #8bdcff}
+#duelSetup>.notice{padding:12px 14px;border-radius:13px;background:#17263a;border:1px solid #354f68;color:#b9cde0;line-height:1.5}
+#duelGame{position:relative}
+#duelGame>.topline{padding:7px 2px 11px}
+#duelGame>.topline h1:before{content:"🏆 ";-webkit-text-fill-color:initial}
+#duelGame .duelGameCard{border:1px solid #607c92;border-radius:22px;background:linear-gradient(150deg,#1b3449,#20203d 58%,#2b1e3b);box-shadow:0 15px 34px #0007;padding:13px!important}
+#duelGame .duelScoreCard{border:1px solid #6e879b;border-radius:14px;background:linear-gradient(135deg,#244b54,#26345a 58%,#3a2850);padding:11px}
+#duelGame .duelScoreCard:first-child{box-shadow:inset 3px 0 #b8ff38}
+#duelGame .duelScoreCard:last-child{box-shadow:inset 3px 0 #31e8f2}
+#duelGame .duelScoreCard strong{font-size:13px;color:#f5fbff}
+#duelGame .duelScoreCard b{font-size:22px;color:#d9ff78}
+#duelGame .duelProgress{height:9px;background:#0d1726;border:1px solid #577086}
+#duelGame .duelProgress>span{background:linear-gradient(90deg,#caff3d,#31e9d2,#ff9b48);box-shadow:0 0 12px #8cff7a}
+#duelGame .duelInfoGrid>div{border:1px solid #405b72;background:#13263a;color:#c9f4ff;border-radius:10px;font-weight:800}
+#duelGame .duelTurnBanner{border:1px solid #7a9b68;background:linear-gradient(100deg,#263d26,#24434a);color:#efffd2;border-radius:12px;padding:11px;font-size:13px}
+#duelGame .duelBid{color:#d9ff77;font-size:14px;font-weight:900;letter-spacing:.2px}
+#duelGame .duelBidCell{position:relative;overflow:hidden;border:1px solid #69869a;border-radius:16px;background:linear-gradient(145deg,#244451,#253253 58%,#3a2949);box-shadow:0 8px 18px #0005}
+#duelGame .duelBidCell:after{content:"";position:absolute;width:90px;height:90px;right:-35px;top:-40px;border-radius:50%;background:#c5ff3b18;pointer-events:none}
+#duelGame .duelBidCell .duelTask{font-size:clamp(14px,4vw,18px);font-weight:950;color:#fff;text-shadow:none}
+#duelGame .duelBidCell:nth-child(1) .duelTask:before{content:"💪";font-size:28px;display:block;margin-bottom:6px}
+#duelGame .duelBidCell:nth-child(2) .duelTask:before{content:"🏃";font-size:28px;display:block;margin-bottom:6px}
+#duelGame .duelBidCell:nth-child(3) .duelTask:before{content:"🔥";font-size:28px;display:block;margin-bottom:6px}
+#duelGame .duelBidCell input{border:1px solid #a9d7dc;background:#0d1b2a;color:#dfff8b;border-radius:11px}
+#duelGame .duelBidCell small{color:#d2e8f0}
+#duelGame #duelRaise{background:linear-gradient(110deg,#d5ff3e,#73ef56 55%,#24d9a4)!important;color:#17250b!important;border:1px solid #efffa5!important;box-shadow:0 0 18px #aaff4255,0 7px 15px #0005!important}
+#duelGame #duelPass{background:linear-gradient(110deg,#ff8b43,#ff4c68 55%,#d52d70)!important;color:#fff!important;border:1px solid #ffb18a!important;box-shadow:0 0 18px #ff625455,0 7px 15px #0005!important}
+#duelGame .duelRaiseHistory{border:1px solid #627b91;border-radius:15px;background:linear-gradient(145deg,#172e3e,#25223c)}
+#duelGame .duelRaiseHistory strong{color:#dfff79}
+#duelGame .duelHistory summary{color:#51e5e9}
+@media(max-width:390px){#duelSetup>.card{padding:13px}#duelSetup .modeSwitch button{font-size:12px;padding:10px 6px}#duelGame .duelBidCell{padding:8px 6px}}
+
 </style>
 </head>
 <body><div class="app">
