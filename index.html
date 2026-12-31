@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#1b1c1e">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon.svg">
@@ -440,6 +440,100 @@ main{padding-top:14px}
 #duelGame .duelTimerStop{background:linear-gradient(110deg,#ed7183,#bd3656);border:1px solid #ffb2c1;color:#fff}
 #duelGame .duelTimerStart:disabled,#duelGame .duelTimerStop:disabled{opacity:.38;filter:saturate(.5)}
 #duelGame .duelPlayerTime{display:block;margin-top:4px;font-size:11px;opacity:.8;font-variant-numeric:tabular-nums}
+
+
+/* YOTA SPORT — graphite / red design system */
+:root{color-scheme:dark;--bg:#111213;--panel:#1c1d1f;--panel2:#252629;--line:#343639;--text:#f7f7f7;--muted:#96999f;--red:#f02b36;--red2:#c91f2b;--blue:#398cff;--green:#1b9b70}
+html{background:#111213}
+body{background:#111213;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;letter-spacing:-.18px}
+.app{max-width:760px;padding-left:0;padding-right:0;background:#111213}
+header{position:relative;z-index:4;padding:13px 20px 12px;border-bottom:1px solid #2a2b2d;background:#1b1c1e;gap:11px}
+.logo{width:39px;height:39px;border-radius:12px;background:var(--red);color:#fff;box-shadow:none;font-size:23px}
+.brand{font-size:18px;letter-spacing:1.1px;font-weight:850}.tagline{font-size:10px;color:#b9bbc0;letter-spacing:0}.sub{font-size:11px;color:#85888e}
+main{padding:0 0 calc(88px + env(safe-area-inset-bottom))}
+.screen{padding:20px 17px 28px;min-height:60vh}
+h1{font-size:27px;letter-spacing:-.65px;font-weight:850;color:#fff}
+h2{font-size:20px;letter-spacing:-.4px;font-weight:800}
+p{color:#a7a9ae}
+.card{background:#1c1d1f;border:1px solid #303235;border-radius:19px;padding:16px;margin:12px 0;box-shadow:0 7px 22px #0002}
+label{color:#a8abb0;font-size:13px;font-weight:650}
+input,select{background:#292a2d;border:1px solid #414347;border-radius:12px;color:#fff;min-height:47px;padding:12px 13px}
+input::placeholder{color:#777a80}
+button{font-family:inherit;background:var(--red);color:#fff;border-radius:12px;box-shadow:none;transition:transform .12s ease,filter .12s ease}
+button:active{transform:scale(.985);filter:brightness(1.08)}
+.primary{background:var(--red);min-height:50px;font-size:15px;letter-spacing:.2px}
+.secondary,.quiet{background:#303135;border:1px solid #424448;color:#f4f4f4}
+.notice,.stats,.sub{color:#96999f}
+.homeWelcome{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 19px}
+.homeEyebrow{font-size:10px;font-weight:850;letter-spacing:1.8px;color:#ff626a;margin-bottom:7px}
+#menu> .homeWelcome h1{font-size:clamp(29px,7.6vw,39px);line-height:1.08;margin:0 0 8px}
+#menu> .homeWelcome h1 span{color:var(--red)}
+#menu> .homeWelcome p{font-size:13px;line-height:1.45;margin:0;max-width:300px;color:#a9abb0}
+.homeAvatar{width:49px;height:49px;flex:0 0 49px;display:grid;place-items:center;border-radius:50%;background:#292a2d;border:1px solid #45474b;color:#fff;font-size:24px;font-weight:900}
+.homeHero,.homeDuel,.homeFeature{position:relative;display:block;width:100%;padding:0;overflow:hidden;text-align:left;border:0;border-radius:19px;background:#292a2d;box-shadow:0 10px 26px #0005}
+.homeHero{height:clamp(225px,64vw,340px)}
+.homeHero>img,.homeDuel>img,.homeFeature>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.homePhotoShade{position:absolute;inset:0;background:linear-gradient(90deg,#08090be0 0%,#08090b91 48%,#08090b12 100%),linear-gradient(0deg,#08090b9c,transparent 55%)}
+.homeHeroText{position:absolute;left:19px;bottom:20px;display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.homeHeroText small,.homeTileText small,.homeFeature small,.homeFriends small{font-size:10px;font-weight:850;letter-spacing:1.5px;color:#ff6971}
+.homeHeroText strong{font-size:clamp(29px,8vw,42px);line-height:.98;font-weight:950;letter-spacing:-.8px}
+.homeHeroText em,.homeTileText em,.homeFeature em{font-style:normal;font-size:13px;font-weight:650;color:#eee}
+.homeHeroText em b{font-size:23px;margin-left:9px;color:#fff}
+.homeHeroIcon{position:absolute;right:15px;bottom:16px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--red);font-size:24px}
+.homeSectionHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 2px 12px}
+.homeSectionHead h2{margin:0;font-size:19px}.homeSectionHead>span{font-size:9px;font-weight:800;letter-spacing:1px;color:#85888d}
+.homeDuel{height:150px}
+.homeTileText{position:absolute;left:17px;bottom:15px;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.homeTileText strong{font-size:30px;letter-spacing:1px;font-weight:950}
+.homeTileText em{font-size:12px}
+.homeFeatureGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.homeFeature{height:145px}
+.homeFeature>span:last-child{position:absolute;left:13px;right:8px;bottom:13px;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.homeFeature strong{font-size:18px;font-weight:850}.homeFeature em{font-size:11px}
+.homeFriends{display:flex;align-items:center;gap:12px;width:100%;margin-top:11px;padding:14px;border:1px solid #36383b;border-radius:15px;background:#202123;text-align:left}
+.homeFriendsIcon{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:#343538;font-size:23px}
+.homeFriends>span:nth-child(2){display:flex;flex-direction:column;gap:3px;flex:1}
+.homeFriends strong{font-size:14px}.homeFriends>b{font-size:25px}
+.homeBottomNav{position:fixed;z-index:30;left:0;right:0;bottom:0;width:100%;max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:#1c1d1f;border-top:1px solid #3a3b3e;box-shadow:0 -8px 24px #0003}
+.homeBottomNav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;padding:4px 2px;background:transparent;color:#858991;border:0;border-radius:8px;font-size:10px;font-weight:650;white-space:nowrap}
+.homeBottomNav button span{font-size:22px;line-height:1.15;font-weight:700}
+.homeBottomNav button.selected{color:#ff424d}
+footer{padding:8px 0 12px;color:#686b70;font-size:10px}
+.modeSwitch{gap:8px}.modeSwitch button{min-height:48px}.modeSwitch button.modeActive{background:var(--red);box-shadow:none}
+.board{gap:6px}.tile{background:#292a2d!important;border:1px solid #44464a!important;color:#fff;border-radius:10px;box-shadow:none}
+.board.level-50 .tile{background:#20372d!important;border-color:#426c54!important}
+.board.level-100 .tile{background:#223448!important;border-color:#496a89!important}
+.board.level-150 .tile{background:#42262b!important;border-color:#81434a!important}
+.tile.open{background:#b91f2b!important;border-color:#f15b65!important}.tile.used{background:#202123!important;border-color:#333538!important;color:#777a80}
+.taskOverlay{background:#08090bf2}.taskPanel{background:#202123;border:1px solid #46484b;border-radius:22px;box-shadow:0 24px 80px #0009}
+.turnNotice{background:#08090bf2}.turnNoticeCard{background:#222326;border:1px solid #55575b}.turnNoticeLabel,.turnNoticeName{color:#c3c5c9}
+.duelMinimalHero{border-radius:20px;overflow:hidden}
+.duelMinimalPanel{background:#1c1d1f;border:1px solid #343639;border-radius:20px}
+.duelDifficulty{border:1px solid #44464a;background:#292a2d;color:#eee}.duelDifficulty.easy,.duelDifficulty.medium,.duelDifficulty.hard{background:#292a2d}
+.duelDifficulty.active,.duelDifficulty.selected{background:var(--red);border-color:var(--red);color:#fff}
+.duelModeCard{background:#292a2d;border:1px solid #414347;color:#fff}.duelModeCard.modeActive{background:#3a2427;border-color:var(--red)}
+.duelStartButton{background:var(--red);border:0;color:#fff}.duelJoinButton{background:#303135;border:1px solid #4a4c50;color:#fff}
+.duelGameCard{background:#1c1d1f!important;border:1px solid #383a3d!important;box-shadow:0 8px 24px #0004!important}
+.duelScoreCard,.duelInfoGrid>div{background:#292a2d!important;border-color:#414347!important}
+.duelScoreCard b{color:#fff!important}.duelTurnBanner{background:#3a2427!important;border-color:#73343a!important;color:#fff!important}
+#duelGame .duelBidCell{border:1px solid #4b4d51!important;background:#242528!important;box-shadow:0 6px 18px #0005!important}
+#duelGame .duelPhotoOverlay{background:linear-gradient(145deg,#17181bdc,#111214f2)!important;border-color:#ffffff36!important}
+#duelGame .duelBidCell input{background:#292a2d!important;border:1px solid #55575b!important;border-radius:9px!important}
+#duelGame .duelAmountStep{background:#3b3d41!important;border:1px solid #66696e!important;color:#fff!important}
+#duelRaise{background:var(--red)!important;border:1px solid #ff727a!important;color:#fff!important;box-shadow:0 5px 14px #0004!important}
+#duelPass{background:#38393d!important;border:1px solid #686a6f!important;color:#fff!important;box-shadow:0 5px 14px #0004!important}
+.duelRaiseHistory{background:#242528!important;border-color:#424448!important}.duelRaiseHistory strong{color:#fff}
+#duelGame .duelStopwatch{background:#292a2d;border-color:#4b4d51;box-shadow:none}
+#duelGame .duelTimerValue{text-shadow:none;color:#fff}
+#duelGame .duelTimerStart{background:#383a3e;border:1px solid #777a80;color:#fff}
+#duelGame .duelTimerStop{background:var(--red);border:1px solid #ff747d;color:#fff}
+.recordCategory{filter:saturate(.75)}
+.recordRow,.socialPerson,.achievement,.playerStat{background:#252629;border-color:#3b3d41}
+.recordDisplayName{color:#fff}.recordCurrent{color:#d0d2d5}
+.profile-cta,.records-cta,.friends-cta{background:#292a2d!important;border:1px solid #4a4c50!important;color:#fff!important;box-shadow:none!important;text-shadow:none!important}
+.admin-cta{background:#fff!important;color:#111!important}
+@media(max-width:390px){.screen{padding-left:14px;padding-right:14px}.homeFeature{height:132px}.homeFeature strong{font-size:16px}.homeBottomNav button{font-size:9px}}
+@media(min-width:600px){.screen{padding-left:22px;padding-right:22px}}
 
 </style>
 </head>
