@@ -121,7 +121,7 @@ export class GameRoom {
       if(!name) return this.send(ws,{type:"error",message:"Введи ім’я спортсмена."});
       if(msg.type==="create") {
         if(this.room && this.room.players?.length) return this.send(ws,{type:"error",message:"Кімната з таким кодом уже існує. Обери інші 5 цифр."});
-        this.room={hostId:crypto.randomUUID(),players:[],game:null,boardSize:[50,100,150].includes(Number(msg.boardSize))?Number(msg.boardSize):50,createdAt:Date.now()};
+        this.room={hostId:crypto.randomUUID(),players:[],game:null,boardSize:[25,50,100,150].includes(Number(msg.boardSize))?Number(msg.boardSize):50,createdAt:Date.now()};
       } else if(!this.room) return this.send(ws,{type:"error",message:"Кімнату ще не створено. Перевір код."});
       if(this.room.game) return this.send(ws,{type:"error",message:"Гра вже почалася. Приєднатися можна до наступної гри."});
       if(this.room.players.length>=4) return this.send(ws,{type:"error",message:"У кімнаті вже 4 спортсмени."});
