@@ -199,10 +199,39 @@ footer{text-align:center;color:#7186a1;font-size:11px;padding:8px 0 18px}
 #menu .homeFriends>span:nth-child(2){display:flex;flex-direction:column;gap:4px;flex:1}
 #menu .homeFriends strong{font-size:14px;font-weight:850}
 #menu .homeFriends>b{font-size:27px;color:#9bbcff}
-#menu .homeBottomNav{position:fixed;z-index:10;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,760px);padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:rgba(8,16,30,.96);border-top:1px solid #2b3f5e;backdrop-filter:blur(16px)}
-#menu .homeBottomNav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 2px;background:transparent;color:#8195b2;font-size:10px;font-weight:750;border-radius:10px}
-#menu .homeBottomNav button span{font-size:21px;line-height:1.1}
-#menu .homeBottomNav button.selected{color:#8dbaff;background:#172b49}
+/* Постійна нижня панель навігації у стилі iOS */
+.homeBottomNav{
+ position:fixed;z-index:100;left:50%;bottom:0;transform:translateX(-50%);
+ width:min(calc(100% - 20px),740px);
+ padding:8px 9px calc(8px + env(safe-area-inset-bottom));
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;
+ background:rgba(17,27,45,.88);border:1px solid rgba(160,190,235,.25);
+ border-bottom:0;border-radius:23px 23px 0 0;
+ box-shadow:0 -8px 32px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.13);
+ -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+}
+.homeBottomNav button{
+ min-width:0;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:4px;padding:5px 2px;background:transparent;color:#9aacc7;
+ border:1px solid transparent;border-radius:16px;font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+ font-size:11px;font-weight:750;letter-spacing:.1px;box-shadow:none;transition:background .18s ease,color .18s ease,transform .18s ease
+}
+.homeBottomNav button span{
+ display:grid;place-items:center;width:29px;height:27px;font-size:23px;line-height:1;
+ filter:drop-shadow(0 2px 5px #0005)
+}
+.homeBottomNav button.selected{
+ color:#fff;background:linear-gradient(145deg,rgba(62,145,255,.34),rgba(103,80,235,.32));
+ border-color:rgba(125,170,255,.45);box-shadow:inset 0 1px rgba(255,255,255,.18),0 4px 14px rgba(48,107,220,.2)
+}
+.homeBottomNav button.selected span{color:#9fc9ff;text-shadow:0 0 14px rgba(88,157,255,.75)}
+main{padding-bottom:104px!important}
+#menu{padding-bottom:112px!important}
+@media(max-width:390px){
+ .homeBottomNav{width:calc(100% - 14px);gap:4px;padding-left:6px;padding-right:6px}
+ .homeBottomNav button{min-height:55px;font-size:10px}
+ .homeBottomNav button span{font-size:22px}
+}
 #menu button:active{filter:brightness(1.12);transform:scale(.985)}
 @media(max-width:370px){#menu .homeHero{height:205px}#menu .homeFeature{height:137px}#menu .homeFeature strong{font-size:15px}#menu .homeSectionHead h2{font-size:16px}}
 
@@ -236,9 +265,6 @@ footer{text-align:center;color:#7186a1;font-size:11px;padding:8px 0 18px}
 #menu .homeFriendsIcon{width:32px;height:32px;border-radius:10px;font-size:20px}
 #menu .homeFriends strong{font-size:12px}
 #menu .homeFriends>b{font-size:22px}
-#menu .homeBottomNav{padding:5px 10px calc(5px + env(safe-area-inset-bottom))}
-#menu .homeBottomNav button{font-size:9px;gap:2px;padding:3px 2px}
-#menu .homeBottomNav button span{font-size:18px}
 @media(max-height:740px){#menu .homeHero{height:125px}#menu .homeDuel{height:84px}#menu .homeFeature{height:86px}#menu .homeSectionHead{margin:10px 3px 6px}#menu .homeWelcome{margin-bottom:8px}#menu .homeWelcome p{display:none}}
 
 
@@ -330,7 +356,6 @@ main{padding-top:14px}
 <button type="button" class="homeFeature homeRecords" id="menuRecords"><img src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=800&q=85" alt="Спортивні гантелі"><span class="homePhotoShade"></span><span><small>НОВІ ВЕРШИНИ</small><strong>Мої рекорди</strong><em>Переглянути ›</em></span></button>
 </div>
 <button type="button" class="homeFriends" id="menuFriends"><span class="homeFriendsIcon">♧</span><span><small>ТВОЯ КОМАНДА</small><strong>Друзі та їхні досягнення</strong></span><b>›</b></button>
-<nav class="homeBottomNav" aria-label="Головна навігація"><button type="button" class="selected" data-menu-nav="home"><span>⌂</span>Головна</button><button type="button" data-menu-nav="friends"><span>♧</span>Друзі</button><button type="button" data-menu-nav="records"><span>▤</span>Рекорди</button><button type="button" data-menu-nav="profile"><span>◉</span>Профіль</button></nav>
 </section><section class="screen" id="setup">
 <div class="topline"><h1>Спортивний виклик</h1><button type="button" class="quiet" id="backToMenu">Ігри</button></div><p>Спочатку обери режим тренування. Його можна змінити до початку матчу.</p><div class="card"><label for="level">Рівень складності та розмір поля</label><select id="level"><option value="50">Легкий — 50 квадратів</option><option value="100">Середній — 100 квадратів</option><option value="150">Важкий — 150 квадратів</option></select></div>
 <div class="modeSwitch"><button type="button" id="modeOffline" class="secondary">На одному телефоні</button><button type="button" id="modeOnline" class="quiet">Онлайн</button></div>
@@ -381,6 +406,7 @@ main{padding-top:14px}
 <button class="quiet" id="restart">Нова гра</button>
 <div class="notice">Після відкриття клітинки вона закріплюється за поточним ходом і повторно не відкривається. Учасники можуть робити перерви в будь-який момент.</div>
 </section>
+<nav class="homeBottomNav" aria-label="Головна навігація"><button type="button" class="selected" data-menu-nav="home"><span>⌂</span>Головна</button><button type="button" data-menu-nav="friends"><span>♧</span>Друзі</button><button type="button" data-menu-nav="records"><span>▤</span>Рекорди</button><button type="button" data-menu-nav="profile"><span>◉</span>Профіль</button></nav>
 </main><footer>YOTA SPORT • Гра без платних сервісів</footer></div>
 <script>
 const $=id=>document.getElementById(id),count=$('count'),names=$('names');
@@ -414,7 +440,7 @@ const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 function one(type){switch(type){case 'Підтягування':return rand(5,12)+' разів';case 'Віджимання':return rand(5,20)+' разів';case 'Присідання':return rand(10,30)+' разів';case 'Прес':return rand(5,30)+' разів';default:return rand(10,40)+' секунд';}}
 const types=['Підтягування','Віджимання','Присідання','Прес','Планка'];
 function makeTasks(size=boardSize){const list=[];for(let i=0;i<size;i++){if(Math.random()<.38){const a=types[rand(0,4)],b=types.filter(x=>x!==a)[rand(0,3)];const amount=t=>t==='Планка'?rand(10,25)+' сек':rand(3,Math.max(4,Math.floor(({Підтягування:12,Віджимання:20,Присідання:30,Прес:30}[t]||12)*.65)))+' разів';const parts=[a+' — '+amount(a),b+' — '+amount(b)];list.push({parts,html:parts.join('<br>')})}else{const a=types[rand(0,4)],part=a+' — '+one(a);list.push({parts:[part],html:part})}}return list.sort(()=>Math.random()-.5)}
-function showScreen(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id))} $('backToMenu').addEventListener('click',()=>showScreen('menu'));$('openClassic').addEventListener('click',()=>{duelMode=false;duelOnline=false;showScreen('setup')});$('openDuel').addEventListener('click',()=>{duelMode=true;showScreen('duelSetup')});$('menuProfile').addEventListener('click',()=> $('openProfile').click());$('menuRecords').addEventListener('click',()=> $('openRecords').click());$('menuFriends').addEventListener('click',()=> $('openFriends').click());document.querySelectorAll('[data-menu-nav]').forEach(button=>button.addEventListener('click',()=>{const target=button.dataset.menuNav;document.querySelectorAll('[data-menu-nav]').forEach(x=>x.classList.toggle('selected',x===button));if(target==='friends')$('menuFriends').click();else if(target==='records')$('menuRecords').click();else if(target==='profile')$('menuProfile').click();else showScreen('menu')}));$('backDuelMenu').addEventListener('click',()=>showScreen('menu'));$('duelOffline').addEventListener('click',()=>{duelOnline=false;$('duelLocal').style.display='';$('duelRemote').style.display='none';$('duelOffline').className='modeActive';$('duelOnline').className='quiet'});$('duelOnline').addEventListener('click',()=>{duelOnline=true;$('duelLocal').style.display='none';$('duelRemote').style.display='';$('duelOffline').className='quiet';$('duelOnline').className='modeActive'});
+function showScreen(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));const activeTab=({friends:'friends',records:'records',profile:'profile'})[id]||'home';document.querySelectorAll('[data-menu-nav]').forEach(button=>button.classList.toggle('selected',button.dataset.menuNav===activeTab))} $('backToMenu').addEventListener('click',()=>showScreen('menu'));$('openClassic').addEventListener('click',()=>{duelMode=false;duelOnline=false;showScreen('setup')});$('openDuel').addEventListener('click',()=>{duelMode=true;showScreen('duelSetup')});$('menuProfile').addEventListener('click',()=> $('openProfile').click());$('menuRecords').addEventListener('click',()=> $('openRecords').click());$('menuFriends').addEventListener('click',()=> $('openFriends').click());document.querySelectorAll('[data-menu-nav]').forEach(button=>button.addEventListener('click',()=>{const target=button.dataset.menuNav;document.querySelectorAll('[data-menu-nav]').forEach(x=>x.classList.toggle('selected',x===button));if(target==='friends')$('menuFriends').click();else if(target==='records')$('menuRecords').click();else if(target==='profile')$('menuProfile').click();else showScreen('menu')}));$('backDuelMenu').addEventListener('click',()=>showScreen('menu'));$('duelOffline').addEventListener('click',()=>{duelOnline=false;$('duelLocal').style.display='';$('duelRemote').style.display='none';$('duelOffline').className='modeActive';$('duelOnline').className='quiet'});$('duelOnline').addEventListener('click',()=>{duelOnline=true;$('duelLocal').style.display='none';$('duelRemote').style.display='';$('duelOffline').className='quiet';$('duelOnline').className='modeActive'});
 
 const ADMIN_TOKEN_KEY='yotaSportAdminSessionV1';
 async function verifyAdminToken(token){
@@ -453,7 +479,7 @@ async function initAdmin(){
  else if(token)localStorage.removeItem(ADMIN_TOKEN_KEY);
 }
 $('openAdmin').addEventListener('click',async()=>{const token=localStorage.getItem(ADMIN_TOKEN_KEY);if(!token||!await verifyAdminToken(token)){localStorage.removeItem(ADMIN_TOKEN_KEY);$('openAdmin').hidden=true;alert('Сеанс адміністратора завершився. Увійди повторно.');return}showScreen('admin')});
-$('backFromAdmin').addEventListener('click',()=>showScreen('setup'));
+$('backFromAdmin').addEventListener('click',()=>showScreen('menu'));
 $('refreshAdminAthletes').addEventListener('click',async()=>{
  const status=$('adminAthleteStatus'),list=$('adminAthleteList'),token=localStorage.getItem(ADMIN_TOKEN_KEY);
  status.textContent='Завантажую список…';list.replaceChildren();
@@ -543,7 +569,7 @@ function renderProfile(){
  if(!p.history.length){const li=document.createElement('li');li.className='empty';li.textContent='Поки немає записів.';history.append(li)}else p.history.forEach(entry=>{const li=document.createElement('li');li.textContent=entry.date+' · '+entry.text;history.append(li)});
 }
 $('openProfile').addEventListener('click',()=>{refreshRecords();refreshProfileSelect();showScreen('profile')});
-$('backFromProfile').addEventListener('click',()=>showScreen('setup'));
+$('backFromProfile').addEventListener('click',()=>showScreen('menu'));
 $('profileSelect').addEventListener('change',renderProfile);
 
 const RECORD_STORAGE_KEY='yotaSportPersonalRecordsV1';
@@ -651,7 +677,7 @@ function renderRecordFields(){
   item.append(strong,detail,date);journal.append(item);
  });
 }
-$('openRecords').addEventListener('click',()=>{refreshRecords();showScreen('records')});$('backFromRecords').addEventListener('click',()=>showScreen('setup'));$('saveRecordProfile').addEventListener('click',saveRecordProfile);$('editRecordProfile').addEventListener('click',()=>{$('recordProfileForm').hidden=false;$('recordProfileDisplay').hidden=true});$('openFriends').addEventListener('click',async()=>{showScreen('friends');await refreshFriends()});$('backFromFriends').addEventListener('click',()=>showScreen('setup'));$('searchFriend').addEventListener('click',async()=>{const nickname=$('friendSearch').value.trim().toLowerCase();try{const r=await socialCall('search',{nickname});const c=document.createElement('div');c.className='socialPerson';c.textContent=r.profile.name+' · @'+r.profile.nickname;const b=document.createElement('button');b.textContent='Додати в друзі';b.onclick=async()=>{try{await socialCall('request',{target:nickname});c.append(' · Запит надіслано');b.remove()}catch(e){c.append(' · '+e.message)}};c.append(b);$('friendSearchResult').replaceChildren(c)}catch(e){$('friendSearchResult').textContent=e.message}});async function refreshFriends(){if(!socialToken){$('friendRequests').textContent='Спочатку створи профіль у «Мої рекорди».';$('friendList').textContent='Потрібен особистий профіль.';return}try{const r=await socialCall('friends');renderSocialList($('friendRequests'),r.requests||[],true);renderSocialList($('friendList'),r.friends||[],false)}catch(e){$('friendRequests').textContent=e.message}}function renderSocialList(target,items,requests){target.replaceChildren();if(!items.length){target.textContent=requests?'Немає запитів.':'Поки немає друзів.';return}items.forEach(p=>{const c=document.createElement('div');c.className='socialPerson';const t=document.createElement('strong');t.textContent=p.name+' · @'+p.nickname;c.append(t);if(requests){const b=document.createElement('button');b.textContent='Прийняти';b.onclick=async()=>{await socialCall('accept',{nickname:p.nickname});refreshFriends()};c.append(b)}else{const st=document.createElement('small');st.textContent='Виконано: '+(p.stats?.completed||0)+' · Повторень: '+(p.stats?.reps||0)+' · Ігор: '+(p.stats?.games||0);const ac=document.createElement('small');ac.textContent='Досягнення: '+((p.stats?.unlocked||[]).join(', ')||'ще не відкрито');c.append(st,ac)}target.append(c)})}$('restoreProfile').addEventListener('click',async()=>{const nickname=$('restoreNickname').value.trim().toLowerCase(),code=$('restoreCode').value.trim().toUpperCase();try{const r=await socialCall('restore',{nickname,token:code});socialToken=code;localStorage.setItem(SOCIAL_TOKEN_KEY,code);localStorage.setItem(RECORD_PROFILE_KEY,JSON.stringify({...r.profile,recoveryCode:code}));$('restoreStatus').textContent='Доступ відновлено для @'+r.profile.nickname+'. Відкрий «Мої рекорди», щоб продовжити.';refreshFriends()}catch(e){$('restoreStatus').textContent=e.message}});
+$('openRecords').addEventListener('click',()=>{refreshRecords();showScreen('records')});$('backFromRecords').addEventListener('click',()=>showScreen('menu'));$('saveRecordProfile').addEventListener('click',saveRecordProfile);$('editRecordProfile').addEventListener('click',()=>{$('recordProfileForm').hidden=false;$('recordProfileDisplay').hidden=true});$('openFriends').addEventListener('click',async()=>{showScreen('friends');await refreshFriends()});$('backFromFriends').addEventListener('click',()=>showScreen('menu'));$('searchFriend').addEventListener('click',async()=>{const nickname=$('friendSearch').value.trim().toLowerCase();try{const r=await socialCall('search',{nickname});const c=document.createElement('div');c.className='socialPerson';c.textContent=r.profile.name+' · @'+r.profile.nickname;const b=document.createElement('button');b.textContent='Додати в друзі';b.onclick=async()=>{try{await socialCall('request',{target:nickname});c.append(' · Запит надіслано');b.remove()}catch(e){c.append(' · '+e.message)}};c.append(b);$('friendSearchResult').replaceChildren(c)}catch(e){$('friendSearchResult').textContent=e.message}});async function refreshFriends(){if(!socialToken){$('friendRequests').textContent='Спочатку створи профіль у «Мої рекорди».';$('friendList').textContent='Потрібен особистий профіль.';return}try{const r=await socialCall('friends');renderSocialList($('friendRequests'),r.requests||[],true);renderSocialList($('friendList'),r.friends||[],false)}catch(e){$('friendRequests').textContent=e.message}}function renderSocialList(target,items,requests){target.replaceChildren();if(!items.length){target.textContent=requests?'Немає запитів.':'Поки немає друзів.';return}items.forEach(p=>{const c=document.createElement('div');c.className='socialPerson';const t=document.createElement('strong');t.textContent=p.name+' · @'+p.nickname;c.append(t);if(requests){const b=document.createElement('button');b.textContent='Прийняти';b.onclick=async()=>{await socialCall('accept',{nickname:p.nickname});refreshFriends()};c.append(b)}else{const st=document.createElement('small');st.textContent='Виконано: '+(p.stats?.completed||0)+' · Повторень: '+(p.stats?.reps||0)+' · Ігор: '+(p.stats?.games||0);const ac=document.createElement('small');ac.textContent='Досягнення: '+((p.stats?.unlocked||[]).join(', ')||'ще не відкрито');c.append(st,ac)}target.append(c)})}$('restoreProfile').addEventListener('click',async()=>{const nickname=$('restoreNickname').value.trim().toLowerCase(),code=$('restoreCode').value.trim().toUpperCase();try{const r=await socialCall('restore',{nickname,token:code});socialToken=code;localStorage.setItem(SOCIAL_TOKEN_KEY,code);localStorage.setItem(RECORD_PROFILE_KEY,JSON.stringify({...r.profile,recoveryCode:code}));$('restoreStatus').textContent='Доступ відновлено для @'+r.profile.nickname+'. Відкрий «Мої рекорди», щоб продовжити.';refreshFriends()}catch(e){$('restoreStatus').textContent=e.message}});
 
 
 function getConfiguredDuelExercises(){return DUEL_EXERCISES.map(x=>({...x}))}function makeDuelTasks(level){const configured=getConfiguredDuelExercises();return Array.from({length:25},()=>configured.slice().sort(()=>Math.random()-.5).slice(0,level).map(x=>({name:x.name,base:x.base,amount:x.base})))}
