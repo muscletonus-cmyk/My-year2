@@ -241,6 +241,76 @@ footer{text-align:center;color:#7186a1;font-size:11px;padding:8px 0 18px}
 #menu .homeBottomNav button span{font-size:18px}
 @media(max-height:740px){#menu .homeHero{height:125px}#menu .homeDuel{height:84px}#menu .homeFeature{height:86px}#menu .homeSectionHead{margin:10px 3px 6px}#menu .homeWelcome{margin-bottom:8px}#menu .homeWelcome p{display:none}}
 
+
+
+/* YOTA SPORT — єдина візуальна система для всіх вкладок та ігор */
+:root{
+ --bg:#080f1d;--panel:#111d31;--line:#2c4262;--text:#f2f6ff;
+ --muted:#a7b8d0;--blue:#438fff;--violet:#7658ef;
+}
+body{background:radial-gradient(ellipse at 85% 0%,#30245a 0,transparent 34%),radial-gradient(ellipse at 8% 15%,#123d61 0,transparent 36%),#080f1d}
+.app{max-width:760px}
+main{padding-top:14px}
+.screen:not(#menu)>h1,
+.screen:not(#menu) .topline h1{
+ font-size:clamp(25px,6vw,32px);font-weight:900;letter-spacing:-.45px;
+ color:#f4f7ff;text-shadow:0 3px 18px #438cff35
+}
+.screen:not(#menu)>p{color:#b9c9df}
+.screen:not(#menu)>.card,
+.screen:not(#menu) .card{
+ background:linear-gradient(145deg,rgba(24,48,77,.97),rgba(16,25,44,.98) 58%,rgba(29,25,58,.96));
+ border:1px solid rgba(111,157,218,.32);border-radius:19px;
+ box-shadow:0 12px 28px #0004,inset 0 1px #ffffff0b
+}
+.screen:not(#menu)>.card{padding:15px}
+.screen:not(#menu) button:not(#duelRaise):not(#duelPass):not(.recordSave):not(.modeActive){
+ border:1px solid #6487b9;background:linear-gradient(120deg,#287fc8,#5149bd);
+ color:#fff;border-radius:13px;font-weight:800;box-shadow:0 6px 15px #0003
+}
+.screen:not(#menu) button.secondary,
+.screen:not(#menu) button.quiet{background:linear-gradient(120deg,#263c59,#202b48);border-color:#526786}
+.screen:not(#menu) button:active{transform:scale(.985);filter:brightness(1.1)}
+.screen:not(#menu) input,
+.screen:not(#menu) select{
+ background:linear-gradient(145deg,#091526,#101b30);border:1px solid #425b7d;
+ border-radius:12px;color:#f4f7ff;box-shadow:inset 0 2px 8px #0003
+}
+.screen:not(#menu) label{color:#b9c9df;font-weight:700}
+.screen:not(#menu) .modeSwitch button{min-height:48px;border:1px solid #526b91}
+.screen:not(#menu) .modeSwitch button.modeActive{background:linear-gradient(120deg,#13a878,#087b83);border-color:#65e5b8;box-shadow:0 0 0 2px #43d6a344,0 0 18px #1ab58b35}
+.screen:not(#menu) .playerStat,
+.screen:not(#menu) .socialPerson,
+.screen:not(#menu) .achievement,
+.screen:not(#menu) .recordLog,
+.screen:not(#menu) .duelInfoGrid>div{
+ background:linear-gradient(145deg,#142842,#101b2e);border:1px solid #344d70;border-radius:13px
+}
+.screen:not(#menu) .recordCategory{border-radius:12px;letter-spacing:1px}
+.screen:not(#menu) .recordRow{border-radius:10px;margin:4px 0;border-bottom-color:#ffffff12}
+.screen:not(#menu) .recordSave{background:linear-gradient(130deg,#16ad72,#08784f);border:1px solid #65e5aa}
+.screen:not(#menu) .achievement{padding:14px;box-shadow:0 5px 14px #0002}
+.screen:not(#menu) .achievement .medal{filter:drop-shadow(0 3px 5px #0005)}
+.screen:not(#menu) .board{gap:6px;margin:16px 0}
+.screen:not(#menu) .tile{border-radius:10px;font-weight:850;box-shadow:inset 0 1px #ffffff18,0 3px 8px #0002}
+.screen:not(#menu) .taskOverlay{background:radial-gradient(ellipse at 50% 15%,#263b70 0,transparent 55%),#060d19f5}
+.screen:not(#menu) .taskPanel{
+ background:linear-gradient(150deg,#1b3d61,#111d32 60%,#211b45);
+ border:1px solid #6389c0;border-radius:24px;box-shadow:0 24px 80px #000a,0 0 30px #427fe833
+}
+.screen:not(#menu) .taskPanel .exercise{color:#f4f7ff;text-shadow:0 0 20px #559cff55}
+.screen:not(#menu) .duelGameCard{border-radius:19px}
+.screen:not(#menu) .duelBidCell{box-shadow:0 7px 18px #0004}
+.screen:not(#menu) .duelRaiseHistory{border-radius:14px}
+.screen:not(#menu) .turnNoticeCard{background:linear-gradient(145deg,#1b4268,#17183d);border-color:#668fd0;box-shadow:0 24px 80px #000a,0 0 28px #478cff33}
+.screen:not(#menu) .turnNoticeNumber{color:#fff;text-shadow:0 0 22px #64aaff88}
+.screen:not(#menu) .legend{padding:2px 3px}
+.screen:not(#menu) footer{color:#8196b5}
+@media(max-width:390px){
+ .screen:not(#menu)>.card{padding:12px}
+ .screen:not(#menu) .board{gap:4px}
+ .screen:not(#menu) .tile{border-radius:8px}
+}
 </style>
 </head>
 <body><div class="app">
