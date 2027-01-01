@@ -825,7 +825,6 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 <main>
 <section class="screen active" id="menu">
 <div class="homeWelcome"><div><div class="homeEyebrow">ТВІЙ СПОРТИВНИЙ ПРОСТІР</div><h1>Час рухатись<br><span>до перемоги!</span></h1><p>Тренуйся, кидай виклики та фіксуй власні досягнення.</p></div><div class="homeAvatar">Y</div></div>
-<button type="button" class="admin-cta" id="openAdmin" hidden>⚙ АДМІНІСТРАТОР</button>
 <div class="homeSectionHead"><h2>Обирай свій режим</h2><span>YOTA SPORT</span></div>
 <button type="button" class="homeHero" id="openClassic">
 <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1200&q=85" alt="Сучасний спортивний зал">
@@ -935,6 +934,7 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 <section class="screen" id="profile">
 <div class="topline"><h1>Особистий кабінет</h1><button type="button" class="quiet" id="backFromProfile">Назад</button></div>
 <p>Особисті дані, спортивна історія та відкриті досягнення.</p>
+<button type="button" class="admin-cta" id="openAdmin" hidden>⚙ АДМІНІСТРАТОР</button>
 <div class="card"><div id="recordProfileForm"><label for="recordName">Ім’я</label><input id="recordName" maxlength="40" autocomplete="name" placeholder="Введи своє ім’я"><label for="recordNickname">Унікальний нікнейм</label><input id="recordNickname" maxlength="20" autocapitalize="none" autocomplete="off" placeholder="Наприклад, sport_fox"><label style="display:flex;gap:9px;align-items:flex-start;color:#e6edf8;line-height:1.4"><input id="adminVisibilityConsent" type="checkbox" style="width:20px;min-width:20px;margin:2px 0 0">Я дозволяю адміністратору бачити мій нікнейм, ім’я, спортивну активність і рекорди. Прийняті мною друзі бачитимуть мої спортивні підсумки та досягнення.</label><button type="button" class="primary" id="saveRecordProfile">Зберегти дані та створити профіль</button><div id="recordProfileStatus" class="notice">Нікнейм має бути унікальним. Для профілю потрібні лише ім’я та нікнейм.</div></div><div id="recordProfileDisplay" class="recordProfileDisplay" hidden><button type="button" class="quiet profileEdit" id="editRecordProfile">Редагувати</button><div id="recordDisplayName" class="recordDisplayName"></div><div id="recordDisplayNickname" class="recordDisplayWeight"></div><div id="recordRecovery" class="notice"></div></div></div>
 <div class="card">
 <label for="profileSelect">Профіль спортсмена</label><select id="profileSelect"><option value="">Поки немає профілів</option></select>
