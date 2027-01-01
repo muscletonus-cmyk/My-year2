@@ -854,6 +854,53 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 }
 #menu .homeLibraryDivider:after{background:linear-gradient(90deg,rgba(77,151,255,.38),rgba(151,125,255,.62),transparent)}
 #menu #toggleExerciseLibrary.libraryOpenButton{margin:8px 0 18px!important}
+
+/* YOTA SPORT — повноцінний спортивний кабінет */
+#profile .profileHero{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid rgba(105,157,224,.36);background:radial-gradient(ellipse at 0 0,rgba(70,122,205,.28),transparent 65%),linear-gradient(145deg,#172c48,#101b2c);}
+#profile .profileAvatar{width:58px;height:58px;flex:none;display:grid;place-items:center;border-radius:19px;background:linear-gradient(145deg,#4b8ee8,#6652c9);border:1px solid rgba(205,225,255,.42);box-shadow:0 8px 22px #2859a655;font-size:27px;font-weight:950;color:#fff}
+#profile .profileHeroInfo{min-width:0;display:flex;flex-direction:column;gap:5px}
+#profile .profileHeroInfo span,#profile .profileSectionHead span,#profile .profileLevelTop span{font-size:9px;letter-spacing:1.6px;font-weight:900;color:#8fb8e8}
+#profile .profileHeroInfo strong{font-size:21px;line-height:1.15;overflow-wrap:anywhere;color:#f4f8ff}
+#profile .profileHeroInfo small{font-size:12px;color:#a9bdd7;overflow-wrap:anywhere}
+#profile .profileAccountCard{padding:15px}
+#profile .profileBlockTitle{font-size:17px;font-weight:900;color:#eef5ff}
+#profile .profileFormHint{font-size:12px;margin:5px 0 12px}
+#profile .profileConsent{display:flex;align-items:flex-start;gap:9px;font-size:11px;line-height:1.45;color:#b8c8dc;margin-top:14px}
+#profile .profileConsent input{width:19px;min-width:19px;height:19px;margin:1px 0 0;accent-color:#579cff}
+#profile .profileIdentityRow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#profile .recordProfileDisplay{border:0;padding:3px 0 0;margin:0}
+#profile .recordDisplayName{font-size:20px}
+#profile .recordProfileDisplay .notice{font-size:10px;overflow-wrap:anywhere}
+#profile .profileSectionHead,#profile .profileSectionTitle{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:20px 2px 10px}
+#profile .profileSectionHead h2,#profile .profileSectionTitle h2{font-size:18px;margin:3px 0 0;color:#f1f6ff}
+#profile .profileSmallAction{padding:8px 10px;font-size:11px;white-space:nowrap}
+#profile .profileStatsGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#profile .profileStat{min-width:0;padding:13px;border:1px solid #2b4564;border-radius:15px;background:linear-gradient(145deg,rgba(25,48,76,.96),rgba(15,27,44,.96));box-shadow:inset 0 1px rgba(255,255,255,.035)}
+#profile .profileStat small{display:block;font-size:11px;color:#9eb4d0;font-weight:750}
+#profile .profileStat strong{display:block;margin:6px 0 2px;font-size:27px;line-height:1.1;font-weight:950;color:#f3f8ff;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#profile .profileStat span{font-size:10px;color:#83a0c2}
+#profile .profileLevelCard{padding:15px;background:linear-gradient(140deg,#1b2e4a,#17213a 65%,#24204a);border-color:#3c527d}
+#profile .profileLevelTop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#profile .profileLevelTop>div{display:flex;flex-direction:column;gap:4px}
+#profile .profileLevelTop strong{font-size:18px;color:#fff}
+#profile .profileLevelTop>b{font-size:10px;letter-spacing:1px;color:#c8b7ff;padding:7px 9px;border-radius:9px;background:#7560bd35;border:1px solid #9278d966}
+#profile .profileLevelTrack{height:8px;margin:13px 0 8px;border-radius:20px;background:#0a1527;overflow:hidden}
+#profile .profileLevelTrack span{display:block;height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#398cff,#9a79ff);box-shadow:0 0 12px #6b83ff88;transition:width .35s ease}
+#profile .profileLevelCard>small{font-size:10px;color:#a9bad5}
+#profile .profileChooser{padding:12px;margin-top:10px}
+#profile .profileChooser label{margin-top:0}
+#profile .profileChooser[hidden]{display:none}
+#profile .profileSectionTitle{margin:0 0 10px;align-items:center}
+#profile .profileSectionTitle>strong{font-size:11px;color:#b7caff;padding:6px 9px;border-radius:9px;background:#31436a66}
+#profile .achievementGrid{margin-top:8px}
+#profile .achievement{background:linear-gradient(145deg,#14263d,#101b2c);border-color:#2d4562}
+#profile .achievement:not(.locked){border-color:#826bb7;background:linear-gradient(145deg,#30264c,#17243b)}
+#profile .profileHistory{padding-left:19px;margin:4px 0 0;color:#c3d2e6;font-size:12px;line-height:1.55}
+#profile .profileHistory li{padding:8px 0;border-bottom:1px solid #263950}
+#profile .profileHistory li:last-child{border-bottom:0}
+#profile .profileRecovery summary{font-size:13px;font-weight:800;color:#c5d7ef;cursor:pointer}
+#profile .profileStorageNote{font-size:10px;line-height:1.45}
+@media(max-width:360px){#profile .profileHero{padding:14px;gap:11px}#profile .profileAvatar{width:50px;height:50px;border-radius:16px}#profile .profileHeroInfo strong{font-size:18px}#profile .profileStat{padding:11px}#profile .profileStat strong{font-size:24px}}
 </style>
 </head>
 <body><div class="app">
@@ -969,23 +1016,65 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 <button type="button" class="circuitSecondary" id="circuitCancel" hidden>Завершити раунд</button>
 </section>
 <section class="screen" id="profile">
-<div class="topline"><h1>Особистий кабінет</h1><button type="button" class="quiet" id="backFromProfile">Назад</button></div>
-<p>Особисті дані, спортивна історія та відкриті досягнення.</p>
+<div class="topline"><h1>Спортивний кабінет</h1><button type="button" class="quiet" id="backFromProfile">Назад</button></div>
+<p>Твій спортивний шлях, результати та досягнення в одному місці.</p>
 <button type="button" class="admin-cta" id="openAdmin" hidden>⚙ АДМІНІСТРАТОР</button>
-<div class="card"><div id="recordProfileForm"><label for="recordName">Ім’я</label><input id="recordName" maxlength="40" autocomplete="name" placeholder="Введи своє ім’я"><label for="recordNickname">Унікальний нікнейм</label><input id="recordNickname" maxlength="20" autocapitalize="none" autocomplete="off" placeholder="Наприклад, sport_fox"><label style="display:flex;gap:9px;align-items:flex-start;color:#e6edf8;line-height:1.4"><input id="adminVisibilityConsent" type="checkbox" style="width:20px;min-width:20px;margin:2px 0 0">Я дозволяю адміністратору бачити мій нікнейм, ім’я, спортивну активність і рекорди. Прийняті мною друзі бачитимуть мої спортивні підсумки та досягнення.</label><button type="button" class="primary" id="saveRecordProfile">Зберегти дані та створити профіль</button><div id="recordProfileStatus" class="notice">Нікнейм має бути унікальним. Для профілю потрібні лише ім’я та нікнейм.</div></div><div id="recordProfileDisplay" class="recordProfileDisplay" hidden><button type="button" class="quiet profileEdit" id="editRecordProfile">Редагувати</button><div id="recordDisplayName" class="recordDisplayName"></div><div id="recordDisplayNickname" class="recordDisplayWeight"></div><div id="recordRecovery" class="notice"></div></div></div>
-<div class="card">
-<label for="profileSelect">Профіль спортсмена</label><select id="profileSelect"><option value="">Поки немає профілів</option></select>
-<div id="profileSummary" class="notice">Заверши перше завдання, щоб створити особисту статистику.</div>
+<div class="profileHero card">
+ <div class="profileAvatar" id="profileAvatar">Y</div>
+ <div class="profileHeroInfo"><span>СПОРТИВНИЙ ПРОФІЛЬ</span><strong id="profileHeroName">Профіль ще не створено</strong><small id="profileHeroNickname">Створи профіль, щоб зберігати свою історію</small></div>
 </div>
-<div class="card"><strong>Відновити профіль на цьому телефоні</strong><label for="restoreNickname">Нікнейм</label><input id="restoreNickname" maxlength="20" autocapitalize="none"><label for="restoreCode">Код відновлення</label><input id="restoreCode" maxlength="16" autocapitalize="characters"><button id="restoreProfile" class="primary">Відновити доступ</button><div id="restoreStatus" class="notice"></div></div>
-<div class="notice">Профілі зберігаються локально на цьому пристрої. Для синхронізації між різними телефонами потрібна окрема серверна система облікових записів.</div>
+<div class="card profileAccountCard">
+ <div id="recordProfileForm">
+  <div class="profileBlockTitle">Створи свій профіль</div>
+  <p class="profileFormHint">Потрібні лише ім’я та унікальний нікнейм.</p>
+  <label for="recordName">Ім’я</label><input id="recordName" maxlength="40" autocomplete="name" placeholder="Введи своє ім’я">
+  <label for="recordNickname">Унікальний нікнейм</label><input id="recordNickname" maxlength="20" autocapitalize="none" autocomplete="off" placeholder="Наприклад, sport_fox">
+  <label class="profileConsent"><input id="adminVisibilityConsent" type="checkbox">Дозволяю показувати адміністратору мій нікнейм, ім’я, спортивну активність і рекорди. Прийняті друзі бачитимуть мої спортивні підсумки та досягнення.</label>
+  <button type="button" class="primary" id="saveRecordProfile">Зберегти дані та створити профіль</button>
+  <div id="recordProfileStatus" class="notice">Нікнейм: 3–20 символів, латинські літери, цифри або _. Дані не публікуються автоматично.</div>
+ </div>
+ <div id="recordProfileDisplay" class="recordProfileDisplay" hidden>
+  <div class="profileIdentityRow"><div><div id="recordDisplayName" class="recordDisplayName"></div><div id="recordDisplayNickname" class="recordDisplayWeight"></div></div><button type="button" class="quiet profileEdit" id="editRecordProfile">Редагувати</button></div>
+  <div id="recordRecovery" class="notice"></div>
+ </div>
+</div>
+<div class="profileSectionHead"><div><span>ТВОЇ РЕЗУЛЬТАТИ</span><h2>Статистика</h2></div><button type="button" class="quiet profileSmallAction" id="profileOpenRecords">Мої рекорди ›</button></div>
+<div class="profileStatsGrid" id="profileStatsGrid">
+ <div class="profileStat"><small>Виконано</small><strong>0</strong><span>завдань</span></div>
+ <div class="profileStat"><small>Повторення</small><strong>0</strong><span>загалом</span></div>
+ <div class="profileStat"><small>Ігри</small><strong>0</strong><span>участь</span></div>
+ <div class="profileStat"><small>Час</small><strong>0</strong><span>секунд</span></div>
+</div>
+<div class="card profileLevelCard">
+ <div class="profileLevelTop"><div><span>ТВІЙ РІВЕНЬ</span><strong id="profileLevelName">Початківець</strong></div><b id="profileLevelNumber">РІВЕНЬ 1</b></div>
+ <div class="profileLevelTrack"><span id="profileLevelFill"></span></div>
+ <small id="profileLevelProgress">Перші кроки починаються з першої гри.</small>
+</div>
+<div class="card profileChooser" id="profileChooser">
+ <label for="profileSelect">Статистика спортсмена</label>
+ <select id="profileSelect"><option value="">Поки немає профілів</option></select>
+ <div id="profileSummary" class="notice" hidden></div>
+</div>
+<div class="card">
+ <div class="profileSectionTitle"><div><span>ТВОЇ НАГОРОДИ</span><h2>Досягнення</h2></div><strong id="profileAchievementCount">0 / 10</strong></div>
+ <div id="profileAchievements" class="achievementGrid"></div>
+</div>
+<div class="card">
+ <div class="profileSectionTitle"><div><span>ТВОЯ АКТИВНІСТЬ</span><h2>Останні події</h2></div></div>
+ <ol id="profileHistory" class="profileHistory"><li class="empty">Поки немає записів. Перша гра з’явиться тут.</li></ol>
+</div>
+<details class="card profileRecovery">
+ <summary>Відновити профіль на цьому телефоні</summary>
+ <label for="restoreNickname">Нікнейм</label><input id="restoreNickname" maxlength="20" autocapitalize="none">
+ <label for="restoreCode">Код відновлення</label><input id="restoreCode" maxlength="16" autocapitalize="characters">
+ <button id="restoreProfile" class="primary">Відновити доступ</button><div id="restoreStatus" class="notice"></div>
+</details>
+<div class="notice profileStorageNote">Статистика і спортивна історія зберігаються на цьому пристрої. Синхронізація між різними телефонами потребує окремого підключення.</div>
 </section>
 <section class="screen" id="records">
 <div class="topline"><h1>Мої рекорди</h1><button type="button" class="quiet" id="backFromRecords">Назад</button></div>
 <p>Записуй результати у чотирьох напрямах: сила, витривалість, швидкість і координація. Графік покаже динаміку останніх записів.</p>
 <div class="card"><div id="recordFields"></div></div>
-<div class="card"><h2>Медалі та досягнення</h2><div id="profileAchievements" class="achievementGrid"></div></div>
-<div class="card"><strong>Остання активність</strong><ol id="profileHistory"><li class="empty">Поки немає записів.</li></ol></div>
 <div class="card"><strong>Журнал рекордів</strong><div id="recordJournal" class="notice">Поки немає записів.</div></div>
 <div class="notice">Кожне збереження додає запис із датою. Для бігу та човникового бігу менший час означає покращення. Виконуй тести у комфортному темпі, з розминкою та відпочинком; не перевіряй результат через біль або погане самопочуття.</div>
 </section>
@@ -1310,22 +1399,55 @@ function recordProfileActivity(name,task,done){
  const registeredProfile=readRecordProfile();if(socialToken&&registeredProfile.adminVisible===true&&registeredProfile.name===profile.name)socialCall('stats',{stats:{completed:profile.completed,reps:profile.reps,seconds:profile.seconds,sets:profile.sets,games:profile.games,unlocked:profile.unlocked,history:profile.history}}).catch(()=>{});
 }
 function refreshProfileSelect(selected){
- const select=$('profileSelect'),all=readProfiles(),names=Object.keys(all).sort((a,b)=>a.localeCompare(b,'uk'));
+ const select=$('profileSelect'),all=readProfiles(),names=Object.keys(all);
+ const saved=readRecordProfile();if(saved.name&&!names.includes(saved.name))names.push(saved.name);
+ names.sort((a,b)=>a.localeCompare(b,'uk'));
  select.replaceChildren();
- if(!names.length){const opt=document.createElement('option');opt.value='';opt.textContent='Поки немає профілів';select.append(opt);renderProfile();return}
+ if(!names.length){const opt=document.createElement('option');opt.value='';opt.textContent='Поки немає профілів';select.append(opt);$('profileChooser').hidden=true;renderProfile();return}
+ $('profileChooser').hidden=names.length<2;
  names.forEach(name=>{const opt=document.createElement('option');opt.value=name;opt.textContent=name;select.append(opt)});
- select.value=names.includes(selected)?selected:names[0];renderProfile();
+ const preferred=selected||saved.name;
+ select.value=names.includes(preferred)?preferred:names[0];renderProfile();
 }
 function renderProfile(){
  const name=$('profileSelect').value,summary=$('profileSummary'),grid=$('profileAchievements'),history=$('profileHistory');
+ const saved=readRecordProfile(),heroName=$('profileHeroName'),heroNick=$('profileHeroNickname');
+ const identityName=saved.name||name||'Профіль ще не створено';
+ heroName.textContent=identityName;
+ heroNick.textContent=saved.nickname?'@'+saved.nickname:(name?'Локальна спортивна статистика':'Створи профіль, щоб зберігати свою історію');
+ $('profileAvatar').textContent=(identityName.trim().charAt(0)||'Y').toLocaleUpperCase('uk-UA');
+ if(saved.name&&saved.nickname){showRecordProfile(saved)}else{$('recordProfileForm').hidden=false;$('recordProfileDisplay').hidden=true}
  grid.replaceChildren();history.replaceChildren();
- if(!name){summary.textContent='Заверши перше завдання, щоб створити особисту статистику.';const li=document.createElement('li');li.className='empty';li.textContent='Поки немає записів.';history.append(li);return}
- const p=getProfile(name);
+ if(!name){
+  summary.textContent='Поки немає спортивних результатів.';
+  $('profileStatsGrid').innerHTML='<div class="profileStat"><small>Виконано</small><strong>0</strong><span>завдань</span></div><div class="profileStat"><small>Повторення</small><strong>0</strong><span>загалом</span></div><div class="profileStat"><small>Ігри</small><strong>0</strong><span>участь</span></div><div class="profileStat"><small>Час</small><strong>0</strong><span>секунд</span></div>';
+  $('profileLevelName').textContent='Початківець';$('profileLevelNumber').textContent='РІВЕНЬ 1';$('profileLevelFill').style.width='0%';$('profileLevelProgress').textContent='Перша гра стане початком твоєї історії.';
+  $('profileAchievementCount').textContent='0 / '+achievementDefs.length;
+  const li=document.createElement('li');li.className='empty';li.textContent='Поки немає записів. Перша гра з’явиться тут.';history.append(li);
+  achievementDefs.forEach(a=>{const card=document.createElement('div');card.className='achievement locked';const icon=document.createElement('div');icon.className='medal';icon.textContent=a.icon;const title=document.createElement('strong');title.textContent=a.title;const desc=document.createElement('small');desc.textContent=a.description;const status=document.createElement('small');status.textContent='Ще не відкрито';card.append(icon,title,desc,status);grid.append(card)});
+  return;
+ }
+ const p=getProfile(name),stats=[
+  {label:'Виконано',value:p.completed,unit:'завдань'},
+  {label:'Повторення',value:p.reps,unit:'загалом'},
+  {label:'Ігри',value:p.games,unit:'участь'},
+  {label:'Час',value:Math.floor((p.seconds||0)/60)+' хв',unit:(p.seconds||0)+' секунд'}
+ ];
+ $('profileStatsGrid').replaceChildren();
+ stats.forEach(item=>{const card=document.createElement('div');card.className='profileStat';const label=document.createElement('small');label.textContent=item.label;const value=document.createElement('strong');value.textContent=String(item.value);const unit=document.createElement('span');unit.textContent=item.unit;card.append(label,value,unit);$('profileStatsGrid').append(card)});
  summary.textContent='Виконано завдань: '+p.completed+' · Повторень: '+p.reps+' · Секунд: '+p.seconds+' · Підходів: '+p.sets+' · Ігор: '+p.games;
- achievementDefs.forEach(a=>{const unlocked=p.unlocked.includes(a.id);const card=document.createElement('div');card.className='achievement'+(unlocked?'':' locked');const icon=document.createElement('div');icon.className='medal';icon.textContent=a.icon;const title=document.createElement('strong');title.textContent=a.title;const desc=document.createElement('small');desc.textContent=a.description;const status=document.createElement('small');status.textContent=unlocked?'Відкрито ✓':'Ще не відкрито';card.append(icon,title,desc,status);grid.append(card)});
- if(!p.history.length){const li=document.createElement('li');li.className='empty';li.textContent='Поки немає записів.';history.append(li)}else p.history.forEach(entry=>{const li=document.createElement('li');li.textContent=entry.date+' · '+entry.text;history.append(li)});
+ const level=p.completed>=30?5:p.completed>=15?4:p.completed>=5?3:p.completed>=1?2:1;
+ const levelNames=['','Початківець','Новачок','Активний спортсмен','Досвідчений спортсмен','Майстер активності'];
+ const thresholds=[0,1,5,15,30,50],current=thresholds[level-1],next=thresholds[level]||50,progress=Math.max(0,Math.min(100,((p.completed-current)/(next-current))*100));
+ $('profileLevelName').textContent=levelNames[level];$('profileLevelNumber').textContent='РІВЕНЬ '+level;
+ $('profileLevelFill').style.width=progress+'%';
+ $('profileLevelProgress').textContent=level===5?'Відкрито найвищий поточний рівень.':('Ще '+Math.max(0,next-p.completed)+' завдань до наступного рівня.');
+ let unlockedCount=0;
+ achievementDefs.forEach(a=>{const unlocked=(p.unlocked||[]).includes(a.id);if(unlocked)unlockedCount++;const card=document.createElement('div');card.className='achievement'+(unlocked?'':' locked');const icon=document.createElement('div');icon.className='medal';icon.textContent=a.icon;const title=document.createElement('strong');title.textContent=a.title;const desc=document.createElement('small');desc.textContent=a.description;const status=document.createElement('small');status.textContent=unlocked?'Відкрито ✓':'Ще не відкрито';card.append(icon,title,desc,status);grid.append(card)});
+ $('profileAchievementCount').textContent=unlockedCount+' / '+achievementDefs.length;
+ if(!p.history.length){const li=document.createElement('li');li.className='empty';li.textContent='Поки немає записів. Заверши гру, щоб побачити першу подію.';history.append(li)}else p.history.forEach(entry=>{const li=document.createElement('li');li.textContent=entry.date+' · '+entry.text;history.append(li)});
 }
-$('openProfile').addEventListener('click',()=>{refreshRecords();refreshProfileSelect();showScreen('profile')});
+$('openProfile').addEventListener('click',()=>{refreshRecords();refreshProfileSelect(readRecordProfile().name);showScreen('profile')});
 $('backFromProfile').addEventListener('click',()=>showScreen('menu'));
 $('profileSelect').addEventListener('change',renderProfile);
 
@@ -1353,7 +1475,7 @@ const RECORD_PROFILE_KEY='yotaSportRecordProfileV1';const SOCIAL_TOKEN_KEY='yota
 function readRecordProfile(){try{const p=JSON.parse(localStorage.getItem(RECORD_PROFILE_KEY)||'{}');if(p&&typeof p==='object'){if(Object.prototype.hasOwnProperty.call(p,'city')||Object.prototype.hasOwnProperty.call(p,'weight')){delete p.city;delete p.weight;localStorage.setItem(RECORD_PROFILE_KEY,JSON.stringify(p))}return p}return {}}catch{return {}}}
 function showRecordProfile(profile){$('adminVisibilityConsent').checked=profile.adminVisible===true;$('recordDisplayName').textContent=profile.name||'';$('recordDisplayNickname').textContent='@'+(profile.nickname||'');$('recordRecovery').textContent='Код відновлення: '+(profile.recoveryCode||'');$('recordProfileForm').hidden=true;$('recordProfileDisplay').hidden=false;}
 function refreshRecords(){const p=readRecordProfile();if(p.name&&p.nickname){showRecordProfile(p);$('recordName').value=p.name;$('recordNickname').value=p.nickname;}else{$('recordProfileForm').hidden=false;$('recordProfileDisplay').hidden=true;$('recordName').value=p.name||'';$('recordNickname').value=p.nickname||'';}renderRecordFields();}
-async function saveRecordProfile(){const name=$('recordName').value.trim(),nickname=$('recordNickname').value.trim().toLowerCase(),adminVisible=$('adminVisibilityConsent').checked;if(!name){$('recordName').reportValidity();return}if(!/^[a-z0-9_]{3,20}$/.test(nickname)){$('recordNickname').setCustomValidity('3–20 символів: латинські літери, цифри або _.');$('recordNickname').reportValidity();return}$('recordNickname').setCustomValidity('');const old=readRecordProfile(),recoveryCode=old.recoveryCode||makeRecoveryCode();$('recordProfileStatus').textContent='Зберігаємо профіль…';try{const localStats=getProfile(name),r=await socialCall('register',{profile:{name,nickname,adminVisible,stats:{completed:localStats.completed,reps:localStats.reps,seconds:localStats.seconds,sets:localStats.sets,games:localStats.games,unlocked:localStats.unlocked,history:localStats.history}},recoveryCode});socialToken=r.token;localStorage.setItem(SOCIAL_TOKEN_KEY,socialToken);const p={name,nickname,recoveryCode,adminVisible};localStorage.setItem(RECORD_PROFILE_KEY,JSON.stringify(p));if(adminVisible){const existingRecords=readRecordData()[name]||{};await socialCall('records',{records:existingRecords}).catch(()=>{})}showRecordProfile(p);renderRecordFields()}catch(e){$('recordProfileStatus').textContent=e.message}}
+async function saveRecordProfile(){const name=$('recordName').value.trim(),nickname=$('recordNickname').value.trim().toLowerCase(),adminVisible=$('adminVisibilityConsent').checked;if(!name){$('recordName').reportValidity();return}if(!/^[a-z0-9_]{3,20}$/.test(nickname)){$('recordNickname').setCustomValidity('3–20 символів: латинські літери, цифри або _.');$('recordNickname').reportValidity();return}$('recordNickname').setCustomValidity('');const old=readRecordProfile(),recoveryCode=old.recoveryCode||makeRecoveryCode();$('recordProfileStatus').textContent='Зберігаємо профіль…';try{const localStats=getProfile(name),r=await socialCall('register',{profile:{name,nickname,adminVisible,stats:{completed:localStats.completed,reps:localStats.reps,seconds:localStats.seconds,sets:localStats.sets,games:localStats.games,unlocked:localStats.unlocked,history:localStats.history}},recoveryCode});socialToken=r.token;localStorage.setItem(SOCIAL_TOKEN_KEY,socialToken);const p={name,nickname,recoveryCode,adminVisible};localStorage.setItem(RECORD_PROFILE_KEY,JSON.stringify(p));if(adminVisible){const existingRecords=readRecordData()[name]||{};await socialCall('records',{records:existingRecords}).catch(()=>{})}showRecordProfile(p);renderRecordFields();refreshProfileSelect(name);renderProfile()}catch(e){$('recordProfileStatus').textContent=e.message}}
 
 function formatRecordValue(type,value){
  if(type.time){const n=Math.max(0,Math.floor(Number(value)||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
@@ -1434,7 +1556,7 @@ function renderRecordFields(){
   item.append(strong,detail,date);journal.append(item);
  });
 }
-$('openRecords').addEventListener('click',()=>{refreshRecords();showScreen('records')});$('backFromRecords').addEventListener('click',()=>showScreen('menu'));$('saveRecordProfile').addEventListener('click',saveRecordProfile);$('editRecordProfile').addEventListener('click',()=>{$('recordProfileForm').hidden=false;$('recordProfileDisplay').hidden=true});$('openFriends').addEventListener('click',async()=>{showScreen('friends');await refreshFriends()});$('backFromFriends').addEventListener('click',()=>showScreen('menu'));$('searchFriend').addEventListener('click',async()=>{const nickname=$('friendSearch').value.trim().toLowerCase();try{const r=await socialCall('search',{nickname});const c=document.createElement('div');c.className='socialPerson';c.textContent=r.profile.name+' · @'+r.profile.nickname;const b=document.createElement('button');b.textContent='Додати в друзі';b.onclick=async()=>{try{await socialCall('request',{target:nickname});c.append(' · Запит надіслано');b.remove()}catch(e){c.append(' · '+e.message)}};c.append(b);$('friendSearchResult').replaceChildren(c)}catch(e){$('friendSearchResult').textContent=e.message}});async function refreshFriends(){if(!socialToken){$('friendRequests').textContent='Спочатку створи профіль у «Мої рекорди».';$('friendList').textContent='Потрібен особистий профіль.';return}try{const r=await socialCall('friends');renderSocialList($('friendRequests'),r.requests||[],true);renderSocialList($('friendList'),r.friends||[],false)}catch(e){$('friendRequests').textContent=e.message}}function renderSocialList(target,items,requests){target.replaceChildren();if(!items.length){target.textContent=requests?'Немає запитів.':'Поки немає друзів.';return}items.forEach(p=>{const c=document.createElement('div');c.className='socialPerson';const t=document.createElement('strong');t.textContent=p.name+' · @'+p.nickname;c.append(t);if(requests){const b=document.createElement('button');b.textContent='Прийняти';b.onclick=async()=>{await socialCall('accept',{nickname:p.nickname});refreshFriends()};c.append(b)}else{const st=document.createElement('small');st.textContent='Виконано: '+(p.stats?.completed||0)+' · Повторень: '+(p.stats?.reps||0)+' · Ігор: '+(p.stats?.games||0);const ac=document.createElement('small');ac.textContent='Досягнення: '+((p.stats?.unlocked||[]).join(', ')||'ще не відкрито');c.append(st,ac)}target.append(c)})}$('restoreProfile').addEventListener('click',async()=>{const nickname=$('restoreNickname').value.trim().toLowerCase(),code=$('restoreCode').value.trim().toUpperCase();try{const r=await socialCall('restore',{nickname,token:code});socialToken=code;localStorage.setItem(SOCIAL_TOKEN_KEY,code);localStorage.setItem(RECORD_PROFILE_KEY,JSON.stringify({...r.profile,recoveryCode:code}));$('restoreStatus').textContent='Доступ відновлено для @'+r.profile.nickname+'. Відкрий «Мої рекорди», щоб продовжити.';refreshFriends()}catch(e){$('restoreStatus').textContent=e.message}});
+$('openRecords').addEventListener('click',()=>{refreshRecords();showScreen('records')});$('profileOpenRecords').addEventListener('click',()=>{refreshRecords();showScreen('records')});$('backFromRecords').addEventListener('click',()=>showScreen('menu'));$('saveRecordProfile').addEventListener('click',saveRecordProfile);$('editRecordProfile').addEventListener('click',()=>{$('recordProfileForm').hidden=false;$('recordProfileDisplay').hidden=true});$('openFriends').addEventListener('click',async()=>{showScreen('friends');await refreshFriends()});$('backFromFriends').addEventListener('click',()=>showScreen('menu'));$('searchFriend').addEventListener('click',async()=>{const nickname=$('friendSearch').value.trim().toLowerCase();try{const r=await socialCall('search',{nickname});const c=document.createElement('div');c.className='socialPerson';c.textContent=r.profile.name+' · @'+r.profile.nickname;const b=document.createElement('button');b.textContent='Додати в друзі';b.onclick=async()=>{try{await socialCall('request',{target:nickname});c.append(' · Запит надіслано');b.remove()}catch(e){c.append(' · '+e.message)}};c.append(b);$('friendSearchResult').replaceChildren(c)}catch(e){$('friendSearchResult').textContent=e.message}});async function refreshFriends(){if(!socialToken){$('friendRequests').textContent='Спочатку створи профіль у «Мої рекорди».';$('friendList').textContent='Потрібен особистий профіль.';return}try{const r=await socialCall('friends');renderSocialList($('friendRequests'),r.requests||[],true);renderSocialList($('friendList'),r.friends||[],false)}catch(e){$('friendRequests').textContent=e.message}}function renderSocialList(target,items,requests){target.replaceChildren();if(!items.length){target.textContent=requests?'Немає запитів.':'Поки немає друзів.';return}items.forEach(p=>{const c=document.createElement('div');c.className='socialPerson';const t=document.createElement('strong');t.textContent=p.name+' · @'+p.nickname;c.append(t);if(requests){const b=document.createElement('button');b.textContent='Прийняти';b.onclick=async()=>{await socialCall('accept',{nickname:p.nickname});refreshFriends()};c.append(b)}else{const st=document.createElement('small');st.textContent='Виконано: '+(p.stats?.completed||0)+' · Повторень: '+(p.stats?.reps||0)+' · Ігор: '+(p.stats?.games||0);const ac=document.createElement('small');ac.textContent='Досягнення: '+((p.stats?.unlocked||[]).join(', ')||'ще не відкрито');c.append(st,ac)}target.append(c)})}$('restoreProfile').addEventListener('click',async()=>{const nickname=$('restoreNickname').value.trim().toLowerCase(),code=$('restoreCode').value.trim().toUpperCase();try{const r=await socialCall('restore',{nickname,token:code});socialToken=code;localStorage.setItem(SOCIAL_TOKEN_KEY,code);localStorage.setItem(RECORD_PROFILE_KEY,JSON.stringify({...r.profile,recoveryCode:code}));$('restoreStatus').textContent='Доступ відновлено для @'+r.profile.nickname+'. Відкрий «Мої рекорди», щоб продовжити.';refreshFriends()}catch(e){$('restoreStatus').textContent=e.message}});
 
 
 function getConfiguredDuelExercises(){return DUEL_EXERCISES.map(x=>({...x}))}function makeDuelTasks(level){const configured=getConfiguredDuelExercises();return Array.from({length:25},()=>configured.slice().sort(()=>Math.random()-.5).slice(0,level).map(x=>({name:x.name,base:x.base,amount:x.base})))}
