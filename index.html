@@ -818,6 +818,27 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 .homeBottomNav button:active{filter:brightness(1.12)}
 @media(prefers-reduced-motion:reduce){.homeBottomNav button{transition:none}}
 
+
+/* Навігація: активна вкладка залишається трохи збільшеною */
+.homeBottomNav button{
+ transition:transform .32s cubic-bezier(.22,.8,.25,1),filter .32s ease,background .32s ease,border-color .32s ease,box-shadow .32s ease!important;
+ transform:translateZ(0) scale(1);
+}
+.homeBottomNav button.selected{
+ transform:translateZ(0) scale(1.10);
+ filter:brightness(1.20) saturate(1.12);
+}
+.homeBottomNav button.selected[data-menu-nav="home"]{background:rgba(242,190,75,.31);border-color:rgba(255,220,139,.55)}
+.homeBottomNav button.selected[data-menu-nav="friends"]{background:rgba(43,205,139,.31);border-color:rgba(113,255,193,.52)}
+.homeBottomNav button.selected[data-menu-nav="records"]{background:rgba(62,145,255,.32);border-color:rgba(132,190,255,.55)}
+.homeBottomNav button.selected[data-menu-nav="profile"]{background:rgba(168,112,255,.32);border-color:rgba(204,170,255,.55)}
+.homeBottomNav button.glass-pressed,
+.homeBottomNav button.selected.glass-pressed{
+ transform:translateZ(0) scale(1.35);
+ filter:brightness(1.28) saturate(1.18);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.48),0 8px 24px rgba(0,0,0,.28);
+}
+
 </style>
 </head>
 <body><div class="app">
