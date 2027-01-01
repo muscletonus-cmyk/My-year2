@@ -780,6 +780,44 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 .homeBottomNav button.selected[data-menu-nav="profile"]{background:rgba(168,112,255,.25);border-color:rgba(168,112,255,.44)}
 .homeBottomNav button:active{transform:scale(1.055);filter:brightness(1.18)}
 @media(prefers-reduced-motion:reduce){.homeBottomNav button{transition:none}}
+
+/* iOS 26-style Liquid Glass bottom navigation */
+.homeBottomNav button{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  -webkit-backdrop-filter:blur(22px) saturate(185%);
+  backdrop-filter:blur(22px) saturate(185%);
+  background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.13);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.035),0 5px 18px rgba(0,0,0,.18);
+  transition:transform .16s cubic-bezier(.2,.75,.25,1),background .22s ease,border-color .22s ease,box-shadow .22s ease,filter .16s ease;
+  will-change:transform;
+  transform:translateZ(0) scale(1);
+}
+.homeBottomNav button::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  border-radius:inherit;
+  background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.025) 42%,rgba(255,255,255,.065));
+  opacity:.72;
+}
+.homeBottomNav button[data-menu-nav="home"]{background:rgba(242,190,75,.075);border-color:rgba(255,220,139,.2)}
+.homeBottomNav button[data-menu-nav="friends"]{background:rgba(43,205,139,.075);border-color:rgba(113,255,193,.19)}
+.homeBottomNav button[data-menu-nav="records"]{background:rgba(62,145,255,.08);border-color:rgba(132,190,255,.2)}
+.homeBottomNav button[data-menu-nav="profile"]{background:rgba(168,112,255,.08);border-color:rgba(204,170,255,.2)}
+.homeBottomNav button.selected{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 18px rgba(255,255,255,.035),0 5px 18px rgba(0,0,0,.2)}
+.homeBottomNav button.selected[data-menu-nav="home"]{background:rgba(242,190,75,.13);border-color:rgba(255,220,139,.32)}
+.homeBottomNav button.selected[data-menu-nav="friends"]{background:rgba(43,205,139,.13);border-color:rgba(113,255,193,.3)}
+.homeBottomNav button.selected[data-menu-nav="records"]{background:rgba(62,145,255,.14);border-color:rgba(132,190,255,.32)}
+.homeBottomNav button.selected[data-menu-nav="profile"]{background:rgba(168,112,255,.14);border-color:rgba(204,170,255,.32)}
+.homeBottomNav button.glass-pressed{transform:translateZ(0) scale(1.085);filter:brightness(1.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 7px 22px rgba(0,0,0,.25)}
+.homeBottomNav button:active{filter:brightness(1.12)}
+@media(prefers-reduced-motion:reduce){.homeBottomNav button{transition:none}}
+
 </style>
 </head>
 <body><div class="app">
@@ -1535,4 +1573,17 @@ const inviteCode=new URLSearchParams(location.search).get('room');if(inviteCode)
 $('complete').addEventListener('click',()=>finish(true));$('skip').addEventListener('click',()=>finish(false));
 $('restart').addEventListener('click',()=>{if(confirm('Почати нову гру? Поточний прогрес буде скинуто.')){if(roomSocket){roomSocket.close();roomSocket=null}onlineMode=false;roomHost=false;window.currentRoom=null;roomCode='';$('onlineLobby').style.display='none';showScreen('setup')}});
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+
+/* Keep the Liquid Glass press animation for 200 ms after release */
+document.querySelectorAll('.homeBottomNav button').forEach(button=>{
+ let releaseTimer=null;
+ const press=()=>{clearTimeout(releaseTimer);button.classList.add('glass-pressed')};
+ const release=()=>{clearTimeout(releaseTimer);releaseTimer=setTimeout(()=>button.classList.remove('glass-pressed'),200)};
+ button.addEventListener('pointerdown',press);
+ button.addEventListener('pointerup',release);
+ button.addEventListener('pointercancel',release);
+ button.addEventListener('pointerleave',release);
+ button.addEventListener('blur',release);
+});
+
 </script></body></html>
