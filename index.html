@@ -593,6 +593,17 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 .circuitAction{width:100%;min-height:56px;margin-top:10px;font-size:18px;font-weight:900;background:linear-gradient(135deg,#18b875,#08754e);border:1px solid #69e5aa;box-shadow:0 7px 18px #0004}
 .circuitSecondary{width:100%;margin-top:9px;background:#22364e;border:1px solid #46617d}
 @media(max-width:390px){.circuitNames{grid-template-columns:1fr}.circuitLevel{font-size:11px}.circuitLevel strong{font-size:15px}}
+
+/* Green exercise pictograms for interval game */
+.circuitExerciseTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:16px 0}
+.circuitExerciseTile{min-width:0;padding:13px 5px 12px;border:1px solid #287d5b;border-radius:15px;background:linear-gradient(155deg,#123b34,#10283a);text-align:center;box-shadow:inset 0 1px #ffffff0d,0 5px 14px #0003}
+.circuitExerciseTile .circuitIcon,.circuitLiveIcon{display:flex;align-items:center;justify-content:center;margin:0 auto 9px;width:54px;height:54px;border-radius:17px;background:linear-gradient(145deg,#174f3d,#0c332e);border:1px solid #46c78a;box-shadow:0 0 18px #27c77b24;color:#75efad}
+.circuitExerciseTile svg,.circuitLiveIcon svg{width:35px;height:35px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.circuitExerciseTile strong{display:block;font-size:13px;line-height:1.25;color:#e9fff4}
+.circuitExerciseTile small{display:block;margin-top:5px;color:#8ed8b3;font-size:10px}
+.circuitLiveIcon{width:76px;height:76px;border-radius:23px;margin:7px auto 12px}
+.circuitLiveIcon svg{width:48px;height:48px}
+@media(max-width:360px){.circuitExerciseTiles{gap:5px}.circuitExerciseTile{padding:10px 2px}.circuitExerciseTile .circuitIcon{width:46px;height:46px}.circuitExerciseTile strong{font-size:11px}}
 </style>
 </head>
 <body><div class="app">
@@ -682,6 +693,11 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 </section><section class="screen" id="duelGame"><div class="topline"><div><h1>Дуель</h1><div id="duelRound">Раунд 1 із 25</div></div><button type="button" class="quiet" id="duelExit">Вийти</button></div><div class="card duelGameCard"><div id="duelPlayers" class="duelScoreGrid"></div><div class="duelProgress"><span id="duelProgressFill" style="width:4%"></span></div><div class="duelInfoGrid"><div id="duelRoundInfo">Раунд 1 / 25</div><div id="duelPhaseInfo">Етап: ставка</div></div><div id="duelTurnInfo" class="duelTurnBanner"></div><div id="duelTasks" class="duelTasks"></div><div class="duelBid" id="duelBid">Кількість для кожної вправи</div><div id="duelBidInputs" class="duelBidInputs"></div><div class="notice" id="duelRaiseLimit">Заповни поле лише тієї вправи або вправ, кількість яких хочеш збільшити. Порожні поля залишають поточне значення.</div><div class="duelActions"><button type="button" id="duelRaise">ПІДНЯТИ</button><button type="button" id="duelPass">ПАС</button></div><div id="duelResult" class="notice"></div><section class="duelRaiseHistory"><strong>Історія підвищення повторень</strong><ol id="duelRaiseHistoryList"><li class="empty">Поки що підвищень немає.</li></ol></section><details class="duelHistory"><summary>Історія раундів та додаткові дії</summary><button type="button" class="quiet" id="duelRest">Пропустити раунд</button><ol id="duelHistoryList"></ol><p>Порожнє поле залишає попередню кількість. Пас означає, що суперник виконує останню ставку. За успіх — +2 бали, за невиконання — −1. Пропуск раунду не змінює рахунок.</p></details></div></section><section class="screen" id="circuitSetup">
 <div class="topline"><h1>Інтервальне тренування</h1><button type="button" class="quiet" id="circuitBack">‹ Ігри</button></div>
 <div class="circuitIntro"><div class="homeEyebrow">YOTA SPORT · 3 ВПРАВИ</div><h2>Три раунди. Твій результат.</h2><p>Кожен спортсмен проходить усі три вправи по черзі. За час раунду виконує комфортну кількість повторень, а результат записується після завершення.</p>
+<div class="circuitExerciseTiles" aria-label="Три вправи тренування">
+<div class="circuitExerciseTile"><div class="circuitIcon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24h32M12 17v14M17 14v20M31 14v20M36 17v14"/><path d="M20 19l4 4 4-4M20 29l4-4 4 4"/></svg></div><strong>Віджимання</strong><small>Вправа 1</small></div>
+<div class="circuitExerciseTile"><div class="circuitIcon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="8" r="4"/><path d="M24 13v10m0-6-10 7m10-7 10 7M24 23l-9 8 4 10m5-18 9 8-4 10M12 25l-5 4m29-4 5 4"/></svg></div><strong>Присідання</strong><small>Вправа 2</small></div>
+<div class="circuitExerciseTile"><div class="circuitIcon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="11" cy="13" r="4"/><path d="M15 15l10 4 7 9M18 19l-5 10-6 3M25 19l-2 9 8 8M31 28l8-2M8 32l-4 4"/></svg></div><strong>Прес</strong><small>Вправа 3</small></div>
+</div>
 <div class="circuitLevelGrid" role="group" aria-label="Рівень складності">
 <button type="button" class="circuitLevel selected" data-circuit-level="easy"><strong>Легкий</strong>30 с · пауза 20 с</button>
 <button type="button" class="circuitLevel" data-circuit-level="medium"><strong>Середній</strong>60 с · пауза 15 с</button>
@@ -693,7 +709,7 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 </section>
 <section class="screen" id="circuitGame">
 <div class="topline"><div><h1>Інтервальне тренування</h1><div class="stats" id="circuitAthleteLabel">Спортсмен 1</div></div><button type="button" class="quiet" id="circuitQuit">Вийти</button></div>
-<div class="circuitStation"><div class="stationNo" id="circuitStationNo">ВПРАВА 1 ІЗ 3</div><h2 id="circuitExerciseName">Віджимання</h2><div class="circuitClock" id="circuitClock">00:30</div><div class="circuitPhase" id="circuitPhase">Натисни старт, коли будеш готовий.</div><div class="circuitProgress"><span id="circuitProgressFill"></span></div></div>
+<div class="circuitStation"><div class="stationNo" id="circuitStationNo">ВПРАВА 1 ІЗ 3</div><div class="circuitLiveIcon" id="circuitExerciseIcon" aria-hidden="true"></div><h2 id="circuitExerciseName">Віджимання</h2><div class="circuitClock" id="circuitClock">00:30</div><div class="circuitPhase" id="circuitPhase">Натисни старт, коли будеш готовий.</div><div class="circuitProgress"><span id="circuitProgressFill"></span></div></div>
 <div class="card" id="circuitRecordCard" hidden><h3 id="circuitRecordTitle">Запиши результат</h3><p>Вкажи кількість повторень, яку виконав(ла) за раунд.</p><label for="circuitReps">Повторення</label><input id="circuitReps" type="number" min="0" max="999" step="1" inputmode="numeric" value="0"><button type="button" class="circuitAction" id="circuitSaveReps">ЗБЕРЕГТИ РЕЗУЛЬТАТ</button></div>
 <div class="card" id="circuitSummaryCard" hidden><h2 id="circuitSummaryTitle">Результати</h2><div id="circuitSummary"></div><button type="button" class="circuitAction" id="circuitNextAthlete">СТАРТ НАСТУПНОГО СПОРТСМЕНА</button><button type="button" class="circuitSecondary" id="circuitShowFinal" hidden>ПОРІВНЯТИ РЕЗУЛЬТАТИ</button><div id="circuitFinal"></div><button type="button" class="circuitSecondary" id="circuitRestart">Нова гра</button></div>
 <button type="button" class="circuitAction" id="circuitStart">▶ СТАРТ</button>
@@ -808,6 +824,12 @@ $('exerciseSearch').addEventListener('input',renderExerciseLibrary);document.que
 function makeTasks(size=boardSize){const list=[];for(let i=0;i<size;i++){if(Math.random()<.38){const a=types[rand(0,4)],b=types.filter(x=>x!==a)[rand(0,3)];const amount=t=>t==='Планка'?rand(10,25)+' сек':rand(3,Math.max(4,Math.floor(({Підтягування:12,Віджимання:20,Присідання:30,Прес:30}[t]||12)*.65)))+' разів';const parts=[a+' — '+amount(a),b+' — '+amount(b)];list.push({parts,html:parts.join('<br>')})}else{const a=types[rand(0,4)],part=a+' — '+one(a);list.push({parts:[part],html:part})}}return list.sort(()=>Math.random()-.5)}
 
 /* Three-exercise interval game: local pass-and-play */
+const CIRCUIT_ICONS=[
+'<svg viewBox="0 0 48 48"><path d="M8 24h32M12 17v14M17 14v20M31 14v20M36 17v14"/><path d="M20 19l4 4 4-4M20 29l4-4 4 4"/></svg>',
+'<svg viewBox="0 0 48 48"><circle cx="24" cy="8" r="4"/><path d="M24 13v10m0-6-10 7m10-7 10 7M24 23l-9 8 4 10m5-18 9 8-4 10M12 25l-5 4m29-4 5 4"/></svg>',
+'<svg viewBox="0 0 48 48"><circle cx="11" cy="13" r="4"/><path d="M15 15l10 4 7 9M18 19l-5 10-6 3M25 19l-2 9 8 8M31 28l8-2M8 32l-4 4"/></svg>'
+];
+function circuitSetIcon(index){const el=$('circuitExerciseIcon');if(el)el.innerHTML=CIRCUIT_ICONS[Math.max(0,Math.min(2,index))]}
 const CIRCUIT_LEVELS={easy:{work:30,rest:20,label:'Легкий'},medium:{work:60,rest:15,label:'Середній'},hard:{work:90,rest:10,label:'Важкий'}};
 const CIRCUIT_EXERCISES=['Віджимання','Присідання','Прес'];
 let circuitLevel='easy',circuitState=null,circuitTick=null;
@@ -827,7 +849,7 @@ function circuitPrepareAthlete(){
  d.index=0;d.phase='ready';d.deadline=null;d.remaining=0;
  $('circuitAthleteLabel').textContent=d.names[d.athlete]+' — твій хід';
  $('circuitStationNo').textContent='ВПРАВА 1 ІЗ 3';
- $('circuitExerciseName').textContent=CIRCUIT_EXERCISES[0];
+ circuitSetIcon(0);$('circuitExerciseName').textContent=CIRCUIT_EXERCISES[0];
  $('circuitClock').textContent=circuitFmt(CIRCUIT_LEVELS[circuitLevel].work);
  $('circuitPhase').textContent='Коли будеш готовий, натисни «СТАРТ».';
  $('circuitProgressFill').style.width='0%';
@@ -842,7 +864,7 @@ function circuitBeginPhase(phase,seconds){
  $('circuitRecordCard').hidden=true;
  if(phase==='work'){
   $('circuitStationNo').textContent='ВПРАВА '+(d.index+1)+' ІЗ 3';
-  $('circuitExerciseName').textContent=CIRCUIT_EXERCISES[d.index];
+  circuitSetIcon(d.index);$('circuitExerciseName').textContent=CIRCUIT_EXERCISES[d.index];
   $('circuitPhase').textContent='Виконуй вправу у своєму комфортному темпі.';
  }else{
   $('circuitStationNo').textContent='ВІДПОЧИНОК';
@@ -864,7 +886,7 @@ function circuitUpdateClock(){
 function circuitAskReps(){
  const d=circuitState;if(!d)return;d.phase='record';
  $('circuitStationNo').textContent='ВПРАВА '+(d.index+1)+' ІЗ 3 · ЗАВЕРШЕНО';
- $('circuitExerciseName').textContent=CIRCUIT_EXERCISES[d.index];
+ circuitSetIcon(d.index);$('circuitExerciseName').textContent=CIRCUIT_EXERCISES[d.index];
  $('circuitClock').textContent='✓';$('circuitPhase').textContent='Раунд завершено. Запиши кількість виконаних повторень.';
  $('circuitRecordTitle').textContent=CIRCUIT_EXERCISES[d.index]+' — результат';
  $('circuitReps').value='0';$('circuitRecordCard').hidden=false;$('circuitCancel').hidden=true;
