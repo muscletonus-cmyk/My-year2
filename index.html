@@ -1193,7 +1193,7 @@ $('openCircuit').addEventListener('click',()=>showScreen('circuitSetup'));
 $('circuitBack').addEventListener('click',()=>showScreen('menu'));
 $('circuitBegin').addEventListener('click',()=>{
  const names=[$('circuitName1').value.trim()||'Спортсмен 1',$('circuitName2').value.trim()||'Спортсмен 2'];
- circuitState={names,athlete:0,index:0,phase:'ready',deadline:null,remaining:0,results:[[],[]]};
+ sessionParticipants=new Set();circuitState={names,athlete:0,index:0,phase:'ready',deadline:null,remaining:0,results:[[],[]],profileRecorded:false};
  circuitPrepareAthlete();showScreen('circuitGame');
 });
 function circuitPrepareAthlete(){
@@ -1265,6 +1265,13 @@ function circuitShowAthleteSummary(){
  CIRCUIT_EXERCISES.forEach((name,i)=>{const row=document.createElement('div');row.className='circuitScore';const strong=document.createElement('strong');strong.textContent=name;const span=document.createElement('span');span.textContent=(d.results[d.athlete][i]??0)+' повторень';row.append(strong,span);$('circuitSummary').append(row)});
  $('circuitSummaryCard').hidden=false;
  const final=d.athlete===1;
+ if(final&&!d.profileRecorded){
+  d.profileRecorded=true;
+  d.names.forEach((athlete,index)=>{
+   const parts=CIRCUIT_EXERCISES.map((exercise,i)=>exercise+' — '+(Number(d.results[index][i])||0)+' разів');
+   recordProfileActivity(athlete,{parts},true);
+  });
+ }
  $('circuitNextAthlete').hidden=final;
  $('circuitShowFinal').hidden=!final;
  if(final)circuitRenderFinal();
@@ -1381,6 +1388,8 @@ function emptyProfile(name){return {name,completed:0,reps:0,seconds:0,sets:0,gam
 function getProfile(name){const all=readProfiles();return all[name]||emptyProfile(name)}
 function saveProfile(profile){const all=readProfiles();all[profile.name]=profile;writeProfiles(all)}
 function recordProfileActivity(name,task,done){
+ const registered=readRecordProfile();
+ if(registered.name&&String(name).trim().toLocaleLowerCase('uk-UA')===registered.name.toLocaleLowerCase('uk-UA'))name=registered.name;
  const profile=getProfile(name);
  if(!sessionParticipants.has(name)){profile.games++;sessionParticipants.add(name)}
  if(done){
@@ -1560,7 +1569,7 @@ $('openRecords').addEventListener('click',()=>{refreshRecords();showScreen('reco
 
 
 function getConfiguredDuelExercises(){return DUEL_EXERCISES.map(x=>({...x}))}function makeDuelTasks(level){const configured=getConfiguredDuelExercises();return Array.from({length:25},()=>configured.slice().sort(()=>Math.random()-.5).slice(0,level).map(x=>({name:x.name,base:x.base,amount:x.base})))}
-function startDuelGame(remotePlayers){const ps=remotePlayers||[$('duelName1').value.trim()||'Спортсмен 1',$('duelName2').value.trim()||'Спортсмен 2'];if(ps.length!==2){alert('Для дуелі потрібні рівно два спортсмени.');return}const level=Number($('duelLevel').value)||1,pool=getConfiguredDuelExercises().slice().sort(()=>Math.random()-.5),count=level===1?1:level===2?2:3;duelMode=true;const selectedExercises=pool.slice(0,count);duelState={players:ps,level,exercises:selectedExercises,reps:[Object.fromEntries(selectedExercises.map(ex=>[ex.name,5])),Object.fromEntries(selectedExercises.map(ex=>[ex.name,5]))],activePlayer:0,started:false,finished:false,timers:[{elapsedMs:0,running:false,startedAt:null},{elapsedMs:0,running:false,startedAt:null}],history:[]};renderDuel();showScreen('duelGame');duelSync()}
+function startDuelGame(remotePlayers){const ps=remotePlayers||[$('duelName1').value.trim()||'Спортсмен 1',$('duelName2').value.trim()||'Спортсмен 2'];if(ps.length!==2){alert('Для дуелі потрібні рівно два спортсмени.');return}const level=Number($('duelLevel').value)||1,pool=getConfiguredDuelExercises().slice().sort(()=>Math.random()-.5),count=level===1?1:level===2?2:3;sessionParticipants=new Set();duelMode=true;const selectedExercises=pool.slice(0,count);duelState={players:ps,level,exercises:selectedExercises,reps:[Object.fromEntries(selectedExercises.map(ex=>[ex.name,5])),Object.fromEntries(selectedExercises.map(ex=>[ex.name,5]))],activePlayer:0,started:false,finished:false,profileRecorded:false,timers:[{elapsedMs:0,running:false,startedAt:null},{elapsedMs:0,running:false,startedAt:null}],history:[]};renderDuel();showScreen('duelGame');duelSync()}
 function duelExercisePhotoUrl(name){
  const photos=[
   {match:'Віджимання в упорі ззаду',url:'https://images.unsplash.com/photo-1766287453739-c3ffc3f37d05?auto=format&fit=crop&w=800&q=80'},
@@ -1600,7 +1609,7 @@ function duelPlayerElapsed(d,i){if(!d.timers)d.timers=[{elapsedMs:0,running:fals
 function duelTimerStart(){const d=duelState;if(!d||d.finished)return;const me=duelOnline?window.currentRoom?.players?.findIndex(p=>p.id===clientPlayerId):d.activePlayer;if(duelOnline&&me!==d.activePlayer)return;d.timers=d.timers||[{elapsedMs:0,running:false,startedAt:null},{elapsedMs:0,running:false,startedAt:null}];const t=d.timers[d.activePlayer];if(t.running||duelPlayerElapsed(d,d.activePlayer)>=1200000)return;d.started=true;t.running=true;t.startedAt=Date.now();renderDuel();duelSync()}
 function duelTimerStop(){const d=duelState,t=d?.timers?.[d.activePlayer];if(!d||!t?.running)return;const elapsed=duelPlayerElapsed(d,d.activePlayer);t.elapsedMs=elapsed;t.running=false;t.startedAt=null;if(d.timers.every((_,i)=>duelPlayerElapsed(d,i)>=1200000)){duelFinishMatch();return}d.activePlayer=1-d.activePlayer;if(d.timers.every((_,i)=>duelPlayerElapsed(d,i)>=1200000)){duelFinishMatch();return}renderDuel();duelSync()}
 function duelSwitchPlayer(){const d=duelState;if(!d||d.timers?.[d.activePlayer]?.running||d.finished)return;const me=duelOnline?window.currentRoom?.players?.findIndex(p=>p.id===clientPlayerId):d.activePlayer;if(duelOnline&&me!==d.activePlayer)return;d.activePlayer=1-d.activePlayer;if(d.timers.every((_,i)=>duelPlayerElapsed(d,i)>=1200000))d.finished=true;renderDuel();duelSync()}
-function duelFinishMatch(){if(!duelState)return;const d=duelState;d.timers.forEach((t,i)=>{t.elapsedMs=duelPlayerElapsed(d,i);t.running=false;t.startedAt=null});d.finished=true;renderDuel();duelSync()}
+function duelFinishMatch(){if(!duelState)return;const d=duelState;if(d.profileRecorded)return;d.timers.forEach((t,i)=>{t.elapsedMs=duelPlayerElapsed(d,i);t.running=false;t.startedAt=null});d.finished=true;d.profileRecorded=true;d.players.forEach((athlete,index)=>{const parts=Object.entries(d.reps[index]||{}).map(([exercise,reps])=>exercise+' — '+(Number(reps)||0)+' разів');recordProfileActivity(athlete,{parts},true)});renderDuel();duelSync()}
 setInterval(()=>{const d=duelState;if(!d||!d.timers)return;let changed=false;d.timers.forEach((t,i)=>{if(!t.running)return;const elapsed=duelPlayerElapsed(d,i);if(elapsed>=1200000){t.elapsedMs=1200000;t.running=false;t.startedAt=null;changed=true}const clock=$('duelPlayerClock'+i);if(clock)clock.textContent=formatDuelTime(Math.max(0,1200000-duelPlayerElapsed(d,i)))});const active=$('duelTimerDisplay');if(active)active.textContent=formatDuelTime(Math.max(0,1200000-duelPlayerElapsed(d,d.activePlayer)));if(d.timers.every((_,i)=>duelPlayerElapsed(d,i)>=1200000)){duelFinishMatch();return}if(changed){renderDuel();duelSync()}else if(duelOnline&&roomSocket?.readyState===1)duelSync()},500);
 function duelSync(){if(duelOnline&&!applyingRemote&&roomSocket?.readyState===1)roomSocket.send(JSON.stringify({type:'state',state:gameSnapshot()}))}
 function duelNextRound(){const d=duelState;d.round++;if(d.round>=25){renderDuel();duelSync();return}d.starter=1-d.starter;d.turn=d.starter;d.bidder=d.starter;d.phase='bid';d.tasks[d.round].forEach(t=>t.amount=t.base);d.bid=d.tasks[d.round][0].base;renderDuel();duelSync()}
