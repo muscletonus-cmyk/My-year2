@@ -866,7 +866,7 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 </div>
 <div class="card" id="onlineCard" style="display:none"><strong>Онлайн-гра з товаришем</strong><p>Введи будь-які 5 цифр і створи кімнату. Надішли цей код друзям, щоб вони приєдналися зі своїх телефонів.</p><label for="onlineName">Твоє ім’я в грі</label><input id="onlineName" maxlength="22" placeholder="Твоє ім’я"><button class="primary" id="createRoom">Створити кімнату за кодом</button><label for="roomCode">Або введи код кімнати</label><input id="roomCode" maxlength="5" inputmode="numeric" pattern="[0-9]{5}" placeholder="5 цифр"><button class="primary secondary" id="joinRoom">Приєднатися до кімнати</button><div class="notice" id="roomStatus" aria-live="polite">Безкоштовний сервер має ліміти; при їх вичерпанні гра може тимчасово бути недоступною.</div><button class="quiet" id="shareRoom" style="width:100%;margin-top:10px">Скопіювати посилання-запрошення</button></div><div class="notice">Виконуйте вправи лише у комфортному темпі. Можна відпочити або пропустити будь-яке завдання. Не потрібно виконувати вправу через біль чи погане самопочуття.</div>
 <div hidden><button type="button" class="profile-cta" id="openProfile">ОСОБИСТИЙ КАБІНЕТ І ДОСЯГНЕННЯ</button><button type="button" class="records-cta" id="openRecords">МОЇ РЕКОРДИ</button><button type="button" class="friends-cta" id="openFriends">ДРУЗІ</button></div>
-<button type="button" class="admin-cta" id="openAdmin" hidden>Administration</button>
+<button type="button" class="admin-cta" id="openAdmin" hidden>АДМІНІСТРАТОР</button>
 </section>
 <section class="screen" id="duelSetup">
  <div class="duelMinimalTop"><span class="duelMinimalBrand">YOTA SPORT</span><button type="button" class="duelBackButton" id="backDuelMenu" aria-label="Назад">‹</button></div>
@@ -1197,7 +1197,7 @@ async function initAdmin(){
  if(token&&await verifyAdminToken(token))$('openAdmin').hidden=false;
  else if(token)localStorage.removeItem(ADMIN_TOKEN_KEY);
 }
-$('openAdmin').addEventListener('click',async()=>{const token=localStorage.getItem(ADMIN_TOKEN_KEY);if(!token||!await verifyAdminToken(token)){localStorage.removeItem(ADMIN_TOKEN_KEY);$('openAdmin').hidden=true;alert('Сеанс адміністратора завершився. Увійди повторно.');return}showScreen('admin')});
+$('openAdmin').addEventListener('click',async()=>{const token=localStorage.getItem(ADMIN_TOKEN_KEY);if(!token||!await verifyAdminToken(token)){localStorage.removeItem(ADMIN_TOKEN_KEY);$('openAdmin').hidden=true;adminLogin();return}showScreen('admin')});
 $('backFromAdmin').addEventListener('click',()=>showScreen('menu'));
 $('refreshAdminAthletes').addEventListener('click',async()=>{
  const status=$('adminAthleteStatus'),list=$('adminAthleteList'),token=localStorage.getItem(ADMIN_TOKEN_KEY);
