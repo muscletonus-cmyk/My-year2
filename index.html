@@ -441,6 +441,52 @@ main{padding-top:14px}
 #duelGame .duelTimerStart:disabled,#duelGame .duelTimerStop:disabled{opacity:.38;filter:saturate(.5)}
 #duelGame .duelPlayerTime{display:block;margin-top:4px;font-size:11px;opacity:.8;font-variant-numeric:tabular-nums}
 
+
+/* YOTA SPORT — minimal home screen with three fixed bottom actions */
+:root{color-scheme:dark}
+html,body{background:#0d0f12!important}
+body{color:#f4f4f5;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif}
+.app{max-width:680px;padding-left:16px;padding-right:16px}
+header{border:0;background:transparent;padding:18px 2px 13px}
+.logo{background:#c7a45a;color:#171717;box-shadow:none;border-radius:13px}
+.brand{font-weight:850;letter-spacing:1.2px}
+.tagline{color:#a5a5a5}
+.sub{color:#777}
+main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+#menu{padding:22px 2px calc(105px + env(safe-area-inset-bottom))}
+#menu .homeWelcome{margin:10px 0 28px}
+#menu .homeEyebrow{color:#c7a45a;letter-spacing:1.5px}
+#menu .homeWelcome h1{font-size:clamp(29px,7vw,37px);line-height:1.15;letter-spacing:-.7px}
+#menu .homeWelcome h1 span{color:#c7a45a}
+#menu .homeWelcome p{color:#9b9b9b;font-size:13px}
+#menu .homeAvatar{background:#1b1d20;border:1px solid #393a3d;color:#c7a45a}
+#menu .homeHero,#menu .homeDuel{display:flex;align-items:center;min-height:78px;height:auto;padding:17px 18px!important;margin:12px 0;border:1px solid #34363a;border-radius:15px;background:#191b1e!important;box-shadow:none}
+#menu .homeHero img,#menu .homeDuel img,#menu .homePhotoShade{display:none!important}
+#menu .homeHeroText,#menu .homeTileText{position:static;display:flex;gap:5px}
+#menu .homeHeroText small,#menu .homeTileText small{color:#c7a45a}
+#menu .homeHeroText strong,#menu .homeTileText strong{font-size:20px;line-height:1.2}
+#menu .homeHeroText em,#menu .homeTileText em{color:#999;font-size:12px}
+#menu .homeHeroIcon{position:static;margin-left:auto;background:transparent;color:#c7a45a}
+#menu .homeSectionHead{margin:24px 2px 10px}
+#menu .homeSectionHead h2{font-size:16px}
+#menu .homeSectionHead>span{color:#777}
+#menu .homeFeatureGrid{display:none}
+#menu .homeFriends{display:none}
+#menu #menuProfile,#menu #menuRecords,#menu #menuFriends{
+ position:fixed!important;z-index:30;bottom:calc(10px + env(safe-area-inset-bottom));height:58px;width:calc((100vw - 32px)/3 - 7px);max-width:215px;margin:0;padding:8px 5px!important;border-radius:14px!important;
+ display:flex!important;align-items:center;justify-content:center;text-align:center;background:#1b1d20!important;border:1px solid #4a4b4e!important;color:#f4f4f5!important;box-shadow:0 5px 18px #0008!important
+}
+#menu #menuProfile{left:10px;border-color:#c7a45a!important;color:#e4c77f!important}
+#menu #menuRecords{left:50%;transform:translateX(-50%);border-color:#399b70!important;color:#68d5a0!important}
+#menu #menuFriends{right:10px;border-color:#397fc0!important;color:#83baff!important}
+#menu #menuProfile:before{content:"Особистий кабінет"}
+#menu #menuRecords:before{content:"Мої рекорди"}
+#menu #menuFriends:before{content:"Друзі"}
+#menu #menuProfile,#menu #menuRecords,#menu #menuFriends{font-size:13px;font-weight:800;letter-spacing:-.2px}
+#menu #menuProfile>* ,#menu #menuRecords>* ,#menu #menuFriends>*{display:none!important}
+#menu #menuProfile:active,#menu #menuRecords:active,#menu #menuFriends:active{filter:brightness(1.18)}
+@media(max-width:360px){#menu #menuProfile,#menu #menuRecords,#menu #menuFriends{font-size:11px;width:calc((100vw - 28px)/3 - 5px)}#menu #menuProfile{left:7px}#menu #menuFriends{right:7px}}
+
 </style>
 </head>
 <body><div class="app">
