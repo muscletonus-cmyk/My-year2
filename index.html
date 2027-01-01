@@ -691,6 +691,12 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 }
 .circuitLevel.selected strong{font-size:18px;color:#c9ffe2}
 .circuitLevel:active{transform:scale(.98)}
+
+.circuitExerciseOrder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
+.circuitExerciseOrder span{display:flex;align-items:center;justify-content:center;min-height:42px;padding:7px 4px;border:1px solid rgba(153,185,216,.2);border-radius:12px;background:rgba(18,34,53,.72);color:#a9bfd7;font-size:11px;font-weight:800;text-align:center}
+.circuitExerciseOrder span.active{border-color:#5de0a0;background:rgba(45,190,125,.2);color:#d5ffe7;box-shadow:inset 0 1px rgba(255,255,255,.15),0 0 12px rgba(45,210,135,.12)}
+.circuitExerciseOrder span.done{border-color:rgba(94,180,139,.3);color:#8bc9a8}
+@media(max-width:360px){.circuitExerciseOrder{gap:4px}.circuitExerciseOrder span{font-size:10px;padding:6px 2px}}
 </style>
 </head>
 <body><div class="app">
@@ -797,6 +803,7 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 </section>
 <section class="screen" id="circuitGame">
 <div class="topline"><div><h1>Інтервальне тренування</h1><div class="stats" id="circuitAthleteLabel">Спортсмен 1</div></div><button type="button" class="quiet" id="circuitQuit">Вийти</button></div>
+<div class="circuitExerciseOrder" id="circuitExerciseOrder" aria-label="Вправи тренування"><span data-circuit-item="0">1. Віджимання</span><span data-circuit-item="1">2. Присідання</span><span data-circuit-item="2">3. Прес</span></div>
 <div class="circuitStation"><div class="stationNo" id="circuitStationNo">ВПРАВА 1 ІЗ 3</div><div class="circuitLiveIcon" id="circuitExerciseIcon" aria-hidden="true"></div><h2 id="circuitExerciseName">Віджимання</h2><div class="circuitClock" id="circuitClock">00:30</div><div class="circuitPhase" id="circuitPhase">Натисни старт, коли будеш готовий.</div><div class="circuitProgress"><span id="circuitProgressFill"></span></div></div>
 <div class="card" id="circuitRecordCard" hidden><h3 id="circuitRecordTitle">Запиши результат</h3><p>Вкажи кількість повторень, яку виконав(ла) за раунд.</p><label for="circuitReps">Повторення</label><input id="circuitReps" type="number" min="0" max="999" step="1" inputmode="numeric" value="0"><button type="button" class="circuitAction" id="circuitSaveReps">ЗБЕРЕГТИ РЕЗУЛЬТАТ</button></div>
 <div class="card" id="circuitSummaryCard" hidden><h2 id="circuitSummaryTitle">Результати</h2><div id="circuitSummary"></div><button type="button" class="circuitAction" id="circuitNextAthlete">СТАРТ НАСТУПНОГО СПОРТСМЕНА</button><button type="button" class="circuitSecondary" id="circuitShowFinal" hidden>ПОРІВНЯТИ РЕЗУЛЬТАТИ</button><div id="circuitFinal"></div><button type="button" class="circuitSecondary" id="circuitRestart">Нова гра</button></div>
@@ -917,6 +924,13 @@ const CIRCUIT_ICONS=[
 '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="8" r="4"/><path d="M23 13L19 22L28 26L34 34M19 22L12 27L18 34L16 41M28 26L22 33L26 41M20 18L12 21M20 18L29 20L35 17M5 42H43"/></svg>',
 '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="11" cy="21" r="4"/><path d="M15 22Q20 18 25 23L29 28L35 24L40 29M17 25L22 30L27 29L32 34M28 28L33 35L41 35M5 39H44"/></svg>'
 ];
+function circuitUpdateExerciseOrder(){
+ const d=circuitState;if(!d)return;
+ document.querySelectorAll('[data-circuit-item]').forEach((el,i)=>{
+  el.classList.toggle('active',i===d.index);
+  el.classList.toggle('done',!!d.results[d.athlete][i]||d.results[d.athlete][i]===0&&i<d.index);
+ });
+}
 function circuitSetIcon(index){const el=$('circuitExerciseIcon');if(el)el.innerHTML=CIRCUIT_ICONS[Math.max(0,Math.min(2,index))]}
 const CIRCUIT_LEVELS={easy:{work:30,rest:20,label:'Легкий'},medium:{work:60,rest:15,label:'Середній'},hard:{work:90,rest:10,label:'Важкий'}};
 const CIRCUIT_EXERCISES=['Віджимання','Присідання','Прес'];
@@ -934,7 +948,7 @@ $('circuitBegin').addEventListener('click',()=>{
 });
 function circuitPrepareAthlete(){
  circuitStopTick();const d=circuitState;if(!d)return;
- d.index=0;d.phase='ready';d.deadline=null;d.remaining=0;
+ d.index=0;d.phase='ready';d.deadline=null;d.remaining=0;circuitUpdateExerciseOrder();
  $('circuitAthleteLabel').textContent=d.names[d.athlete]+' — твій хід';
  $('circuitStationNo').textContent='ВПРАВА 1 ІЗ 3';
  circuitSetIcon(0);$('circuitExerciseName').textContent=CIRCUIT_EXERCISES[0];
@@ -950,6 +964,7 @@ function circuitBeginPhase(phase,seconds){
  d.phase=phase;d.remaining=seconds;d.deadline=Date.now()+seconds*1000;
  $('circuitStart').hidden=true;$('circuitCancel').hidden=false;
  $('circuitRecordCard').hidden=true;
+ circuitUpdateExerciseOrder();
  if(phase==='work'){
   $('circuitStationNo').textContent='ВПРАВА '+(d.index+1)+' ІЗ 3';
   circuitSetIcon(d.index);$('circuitExerciseName').textContent=CIRCUIT_EXERCISES[d.index];
@@ -984,7 +999,7 @@ $('circuitSaveReps').addEventListener('click',()=>{
  const d=circuitState;if(!d||d.phase!=='record')return;const raw=$('circuitReps').value,value=Number(raw);
  if(raw===''||!Number.isInteger(value)||value<0||value>999){$('circuitReps').setCustomValidity('Введи ціле число від 0 до 999.');$('circuitReps').reportValidity();return}
  $('circuitReps').setCustomValidity('');
- d.results[d.athlete][d.index]=value;$('circuitRecordCard').hidden=true;
+ d.results[d.athlete][d.index]=value;circuitUpdateExerciseOrder();$('circuitRecordCard').hidden=true;
  if(d.index<2){d.index++;circuitBeginPhase('rest',CIRCUIT_LEVELS[circuitLevel].rest)}
  else circuitShowAthleteSummary();
 });
