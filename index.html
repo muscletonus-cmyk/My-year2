@@ -439,7 +439,10 @@ main{padding-top:14px}
 #duelGame .duelTimerStart{background:linear-gradient(110deg,#39c98a,#15945e);border:1px solid #9affc6;color:#052b1b}
 #duelGame .duelTimerStart.duelPlayer1{background:linear-gradient(110deg,#39d98a,#128b55);border:1px solid #a0ffd0;color:#052b1b}
 #duelGame .duelTimerStart.duelPlayer2{background:linear-gradient(110deg,#48a9ff,#3158d8);border:1px solid #a9d7ff;color:#fff}
-#duelGame .duelStartPlayerNumber{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 8px;margin-right:9px;border-radius:10px;background:#ffffff2b;border:1px solid currentColor;font-size:18px;font-weight:950;line-height:1}
+#duelGame .duelTimerStart{position:relative;display:flex;align-items:center;justify-content:center;padding-left:54px;padding-right:54px}
+#duelGame .duelStartPlayerNumber{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;min-width:32px;height:34px;padding:0 7px;border-radius:10px;background:transparent;border:0;font-size:22px;font-weight:1000;line-height:1}
+#duelGame .duelPlayer1 .duelStartPlayerNumber{left:12px;color:#6affad;text-shadow:0 0 10px #35e99466}
+#duelGame .duelPlayer2 .duelStartPlayerNumber{right:12px;color:#8acbff;text-shadow:0 0 10px #4ba8ff66}
 #duelGame .duelTimerStop{background:linear-gradient(110deg,#ed7183,#bd3656);border:1px solid #ffb2c1;color:#fff}
 #duelGame .duelTimerStart:disabled,#duelGame .duelTimerStop:disabled{opacity:.38;filter:saturate(.5)}
 #duelGame .duelPlayerTime{display:block;margin-top:4px;font-size:11px;opacity:.8;font-variant-numeric:tabular-nums}
