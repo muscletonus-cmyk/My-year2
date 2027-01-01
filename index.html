@@ -653,6 +653,24 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 #menu #openClassic.homeHero:active,#menu #openDuel.homeDuel:active,#menu #openCircuit:active{
  transform:scale(.985)!important;filter:brightness(1.08)
 }
+
+/* Library entry button: same overall size as the three game buttons */
+#menu .libraryOpenButton{
+ min-height:78px!important;height:auto!important;width:100%!important;
+ box-sizing:border-box!important;padding:17px 18px!important;
+ margin:12px 0!important;border-radius:18px!important;
+ display:flex!important;align-items:center!important;gap:12px!important;
+}
+#menu .libraryOpenButton .libraryOpenIcon{
+ width:50px!important;height:50px!important;min-width:50px!important;
+ border-radius:15px!important;font-size:25px!important;
+}
+#menu .libraryOpenButton .libraryOpenText strong{
+ font-size:18px!important;line-height:1.25!important;
+}
+#menu .libraryOpenButton .libraryOpenText small{font-size:12px!important}
+#menu .libraryOpenButton .libraryOpenCount{font-size:11px!important}
+#menu .libraryOpenButton .libraryOpenArrow{font-size:30px!important}
 </style>
 </head>
 <body><div class="app">
