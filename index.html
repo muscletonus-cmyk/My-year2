@@ -604,6 +604,55 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 .circuitLiveIcon{width:76px;height:76px;border-radius:23px;margin:7px auto 12px}
 .circuitLiveIcon svg{width:48px;height:48px}
 @media(max-width:360px){.circuitExerciseTiles{gap:5px}.circuitExerciseTile{padding:10px 2px}.circuitExerciseTile .circuitIcon{width:46px;height:46px}.circuitExerciseTile strong{font-size:11px}}
+
+/* Match the main game buttons to the interval-training button */
+#menu #openClassic.homeHero,#menu #openDuel.homeDuel,#menu #openCircuit{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ width:100%!important;min-height:78px!important;height:auto!important;
+ margin:12px 0!important;padding:17px 18px!important;
+ border-radius:18px!important;border-width:1px!important;border-style:solid!important;
+ color:#f7fbff!important;font-size:clamp(19px,5vw,23px)!important;
+ font-weight:900!important;letter-spacing:.25px!important;text-align:left!important;
+ box-shadow:0 8px 20px #0004!important;position:relative!important;overflow:hidden!important;
+}
+#menu #openClassic.homeHero{
+ background:linear-gradient(115deg,#075a91 0%,#087eaa 52%,#2452b9 100%)!important;
+ border-color:#75bfff!important;
+}
+#menu #openDuel.homeDuel{
+ background:linear-gradient(115deg,#7139a8 0%,#5740b7 52%,#315da9 100%)!important;
+ border-color:#b49aff!important;
+}
+#menu #openCircuit{
+ background:linear-gradient(115deg,#075b46,#087f66 52%,#164e76)!important;
+ border-color:#64d7a2!important;
+}
+#menu #openClassic.homeHero>img,#menu #openClassic.homeHero>.homePhotoShade,
+#menu #openClassic.homeHero>.homeHeroIcon,
+#menu #openDuel.homeDuel>img,#menu #openDuel.homeDuel>.homePhotoShade{display:none!important}
+#menu #openClassic.homeHero>.homeHeroText,#menu #openDuel.homeDuel>.homeTileText{
+ position:static!important;display:flex!important;flex:1!important;flex-direction:column!important;
+ align-items:flex-start!important;justify-content:center!important;gap:0!important;
+ width:auto!important;padding:0!important;margin:0!important;background:none!important;
+ color:#f7fbff!important;text-shadow:none!important;
+}
+#menu #openClassic.homeHero .homeHeroText small,
+#menu #openDuel.homeDuel .homeTileText small,
+#menu #openClassic.homeHero .homeHeroText em,
+#menu #openDuel.homeDuel .homeTileText em{display:none!important}
+#menu #openClassic.homeHero .homeHeroText strong,
+#menu #openDuel.homeDuel .homeTileText strong{
+ display:block!important;margin:0!important;color:#f7fbff!important;
+ font-size:clamp(19px,5vw,23px)!important;line-height:1.25!important;
+ font-weight:900!important;letter-spacing:.25px!important;
+}
+#menu #openClassic.homeHero:after,#menu #openDuel.homeDuel:after,#menu #openCircuit:after{
+ content:'›';display:block;font-size:38px;font-weight:500;line-height:1;
+ opacity:.9;margin-left:12px;
+}
+#menu #openClassic.homeHero:active,#menu #openDuel.homeDuel:active,#menu #openCircuit:active{
+ transform:scale(.985)!important;filter:brightness(1.08)
+}
 </style>
 </head>
 <body><div class="app">
