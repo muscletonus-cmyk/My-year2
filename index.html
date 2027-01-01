@@ -1466,14 +1466,24 @@ const achievementDefs=[
 ];
 function readProfiles(){try{return JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY)||'{}')}catch{return {}}}
 function writeProfiles(data){try{localStorage.setItem(PROFILE_STORAGE_KEY,JSON.stringify(data))}catch(error){console.warn('Profile storage unavailable',error)}}
-function emptyProfile(name){return {name,completed:0,reps:0,seconds:0,sets:0,games:0,exerciseTypes:[],history:[],unlocked:[]}}
+function emptyProfile(name){return {name,completed:0,reps:0,seconds:0,sets:0,games:0,gameStats:{},exerciseTypes:[],history:[],unlocked:[]}}
 function getProfile(name){const all=readProfiles();return all[name]||emptyProfile(name)}
 function saveProfile(profile){const all=readProfiles();all[profile.name]=profile;writeProfiles(all)}
 function recordProfileActivity(name,task,done){
  const registered=readRecordProfile();
  if(registered.name&&String(name).trim().toLocaleLowerCase('uk-UA')===registered.name.toLocaleLowerCase('uk-UA'))name=registered.name;
  const profile=getProfile(name);
- if(!sessionParticipants.has(name)){profile.games++;sessionParticipants.add(name)}
+ const gameMeta=sessionGameMeta||{game:'Спортивна гра',online:false,opponentsByName:{}};
+ const gameName=gameMeta.game||'Спортивна гра';
+ const opponents=(gameMeta.opponentsByName?.[name]||[]).filter(other=>other&&other!==name);
+ profile.gameStats=profile.gameStats||{};
+ if(!sessionParticipants.has(name)){
+  profile.games++;sessionParticipants.add(name);
+  const gameStat=profile.gameStats[gameName]||(profile.gameStats[gameName]={total:0,online:0,offline:0,opponents:{}});
+  gameStat.total++;
+  if(gameMeta.online){gameStat.online++;opponents.forEach(other=>gameStat.opponents[other]=(gameStat.opponents[other]||0)+1)}
+  else gameStat.offline++;
+ }
  if(done){
   profile.completed++;
   for(const part of (task?.parts||[])){
@@ -1483,9 +1493,7 @@ function recordProfileActivity(name,task,done){
    if(amount){const n=Number(amount[1]);profile.sets++;if(/сек/i.test(amount[2]))profile.seconds+=n;else profile.reps+=n;}
   }
  }
- const gameMeta=sessionGameMeta||{game:'Спортивна гра',online:false,opponentsByName:{}};
- const opponents=(gameMeta.opponentsByName?.[name]||[]).filter(other=>other&&other!==name);
- profile.history.unshift({date:new Date().toLocaleDateString('uk-UA'),text:(task?.parts||[]).join(' + ')+' — '+(done?'виконано':'пропущено'),game:gameMeta.game||'Спортивна гра',online:!!gameMeta.online,opponents});
+ profile.history.unshift({date:new Date().toLocaleDateString('uk-UA'),text:(task?.parts||[]).join(' + ')+' — '+(done?'виконано':'пропущено'),game:gameName,online:!!gameMeta.online,opponents});
  profile.history=profile.history.slice(0,50);
  profile.unlocked=achievementDefs.filter(a=>a.goal(profile)).map(a=>a.id);
  saveProfile(profile);
@@ -1539,13 +1547,12 @@ function renderProfile(){
  let unlockedCount=0;
  achievementDefs.forEach(a=>{const unlocked=(p.unlocked||[]).includes(a.id);if(unlocked)unlockedCount++;const card=document.createElement('div');card.className='achievement'+(unlocked?'':' locked');const icon=document.createElement('div');icon.className='medal';icon.textContent=a.icon;const title=document.createElement('strong');title.textContent=a.title;const desc=document.createElement('small');desc.textContent=a.description;const status=document.createElement('small');status.textContent=unlocked?'Відкрито ✓':'Ще не відкрито';card.append(icon,title,desc,status);grid.append(card)});
  $('profileAchievementCount').textContent=unlockedCount+' / '+achievementDefs.length;
- const gameEntries=(p.history||[]).filter(entry=>entry.game);
- const gameGroups=new Map();
- gameEntries.forEach(entry=>{const key=entry.game||'Спортивна гра';if(!gameGroups.has(key))gameGroups.set(key,[]);gameGroups.get(key).push(entry)});
+ const gameData=p.gameStats||{};
+ const gameNames=Object.keys(gameData);
  $('profileGameCount').textContent=(p.games||0)+' ігор';
  const gameStats=$('profileGameStats');gameStats.replaceChildren();
- if(!gameGroups.size){const empty=document.createElement('div');empty.className='profileGameEmpty';empty.textContent='Після першої гри тут з’явиться її назва та історія участі.';gameStats.append(empty)}
- else gameGroups.forEach((entries,game)=>{const card=document.createElement('div');card.className='profileGameItem';const top=document.createElement('div');top.className='profileGameTop';const nameEl=document.createElement('strong');nameEl.textContent=game;const countEl=document.createElement('b');countEl.textContent=entries.length+' раз(и)';top.append(nameEl,countEl);card.append(top);const onlineEntries=entries.filter(entry=>entry.online);const offlineCount=entries.length-onlineEntries.length;const modes=document.createElement('div');modes.className='profileGameModes';modes.textContent=(offlineCount?'На одному пристрої: '+offlineCount:'')+(offlineCount&&onlineEntries.length?' · ':'')+(onlineEntries.length?'Онлайн: '+onlineEntries.length:'');card.append(modes);const recent=entries.slice(0,5);recent.forEach(entry=>{const line=document.createElement('div');line.className='profileGameOpponent';const date=document.createElement('span');date.textContent=entry.date;const who=document.createElement('span');who.textContent=entry.online?(entry.opponents?.length?'Грав(ла) з: '+entry.opponents.join(', '):'Онлайн-гра'):'Локальна гра';line.append(date,who);card.append(line)});gameStats.append(card)});
+ if(!gameNames.length){const empty=document.createElement('div');empty.className='profileGameEmpty';empty.textContent='Після першої гри тут з’явиться її назва та історія участі.';gameStats.append(empty)}
+ else gameNames.forEach(game=>{const stat=gameData[game],card=document.createElement('div');card.className='profileGameItem';const top=document.createElement('div');top.className='profileGameTop';const nameEl=document.createElement('strong');nameEl.textContent=game;const countEl=document.createElement('b');countEl.textContent=(stat.total||0)+' участі';top.append(nameEl,countEl);card.append(top);const modes=document.createElement('div');modes.className='profileGameModes';modes.textContent='Онлайн: '+(stat.online||0)+' · На одному пристрої: '+(stat.offline||0);card.append(modes);const opponentNames=Object.keys(stat.opponents||{}).sort((a,b)=>(stat.opponents[b]||0)-(stat.opponents[a]||0));if(opponentNames.length){const opponents=document.createElement('div');opponents.className='profileGameOpponent';const label=document.createElement('span');label.textContent='Онлайн-суперники';const list=document.createElement('span');list.textContent=opponentNames.map(other=>other+' ('+stat.opponents[other]+')').join(', ');opponents.append(label,list);card.append(opponents)}});
  if(!p.history.length){const li=document.createElement('li');li.className='empty';li.textContent='Поки немає записів. Заверши гру, щоб побачити першу подію.';history.append(li)}else p.history.forEach(entry=>{const li=document.createElement('li');li.textContent=entry.date+' · '+entry.text;history.append(li)});
 }
 $('openProfile').addEventListener('click',()=>{refreshRecords();refreshProfileSelect(readRecordProfile().name);showScreen('profile')});
