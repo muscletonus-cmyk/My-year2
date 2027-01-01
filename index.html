@@ -512,6 +512,18 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 #exerciseLibrary .libraryDescription{font-size:11px;line-height:1.4;color:#9aacc5;margin:0}
 #exerciseLibrary .libraryEmpty{padding:18px 8px;text-align:center;color:#9aacc5;font-size:12px}
 @media(min-width:560px){#exerciseLibrary .libraryGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Compact home button; exercise catalogue opens only on tap */
+#exerciseLibrary{margin:16px 0 18px;padding:0;border:0;background:none;box-shadow:none}
+#exerciseLibrary .libraryOpenButton{width:100%;display:flex;align-items:center;gap:12px;padding:15px 14px;border:1px solid #2c405b;border-radius:15px;background:linear-gradient(145deg,#14243a,#0d1726);color:#f2f6ff;text-align:left;box-shadow:0 8px 20px #0002}
+#exerciseLibrary .libraryOpenIcon{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#203c5b;color:#b9dcff;font-size:22px;flex:none}
+#exerciseLibrary .libraryOpenText{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+#exerciseLibrary .libraryOpenText strong{font-size:15px;letter-spacing:-.2px}
+#exerciseLibrary .libraryOpenText small{font-size:11px;color:#9aacc5}
+#exerciseLibrary .libraryOpenCount{font-size:10px;font-weight:800;color:#b9d8fa;white-space:nowrap}
+#exerciseLibrary .libraryOpenArrow{font-size:25px;color:#8fb9e5;line-height:1}
+#exerciseLibrary .libraryContent{margin-top:12px;padding:15px 12px;border:1px solid #2c405b;border-radius:16px;background:linear-gradient(150deg,#111d2e,#0d1726 70%)}
+#exerciseLibrary .libraryContent[hidden]{display:none}
 </style>
 </head>
 <body><div class="app">
@@ -525,11 +537,13 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 </button>
 <div class="homeSectionHead"><h2>Обирай свій режим</h2><span>YOTA SPORT</span></div>
 <button type="button" class="homeDuel" id="openDuel"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1000&q=85" alt="Спортсмен тренується"><span class="homePhotoShade"></span><span class="homeTileText"><small>ЗМАГАЙСЯ З ДРУГОМ</small><strong>ДУЕЛЬ</strong><em>Хто сильніший сьогодні? <b>›</b></em></span></button>
-<section class="exerciseLibrary" id="exerciseLibrary" aria-labelledby="exerciseLibraryTitle">
+<section class="exerciseLibrary" id="exerciseLibrary" aria-label="Бібліотека вправ">
+<button type="button" class="libraryOpenButton" id="toggleExerciseLibrary" aria-expanded="false" aria-controls="exerciseLibraryContent"><span class="libraryOpenIcon">▦</span><span class="libraryOpenText"><strong>Бібліотека вправ</strong><small>Переглянути всі вправи</small></span><span class="libraryOpenCount">12 вправ</span><span class="libraryOpenArrow" aria-hidden="true">›</span></button>
+<div class="libraryContent" id="exerciseLibraryContent" hidden>
 <div class="libraryHeading"><div><span class="libraryEyebrow">РУХАЙСЯ РІЗНОМАНІТНО</span><h2 id="exerciseLibraryTitle">Бібліотека вправ</h2><p>Знайди вправу та переглянь короткий опис.</p></div><span class="libraryCount" id="libraryCount">12 вправ</span></div>
 <label class="librarySearchLabel" for="exerciseSearch">Пошук вправи</label><input id="exerciseSearch" class="librarySearch" type="search" placeholder="Наприклад, присідання…" autocomplete="off">
 <div class="libraryFilters" id="libraryFilters" aria-label="Категорії вправ"><button type="button" class="libraryFilter active" data-lib-filter="Усі">Усі</button><button type="button" class="libraryFilter" data-lib-filter="Сила">Сила</button><button type="button" class="libraryFilter" data-lib-filter="Корпус">Корпус</button><button type="button" class="libraryFilter" data-lib-filter="Витривалість">Витривалість</button><button type="button" class="libraryFilter" data-lib-filter="Обране">★ Обране</button></div>
-<div class="libraryGrid" id="exerciseLibraryList"></div><div class="libraryEmpty" id="libraryEmpty" hidden>Нічого не знайдено. Спробуй іншу назву або категорію.</div></section>
+<div class="libraryGrid" id="exerciseLibraryList"></div><div class="libraryEmpty" id="libraryEmpty" hidden>Нічого не знайдено. Спробуй іншу назву або категорію.</div></div></section>
 <div class="homeSectionHead"><h2>Твій прогрес</h2><span>ТВОЇ РЕЗУЛЬТАТИ</span></div>
 <div class="homeFeatureGrid">
 <button type="button" class="homeFeature homeAchievements" id="menuProfile"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=85" alt="Спортивне тренування"><span class="homePhotoShade"></span><span><small>ТВІЙ ШЛЯХ</small><strong>Досягнення</strong><em>Особистий кабінет ›</em></span></button>
@@ -672,6 +686,9 @@ const LIBRARY_EXERCISES=[
 ];
 let libraryFilter='Усі';const libraryFavorites=new Set();
 function renderExerciseLibrary(){const host=$('exerciseLibraryList');if(!host)return;const query=($('exerciseSearch')?.value||'').trim().toLocaleLowerCase('uk');const items=LIBRARY_EXERCISES.filter(item=>(libraryFilter==='Усі'||(libraryFilter==='Обране'?libraryFavorites.has(item.name):item.category===libraryFilter))&&(!query||item.name.toLocaleLowerCase('uk').includes(query)||item.category.toLocaleLowerCase('uk').includes(query)));host.replaceChildren();items.forEach(item=>{const card=document.createElement('article');card.className='libraryCard';const top=document.createElement('div');top.className='libraryCardTop';const symbol=document.createElement('span');symbol.className='librarySymbol';symbol.textContent=item.symbol;const fav=document.createElement('button');fav.type='button';fav.className='libraryFavorite'+(libraryFavorites.has(item.name)?' isFavorite':'');fav.textContent=libraryFavorites.has(item.name)?'★':'☆';fav.setAttribute('aria-label',(libraryFavorites.has(item.name)?'Прибрати з':'Додати до')+' обраного: '+item.name);fav.addEventListener('click',()=>{if(libraryFavorites.has(item.name))libraryFavorites.delete(item.name);else libraryFavorites.add(item.name);renderExerciseLibrary()});top.append(symbol,fav);const title=document.createElement('strong');title.textContent=item.name;const tag=document.createElement('span');tag.className='libraryTag';tag.textContent=item.category;const desc=document.createElement('p');desc.className='libraryDescription';desc.textContent=item.description;card.append(top,title,tag,desc);host.append(card)});$('libraryCount').textContent=items.length+' '+(items.length===1?'вправа':items.length<5?'вправи':'вправ');$('libraryEmpty').hidden=items.length!==0}
+
+const libraryToggle=$('toggleExerciseLibrary'),libraryContent=$('exerciseLibraryContent');
+libraryToggle.addEventListener('click',()=>{const opening=libraryContent.hidden;libraryContent.hidden=!opening;libraryToggle.setAttribute('aria-expanded',String(opening));libraryToggle.querySelector('.libraryOpenArrow').textContent=opening?'⌄':'›';if(opening)renderExerciseLibrary()});
 $('exerciseSearch').addEventListener('input',renderExerciseLibrary);document.querySelectorAll('[data-lib-filter]').forEach(button=>button.addEventListener('click',()=>{libraryFilter=button.dataset.libFilter;document.querySelectorAll('[data-lib-filter]').forEach(x=>x.classList.toggle('active',x===button));renderExerciseLibrary()}));renderExerciseLibrary();
 
 function makeTasks(size=boardSize){const list=[];for(let i=0;i<size;i++){if(Math.random()<.38){const a=types[rand(0,4)],b=types.filter(x=>x!==a)[rand(0,3)];const amount=t=>t==='Планка'?rand(10,25)+' сек':rand(3,Math.max(4,Math.floor(({Підтягування:12,Віджимання:20,Присідання:30,Прес:30}[t]||12)*.65)))+' разів';const parts=[a+' — '+amount(a),b+' — '+amount(b)];list.push({parts,html:parts.join('<br>')})}else{const a=types[rand(0,4)],part=a+' — '+one(a);list.push({parts:[part],html:part})}}return list.sort(()=>Math.random()-.5)}
