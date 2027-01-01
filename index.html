@@ -566,6 +566,33 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 #exerciseLibrary .libraryOpenText small{font-size:12px;color:#b9e8d0}
 #exerciseLibrary .libraryOpenCount{padding:6px 8px;border-radius:9px;background:rgba(145,245,190,.13);color:#c7ffdc;font-size:11px}
 #exerciseLibrary .libraryOpenArrow{font-size:30px;color:#b5f5d0}
+
+/* Three-station interval challenge */
+#openCircuit{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:78px;margin:12px 0;padding:17px 18px;border:1px solid #64d7a2;border-radius:18px;background:linear-gradient(115deg,#075b46,#087f66 52%,#164e76);color:#f2fff9;font-size:clamp(19px,5vw,23px);font-weight:900;text-align:left;box-shadow:0 8px 20px #0004}
+#openCircuit:after{content:'›';font-size:38px;font-weight:500}
+.circuitIntro{padding:18px;border:1px solid #315a78;border-radius:18px;background:linear-gradient(145deg,#142d48,#111b2d)}
+.circuitLevelGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.circuitLevel{min-height:76px;padding:10px 5px;border:1px solid #38536f;border-radius:12px;background:#14253a;color:#dcecff;font-size:13px}
+.circuitLevel strong{display:block;font-size:17px;margin-bottom:4px}
+.circuitLevel.selected{border:2px solid #5de0a0;background:linear-gradient(145deg,#15563f,#123b3b);box-shadow:0 0 14px #22c77a35}
+.circuitNames{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.circuitNames label{margin:5px 0}
+.circuitStation{padding:16px;border:1px solid #355879;border-radius:16px;background:linear-gradient(150deg,#172f4a,#111b2d);margin:12px 0;text-align:center}
+.circuitStation .stationNo{font-size:12px;color:#9eb9d8;letter-spacing:1.4px;font-weight:800}
+.circuitStation h2{font-size:clamp(25px,7vw,34px);margin:9px 0}
+.circuitClock{font-size:clamp(54px,16vw,78px);font-weight:950;letter-spacing:-2px;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 20px #48a7ff55;margin:12px 0}
+.circuitPhase{font-size:15px;color:#b9cde2;line-height:1.45}
+.circuitProgress{height:9px;border-radius:99px;background:#263b53;overflow:hidden;margin:15px 0 5px}
+.circuitProgress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#21c879,#55b5ff);transition:width .2s linear}
+.circuitResultRow{display:grid;grid-template-columns:1fr 100px;gap:9px;align-items:center;padding:10px 0;border-bottom:1px solid #293e56}
+.circuitResultRow input{padding:10px;text-align:center;font-size:18px;font-weight:800}
+.circuitResultRow:last-child{border:0}
+.circuitScore{padding:12px;border-radius:12px;background:#0c1928;border:1px solid #2e4864;margin:8px 0}
+.circuitScore strong{display:block;margin-bottom:7px;color:#dcecff}
+.circuitScore span{color:#a9c2dd;font-size:13px;line-height:1.6}
+.circuitAction{width:100%;min-height:56px;margin-top:10px;font-size:18px;font-weight:900;background:linear-gradient(135deg,#18b875,#08754e);border:1px solid #69e5aa;box-shadow:0 7px 18px #0004}
+.circuitSecondary{width:100%;margin-top:9px;background:#22364e;border:1px solid #46617d}
+@media(max-width:390px){.circuitNames{grid-template-columns:1fr}.circuitLevel{font-size:11px}.circuitLevel strong{font-size:15px}}
 </style>
 </head>
 <body><div class="app">
@@ -579,6 +606,7 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 </button>
 <div class="homeSectionHead"><h2>Обирай свій режим</h2><span>YOTA SPORT</span></div>
 <button type="button" class="homeDuel" id="openDuel"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1000&q=85" alt="Спортсмен тренується"><span class="homePhotoShade"></span><span class="homeTileText"><small>ЗМАГАЙСЯ З ДРУГОМ</small><strong>ДУЕЛЬ</strong><em>Хто сильніший сьогодні? <b>›</b></em></span></button>
+<button type="button" id="openCircuit"><span>⏱ ІНТЕРВАЛЬНЕ ТРЕНУВАННЯ</span></button>
 <button type="button" class="libraryOpenButton" id="toggleExerciseLibrary"><span class="libraryOpenIcon">▦</span><span class="libraryOpenText"><strong>Бібліотека вправ</strong><small>Переглянути всі вправи</small></span><span class="libraryOpenCount">23 вправ</span><span class="libraryOpenArrow" aria-hidden="true">›</span></button>
 <div class="homeSectionHead"><h2>Твій прогрес</h2><span>ТВОЇ РЕЗУЛЬТАТИ</span></div>
 <div class="homeFeatureGrid">
@@ -651,7 +679,27 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
   </div>
  </div>
  <p class="duelMinimalFootnote">Двоє спортсменів по черзі підвищують завдання або передають супернику виконання.</p>
-</section><section class="screen" id="duelGame"><div class="topline"><div><h1>Дуель</h1><div id="duelRound">Раунд 1 із 25</div></div><button type="button" class="quiet" id="duelExit">Вийти</button></div><div class="card duelGameCard"><div id="duelPlayers" class="duelScoreGrid"></div><div class="duelProgress"><span id="duelProgressFill" style="width:4%"></span></div><div class="duelInfoGrid"><div id="duelRoundInfo">Раунд 1 / 25</div><div id="duelPhaseInfo">Етап: ставка</div></div><div id="duelTurnInfo" class="duelTurnBanner"></div><div id="duelTasks" class="duelTasks"></div><div class="duelBid" id="duelBid">Кількість для кожної вправи</div><div id="duelBidInputs" class="duelBidInputs"></div><div class="notice" id="duelRaiseLimit">Заповни поле лише тієї вправи або вправ, кількість яких хочеш збільшити. Порожні поля залишають поточне значення.</div><div class="duelActions"><button type="button" id="duelRaise">ПІДНЯТИ</button><button type="button" id="duelPass">ПАС</button></div><div id="duelResult" class="notice"></div><section class="duelRaiseHistory"><strong>Історія підвищення повторень</strong><ol id="duelRaiseHistoryList"><li class="empty">Поки що підвищень немає.</li></ol></section><details class="duelHistory"><summary>Історія раундів та додаткові дії</summary><button type="button" class="quiet" id="duelRest">Пропустити раунд</button><ol id="duelHistoryList"></ol><p>Порожнє поле залишає попередню кількість. Пас означає, що суперник виконує останню ставку. За успіх — +2 бали, за невиконання — −1. Пропуск раунду не змінює рахунок.</p></details></div></section><section class="screen" id="profile">
+</section><section class="screen" id="duelGame"><div class="topline"><div><h1>Дуель</h1><div id="duelRound">Раунд 1 із 25</div></div><button type="button" class="quiet" id="duelExit">Вийти</button></div><div class="card duelGameCard"><div id="duelPlayers" class="duelScoreGrid"></div><div class="duelProgress"><span id="duelProgressFill" style="width:4%"></span></div><div class="duelInfoGrid"><div id="duelRoundInfo">Раунд 1 / 25</div><div id="duelPhaseInfo">Етап: ставка</div></div><div id="duelTurnInfo" class="duelTurnBanner"></div><div id="duelTasks" class="duelTasks"></div><div class="duelBid" id="duelBid">Кількість для кожної вправи</div><div id="duelBidInputs" class="duelBidInputs"></div><div class="notice" id="duelRaiseLimit">Заповни поле лише тієї вправи або вправ, кількість яких хочеш збільшити. Порожні поля залишають поточне значення.</div><div class="duelActions"><button type="button" id="duelRaise">ПІДНЯТИ</button><button type="button" id="duelPass">ПАС</button></div><div id="duelResult" class="notice"></div><section class="duelRaiseHistory"><strong>Історія підвищення повторень</strong><ol id="duelRaiseHistoryList"><li class="empty">Поки що підвищень немає.</li></ol></section><details class="duelHistory"><summary>Історія раундів та додаткові дії</summary><button type="button" class="quiet" id="duelRest">Пропустити раунд</button><ol id="duelHistoryList"></ol><p>Порожнє поле залишає попередню кількість. Пас означає, що суперник виконує останню ставку. За успіх — +2 бали, за невиконання — −1. Пропуск раунду не змінює рахунок.</p></details></div></section><section class="screen" id="circuitSetup">
+<div class="topline"><h1>Інтервальне тренування</h1><button type="button" class="quiet" id="circuitBack">‹ Ігри</button></div>
+<div class="circuitIntro"><div class="homeEyebrow">YOTA SPORT · 3 ВПРАВИ</div><h2>Три раунди. Твій результат.</h2><p>Кожен спортсмен проходить усі три вправи по черзі. За час раунду виконує комфортну кількість повторень, а результат записується після завершення.</p>
+<div class="circuitLevelGrid" role="group" aria-label="Рівень складності">
+<button type="button" class="circuitLevel selected" data-circuit-level="easy"><strong>Легкий</strong>30 с · пауза 20 с</button>
+<button type="button" class="circuitLevel" data-circuit-level="medium"><strong>Середній</strong>60 с · пауза 15 с</button>
+<button type="button" class="circuitLevel" data-circuit-level="hard"><strong>Важкий</strong>90 с · пауза 10 с</button>
+</div>
+<div class="circuitNames"><div><label for="circuitName1">Спортсмен 1</label><input id="circuitName1" maxlength="22" value="Спортсмен 1"></div><div><label for="circuitName2">Спортсмен 2</label><input id="circuitName2" maxlength="22" value="Спортсмен 2"></div></div>
+<button type="button" class="circuitAction" id="circuitBegin">ПЕРЕЙТИ ДО СТАРТУ</button></div>
+<p class="notice">Порядок: віджимання → присідання → прес. Між вправами автоматично вмикається відпочинок. Якщо потрібно, можна зупинити тренування.</p>
+</section>
+<section class="screen" id="circuitGame">
+<div class="topline"><div><h1>Інтервальне тренування</h1><div class="stats" id="circuitAthleteLabel">Спортсмен 1</div></div><button type="button" class="quiet" id="circuitQuit">Вийти</button></div>
+<div class="circuitStation"><div class="stationNo" id="circuitStationNo">ВПРАВА 1 ІЗ 3</div><h2 id="circuitExerciseName">Віджимання</h2><div class="circuitClock" id="circuitClock">00:30</div><div class="circuitPhase" id="circuitPhase">Натисни старт, коли будеш готовий.</div><div class="circuitProgress"><span id="circuitProgressFill"></span></div></div>
+<div class="card" id="circuitRecordCard" hidden><h3 id="circuitRecordTitle">Запиши результат</h3><p>Вкажи кількість повторень, яку виконав(ла) за раунд.</p><label for="circuitReps">Повторення</label><input id="circuitReps" type="number" min="0" max="999" step="1" inputmode="numeric" value="0"><button type="button" class="circuitAction" id="circuitSaveReps">ЗБЕРЕГТИ РЕЗУЛЬТАТ</button></div>
+<div class="card" id="circuitSummaryCard" hidden><h2 id="circuitSummaryTitle">Результати</h2><div id="circuitSummary"></div><button type="button" class="circuitAction" id="circuitNextAthlete">СТАРТ НАСТУПНОГО СПОРТСМЕНА</button><button type="button" class="circuitSecondary" id="circuitShowFinal" hidden>ПОРІВНЯТИ РЕЗУЛЬТАТИ</button><div id="circuitFinal"></div><button type="button" class="circuitSecondary" id="circuitRestart">Нова гра</button></div>
+<button type="button" class="circuitAction" id="circuitStart">▶ СТАРТ</button>
+<button type="button" class="circuitSecondary" id="circuitCancel" hidden>Завершити раунд</button>
+</section>
+<section class="screen" id="profile">
 <div class="topline"><h1>Особистий кабінет</h1><button type="button" class="quiet" id="backFromProfile">Назад</button></div>
 <p>Особисті дані, спортивна історія та відкриті досягнення.</p>
 <div class="card"><div id="recordProfileForm"><label for="recordName">Ім’я</label><input id="recordName" maxlength="40" autocomplete="name" placeholder="Введи своє ім’я"><label for="recordNickname">Унікальний нікнейм</label><input id="recordNickname" maxlength="20" autocapitalize="none" autocomplete="off" placeholder="Наприклад, sport_fox"><label style="display:flex;gap:9px;align-items:flex-start;color:#e6edf8;line-height:1.4"><input id="adminVisibilityConsent" type="checkbox" style="width:20px;min-width:20px;margin:2px 0 0">Я дозволяю адміністратору бачити мій нікнейм, ім’я, спортивну активність і рекорди. Прийняті мною друзі бачитимуть мої спортивні підсумки та досягнення.</label><button type="button" class="primary" id="saveRecordProfile">Зберегти дані та створити профіль</button><div id="recordProfileStatus" class="notice">Нікнейм має бути унікальним. Для профілю потрібні лише ім’я та нікнейм.</div></div><div id="recordProfileDisplay" class="recordProfileDisplay" hidden><button type="button" class="quiet profileEdit" id="editRecordProfile">Редагувати</button><div id="recordDisplayName" class="recordDisplayName"></div><div id="recordDisplayNickname" class="recordDisplayWeight"></div><div id="recordRecovery" class="notice"></div></div></div>
@@ -758,6 +806,109 @@ $('backFromExerciseLibrary').addEventListener('click',()=>showScreen('menu'));$(
 $('exerciseSearch').addEventListener('input',renderExerciseLibrary);document.querySelectorAll('[data-lib-filter]').forEach(button=>button.addEventListener('click',()=>{libraryFilter=button.dataset.libFilter;document.querySelectorAll('[data-lib-filter]').forEach(x=>x.classList.toggle('active',x===button));renderExerciseLibrary()}));renderExerciseLibrary();
 
 function makeTasks(size=boardSize){const list=[];for(let i=0;i<size;i++){if(Math.random()<.38){const a=types[rand(0,4)],b=types.filter(x=>x!==a)[rand(0,3)];const amount=t=>t==='Планка'?rand(10,25)+' сек':rand(3,Math.max(4,Math.floor(({Підтягування:12,Віджимання:20,Присідання:30,Прес:30}[t]||12)*.65)))+' разів';const parts=[a+' — '+amount(a),b+' — '+amount(b)];list.push({parts,html:parts.join('<br>')})}else{const a=types[rand(0,4)],part=a+' — '+one(a);list.push({parts:[part],html:part})}}return list.sort(()=>Math.random()-.5)}
+
+/* Three-exercise interval game: local pass-and-play */
+const CIRCUIT_LEVELS={easy:{work:30,rest:20,label:'Легкий'},medium:{work:60,rest:15,label:'Середній'},hard:{work:90,rest:10,label:'Важкий'}};
+const CIRCUIT_EXERCISES=['Віджимання','Присідання','Прес'];
+let circuitLevel='easy',circuitState=null,circuitTick=null;
+function circuitStopTick(){if(circuitTick){clearInterval(circuitTick);circuitTick=null}}
+function circuitFmt(sec){return '00:'+String(Math.max(0,sec)).padStart(2,'0')}
+function circuitSetLevel(level){if(!CIRCUIT_LEVELS[level])return;circuitLevel=level;document.querySelectorAll('[data-circuit-level]').forEach(b=>b.classList.toggle('selected',b.dataset.circuitLevel===level))}
+document.querySelectorAll('[data-circuit-level]').forEach(b=>b.addEventListener('click',()=>circuitSetLevel(b.dataset.circuitLevel)));
+$('openCircuit').addEventListener('click',()=>showScreen('circuitSetup'));
+$('circuitBack').addEventListener('click',()=>showScreen('menu'));
+$('circuitBegin').addEventListener('click',()=>{
+ const names=[$('circuitName1').value.trim()||'Спортсмен 1',$('circuitName2').value.trim()||'Спортсмен 2'];
+ circuitState={names,athlete:0,index:0,phase:'ready',deadline:null,remaining:0,results:[[],[]]};
+ circuitPrepareAthlete();showScreen('circuitGame');
+});
+function circuitPrepareAthlete(){
+ circuitStopTick();const d=circuitState;if(!d)return;
+ d.index=0;d.phase='ready';d.deadline=null;d.remaining=0;
+ $('circuitAthleteLabel').textContent=d.names[d.athlete]+' — твій хід';
+ $('circuitStationNo').textContent='ВПРАВА 1 ІЗ 3';
+ $('circuitExerciseName').textContent=CIRCUIT_EXERCISES[0];
+ $('circuitClock').textContent=circuitFmt(CIRCUIT_LEVELS[circuitLevel].work);
+ $('circuitPhase').textContent='Коли будеш готовий, натисни «СТАРТ».';
+ $('circuitProgressFill').style.width='0%';
+ $('circuitRecordCard').hidden=true;$('circuitSummaryCard').hidden=true;
+ $('circuitStart').hidden=false;$('circuitStart').disabled=false;$('circuitStart').textContent='▶ СТАРТ';
+ $('circuitCancel').hidden=true;
+}
+function circuitBeginPhase(phase,seconds){
+ const d=circuitState;if(!d)return;circuitStopTick();
+ d.phase=phase;d.remaining=seconds;d.deadline=Date.now()+seconds*1000;
+ $('circuitStart').hidden=true;$('circuitCancel').hidden=false;
+ $('circuitRecordCard').hidden=true;
+ if(phase==='work'){
+  $('circuitStationNo').textContent='ВПРАВА '+(d.index+1)+' ІЗ 3';
+  $('circuitExerciseName').textContent=CIRCUIT_EXERCISES[d.index];
+  $('circuitPhase').textContent='Виконуй вправу у своєму комфортному темпі.';
+ }else{
+  $('circuitStationNo').textContent='ВІДПОЧИНОК';
+  $('circuitExerciseName').textContent='Перерва';
+  $('circuitPhase').textContent='Віднови дихання. Наступна вправа почнеться автоматично.';
+ }
+ $('circuitClock').textContent=circuitFmt(seconds);
+ $('circuitProgressFill').style.width='0%';
+ circuitTick=setInterval(circuitUpdateClock,100);
+}
+function circuitUpdateClock(){
+ const d=circuitState;if(!d||!['work','rest'].includes(d.phase))return;
+ const cfg=CIRCUIT_LEVELS[circuitLevel],total=d.phase==='work'?cfg.work:cfg.rest;
+ const left=Math.max(0,Math.ceil((d.deadline-Date.now())/1000));
+ d.remaining=left;$('circuitClock').textContent=circuitFmt(left);
+ $('circuitProgressFill').style.width=((total-left)/total*100)+'%';
+ if(left<=0){circuitStopTick();if(d.phase==='work')circuitAskReps();else circuitBeginPhase('work',cfg.work)}
+}
+function circuitAskReps(){
+ const d=circuitState;if(!d)return;d.phase='record';
+ $('circuitStationNo').textContent='ВПРАВА '+(d.index+1)+' ІЗ 3 · ЗАВЕРШЕНО';
+ $('circuitExerciseName').textContent=CIRCUIT_EXERCISES[d.index];
+ $('circuitClock').textContent='✓';$('circuitPhase').textContent='Раунд завершено. Запиши кількість виконаних повторень.';
+ $('circuitRecordTitle').textContent=CIRCUIT_EXERCISES[d.index]+' — результат';
+ $('circuitReps').value='0';$('circuitRecordCard').hidden=false;$('circuitCancel').hidden=true;
+}
+$('circuitStart').addEventListener('click',()=>{const d=circuitState;if(!d||d.phase!=='ready')return;circuitBeginPhase('work',CIRCUIT_LEVELS[circuitLevel].work)});
+$('circuitSaveReps').addEventListener('click',()=>{
+ const d=circuitState;if(!d||d.phase!=='record')return;const raw=$('circuitReps').value,value=Number(raw);
+ if(raw===''||!Number.isInteger(value)||value<0||value>999){$('circuitReps').setCustomValidity('Введи ціле число від 0 до 999.');$('circuitReps').reportValidity();return}
+ $('circuitReps').setCustomValidity('');
+ d.results[d.athlete][d.index]=value;$('circuitRecordCard').hidden=true;
+ if(d.index<2){d.index++;circuitBeginPhase('rest',CIRCUIT_LEVELS[circuitLevel].rest)}
+ else circuitShowAthleteSummary();
+});
+function circuitShowAthleteSummary(){
+ const d=circuitState;if(!d)return;circuitStopTick();d.phase='summary';
+ $('circuitStationNo').textContent='РАУНДИ ЗАВЕРШЕНО';
+ $('circuitExerciseName').textContent='Готово!';
+ $('circuitClock').textContent='✓';
+ $('circuitPhase').textContent=d.names[d.athlete]+' завершив(ла) усі три вправи.';
+ $('circuitCancel').hidden=true;$('circuitStart').hidden=true;
+ $('circuitSummaryTitle').textContent='Результат: '+d.names[d.athlete];
+ $('circuitSummary').innerHTML='';
+ CIRCUIT_EXERCISES.forEach((name,i)=>{const row=document.createElement('div');row.className='circuitScore';const strong=document.createElement('strong');strong.textContent=name;const span=document.createElement('span');span.textContent=(d.results[d.athlete][i]??0)+' повторень';row.append(strong,span);$('circuitSummary').append(row)});
+ $('circuitSummaryCard').hidden=false;
+ const final=d.athlete===1;
+ $('circuitNextAthlete').hidden=final;
+ $('circuitShowFinal').hidden=!final;
+ if(final)circuitRenderFinal();
+}
+function circuitRenderFinal(){
+ const d=circuitState;if(!d)return;const target=$('circuitFinal');target.replaceChildren();
+ const heading=document.createElement('h3');heading.textContent='Порівняння результатів';target.append(heading);
+ CIRCUIT_EXERCISES.forEach((name,i)=>{
+  const a=d.results[0][i]??0,b=d.results[1][i]??0,row=document.createElement('div');row.className='circuitScore';
+  const strong=document.createElement('strong');strong.textContent=name;
+  const span=document.createElement('span');span.textContent=d.names[0]+': '+a+' · '+d.names[1]+': '+b+' · '+(a===b?'Однаковий результат':a>b?d.names[0]+' — більше повторень':d.names[1]+' — більше повторень');
+  row.append(strong,span);target.append(row);
+ });
+}
+$('circuitNextAthlete').addEventListener('click',()=>{if(!circuitState||circuitState.athlete!==0)return;circuitState.athlete=1;circuitPrepareAthlete()});
+$('circuitShowFinal').addEventListener('click',circuitRenderFinal);
+$('circuitRestart').addEventListener('click',()=>{if(!circuitState)return;circuitState.athlete=0;circuitState.results=[[],[]];circuitPrepareAthlete()});
+$('circuitCancel').addEventListener('click',()=>{if(!circuitState)return;if(!confirm('Завершити поточне тренування? Незбережений раунд не буде записано.'))return;circuitStopTick();circuitState.phase='summary';$('circuitPhase').textContent='Тренування завершено достроково.';$('circuitCancel').hidden=true;$('circuitStart').hidden=true;$('circuitSummaryCard').hidden=false;$('circuitSummaryTitle').textContent='Тренування зупинено';$('circuitSummary').textContent='Збережені результати залишилися доступними.';$('circuitNextAthlete').hidden=true;$('circuitShowFinal').hidden=true});
+$('circuitQuit').addEventListener('click',()=>{if(confirm('Вийти з інтервального тренування?')){circuitStopTick();circuitState=null;showScreen('menu')}});
 function showScreen(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));const activeTab=({friends:'friends',records:'records',profile:'profile'})[id]||'home';document.querySelectorAll('[data-menu-nav]').forEach(button=>button.classList.toggle('selected',button.dataset.menuNav===activeTab))} $('backToMenu').addEventListener('click',()=>showScreen('menu'));$('openClassic').addEventListener('click',()=>{duelMode=false;duelOnline=false;showScreen('setup')});$('openDuel').addEventListener('click',()=>{duelMode=true;showScreen('duelSetup')});$('menuProfile').addEventListener('click',()=> $('openProfile').click());$('menuRecords').addEventListener('click',()=> $('openRecords').click());$('menuFriends').addEventListener('click',()=> $('openFriends').click());document.querySelectorAll('[data-menu-nav]').forEach(button=>button.addEventListener('click',()=>{const target=button.dataset.menuNav;document.querySelectorAll('[data-menu-nav]').forEach(x=>x.classList.toggle('selected',x===button));if(target==='friends')$('menuFriends').click();else if(target==='records')$('menuRecords').click();else if(target==='profile')$('menuProfile').click();else showScreen('menu')}));$('backDuelMenu').addEventListener('click',()=>showScreen('menu'));document.querySelectorAll('[data-duel-level]').forEach(button=>button.addEventListener('click',()=>{const value=button.dataset.duelLevel;$('duelLevel').value=value;document.querySelectorAll('[data-duel-level]').forEach(x=>x.classList.toggle('chosen',x===button));}));
 document.querySelector('[data-duel-level="1"]')?.classList.add('chosen');
 $('duelOffline').addEventListener('click',()=>{duelOnline=false;$('duelLocal').style.display='';$('duelRemote').style.display='none';$('duelOffline').className='duelModeCard modeActive';$('duelOnline').className='duelModeCard'});$('duelOnline').addEventListener('click',()=>{duelOnline=true;$('duelLocal').style.display='none';$('duelRemote').style.display='';$('duelOffline').className='duelModeCard';$('duelOnline').className='duelModeCard modeActive'});
