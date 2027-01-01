@@ -487,6 +487,31 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 #menu #menuProfile:active,#menu #menuRecords:active,#menu #menuFriends:active{filter:brightness(1.18)}
 @media(max-width:360px){#menu #menuProfile,#menu #menuRecords,#menu #menuFriends{font-size:11px;width:calc((100vw - 28px)/3 - 5px)}#menu #menuProfile{left:7px}#menu #menuFriends{right:7px}}
 
+
+/* Exercise Library — directly below the game choices, outside navigation */
+#exerciseLibrary{margin:20px 0 18px;padding:16px 13px;border:1px solid #2c405b;border-radius:18px;background:linear-gradient(150deg,#111d2e,#0d1726 70%);box-shadow:0 10px 25px #0003}
+#exerciseLibrary .libraryHeading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#exerciseLibrary .libraryEyebrow{font-size:10px;font-weight:850;letter-spacing:1.5px;color:#82a9d4}
+#exerciseLibrary h2{font-size:21px;letter-spacing:-.3px;margin:5px 0 3px;color:#f2f6ff}
+#exerciseLibrary .libraryHeading p{font-size:12px;margin:0;color:#9aacc5}
+#exerciseLibrary .libraryCount{flex:none;margin-top:4px;padding:6px 9px;border-radius:9px;background:#172a40;border:1px solid #2b4564;color:#b9d8fa;font-size:11px;font-weight:800}
+#exerciseLibrary .librarySearchLabel{margin:14px 0 5px;font-size:11px}
+#exerciseLibrary .librarySearch{padding:11px 12px;border-radius:11px;background:#091421;border-color:#304761;font-size:14px}
+#exerciseLibrary .libraryFilters{display:flex;gap:6px;overflow-x:auto;padding:11px 0 12px;scrollbar-width:none}
+#exerciseLibrary .libraryFilters::-webkit-scrollbar{display:none}
+#exerciseLibrary .libraryFilter{flex:none;padding:8px 11px;border-radius:20px;background:#17263a;border:1px solid #30445e;color:#b8c9dc;font-size:11px;font-weight:750}
+#exerciseLibrary .libraryFilter.active{background:#1e4770;border-color:#6da8e5;color:#fff}
+#exerciseLibrary .libraryGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#exerciseLibrary .libraryCard{min-width:0;padding:11px 10px;border:1px solid #2c405b;border-radius:12px;background:linear-gradient(145deg,#17283d,#101b2b);display:flex;flex-direction:column;gap:7px}
+#exerciseLibrary .libraryCardTop{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#exerciseLibrary .librarySymbol{width:31px;height:31px;display:grid;place-items:center;border-radius:9px;background:#213b58;color:#b9dcff;font-size:17px}
+#exerciseLibrary .libraryFavorite{padding:5px 7px;background:transparent;border:1px solid #344b67;color:#9db4ce;font-size:15px;line-height:1}
+#exerciseLibrary .libraryFavorite.isFavorite{color:#f3cc70;border-color:#98783b;background:#47371b}
+#exerciseLibrary .libraryCard strong{font-size:13px;line-height:1.25;color:#f0f5ff;overflow-wrap:anywhere}
+#exerciseLibrary .libraryTag{align-self:flex-start;padding:4px 7px;border-radius:6px;background:#1b3047;color:#a9c9e9;font-size:10px;font-weight:750}
+#exerciseLibrary .libraryDescription{font-size:11px;line-height:1.4;color:#9aacc5;margin:0}
+#exerciseLibrary .libraryEmpty{padding:18px 8px;text-align:center;color:#9aacc5;font-size:12px}
+@media(min-width:560px){#exerciseLibrary .libraryGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body><div class="app">
@@ -500,6 +525,11 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 </button>
 <div class="homeSectionHead"><h2>Обирай свій режим</h2><span>YOTA SPORT</span></div>
 <button type="button" class="homeDuel" id="openDuel"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1000&q=85" alt="Спортсмен тренується"><span class="homePhotoShade"></span><span class="homeTileText"><small>ЗМАГАЙСЯ З ДРУГОМ</small><strong>ДУЕЛЬ</strong><em>Хто сильніший сьогодні? <b>›</b></em></span></button>
+<section class="exerciseLibrary" id="exerciseLibrary" aria-labelledby="exerciseLibraryTitle">
+<div class="libraryHeading"><div><span class="libraryEyebrow">РУХАЙСЯ РІЗНОМАНІТНО</span><h2 id="exerciseLibraryTitle">Бібліотека вправ</h2><p>Знайди вправу та переглянь короткий опис.</p></div><span class="libraryCount" id="libraryCount">12 вправ</span></div>
+<label class="librarySearchLabel" for="exerciseSearch">Пошук вправи</label><input id="exerciseSearch" class="librarySearch" type="search" placeholder="Наприклад, присідання…" autocomplete="off">
+<div class="libraryFilters" id="libraryFilters" aria-label="Категорії вправ"><button type="button" class="libraryFilter active" data-lib-filter="Усі">Усі</button><button type="button" class="libraryFilter" data-lib-filter="Сила">Сила</button><button type="button" class="libraryFilter" data-lib-filter="Корпус">Корпус</button><button type="button" class="libraryFilter" data-lib-filter="Витривалість">Витривалість</button><button type="button" class="libraryFilter" data-lib-filter="Обране">★ Обране</button></div>
+<div class="libraryGrid" id="exerciseLibraryList"></div><div class="libraryEmpty" id="libraryEmpty" hidden>Нічого не знайдено. Спробуй іншу назву або категорію.</div></section>
 <div class="homeSectionHead"><h2>Твій прогрес</h2><span>ТВОЇ РЕЗУЛЬТАТИ</span></div>
 <div class="homeFeatureGrid">
 <button type="button" class="homeFeature homeAchievements" id="menuProfile"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=85" alt="Спортивне тренування"><span class="homePhotoShade"></span><span><small>ТВІЙ ШЛЯХ</small><strong>Досягнення</strong><em>Особистий кабінет ›</em></span></button>
@@ -626,6 +656,24 @@ setMode('offline');
 const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 function one(type){switch(type){case 'Підтягування':return rand(5,12)+' разів';case 'Віджимання':return rand(5,20)+' разів';case 'Присідання':return rand(10,30)+' разів';case 'Прес':return rand(5,30)+' разів';default:return rand(10,40)+' секунд';}}
 const types=['Підтягування','Віджимання','Присідання','Прес','Планка'];
+const LIBRARY_EXERCISES=[
+{name:'Віджимання',category:'Сила',symbol:'↗',description:'Вправа для м’язів грудей, плечей і рук. Можна виконувати з опорою на коліна.'},
+{name:'Підтягування',category:'Сила',symbol:'↑',description:'Вправа для м’язів спини та рук на відповідному турніку.'},
+{name:'Присідання',category:'Сила',symbol:'↕',description:'Базовий рух для м’язів ніг і сідниць. Рухайся контрольовано.'},
+{name:'Випади',category:'Сила',symbol:'⇆',description:'Вправа для ніг, що також тренує рівновагу та координацію.'},
+{name:'Берпі',category:'Витривалість',symbol:'✦',description:'Комплексний рух, що поєднує кілька простих елементів у послідовність.'},
+{name:'Скалолаз',category:'Витривалість',symbol:'⌁',description:'Динамічна вправа з почерговим рухом ніг у положенні упору.'},
+{name:'Планка',category:'Корпус',symbol:'━',description:'Статична вправа для м’язів корпусу. Зберігай зручне нейтральне положення.'},
+{name:'Прес',category:'Корпус',symbol:'◇',description:'Варіанти вправ для м’язів живота; обирай комфортну амплітуду.'},
+{name:'Віджимання з хлопком',category:'Сила',symbol:'✧',description:'Динамічний варіант віджимань для підготовлених учасників; не обов’язковий для всіх.'},
+{name:'Віджимання в упорі ззаду',category:'Сила',symbol:'↘',description:'Вправа для рук. Виконуй лише на стійкій поверхні та без дискомфорту.'},
+{name:'Вихід на стіну ногами',category:'Сила',symbol:'⇧',description:'Координаційний рух біля стіни; потребує достатньої підготовки та безпечного простору.'},
+{name:'Розминка та мобільність',category:'Витривалість',symbol:'◎',description:'Легкі рухи для поступової підготовки суглобів і м’язів до активності.'}
+];
+let libraryFilter='Усі';const libraryFavorites=new Set();
+function renderExerciseLibrary(){const host=$('exerciseLibraryList');if(!host)return;const query=($('exerciseSearch')?.value||'').trim().toLocaleLowerCase('uk');const items=LIBRARY_EXERCISES.filter(item=>(libraryFilter==='Усі'||(libraryFilter==='Обране'?libraryFavorites.has(item.name):item.category===libraryFilter))&&(!query||item.name.toLocaleLowerCase('uk').includes(query)||item.category.toLocaleLowerCase('uk').includes(query)));host.replaceChildren();items.forEach(item=>{const card=document.createElement('article');card.className='libraryCard';const top=document.createElement('div');top.className='libraryCardTop';const symbol=document.createElement('span');symbol.className='librarySymbol';symbol.textContent=item.symbol;const fav=document.createElement('button');fav.type='button';fav.className='libraryFavorite'+(libraryFavorites.has(item.name)?' isFavorite':'');fav.textContent=libraryFavorites.has(item.name)?'★':'☆';fav.setAttribute('aria-label',(libraryFavorites.has(item.name)?'Прибрати з':'Додати до')+' обраного: '+item.name);fav.addEventListener('click',()=>{if(libraryFavorites.has(item.name))libraryFavorites.delete(item.name);else libraryFavorites.add(item.name);renderExerciseLibrary()});top.append(symbol,fav);const title=document.createElement('strong');title.textContent=item.name;const tag=document.createElement('span');tag.className='libraryTag';tag.textContent=item.category;const desc=document.createElement('p');desc.className='libraryDescription';desc.textContent=item.description;card.append(top,title,tag,desc);host.append(card)});$('libraryCount').textContent=items.length+' '+(items.length===1?'вправа':items.length<5?'вправи':'вправ');$('libraryEmpty').hidden=items.length!==0}
+$('exerciseSearch').addEventListener('input',renderExerciseLibrary);document.querySelectorAll('[data-lib-filter]').forEach(button=>button.addEventListener('click',()=>{libraryFilter=button.dataset.libFilter;document.querySelectorAll('[data-lib-filter]').forEach(x=>x.classList.toggle('active',x===button));renderExerciseLibrary()}));renderExerciseLibrary();
+
 function makeTasks(size=boardSize){const list=[];for(let i=0;i<size;i++){if(Math.random()<.38){const a=types[rand(0,4)],b=types.filter(x=>x!==a)[rand(0,3)];const amount=t=>t==='Планка'?rand(10,25)+' сек':rand(3,Math.max(4,Math.floor(({Підтягування:12,Віджимання:20,Присідання:30,Прес:30}[t]||12)*.65)))+' разів';const parts=[a+' — '+amount(a),b+' — '+amount(b)];list.push({parts,html:parts.join('<br>')})}else{const a=types[rand(0,4)],part=a+' — '+one(a);list.push({parts:[part],html:part})}}return list.sort(()=>Math.random()-.5)}
 function showScreen(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));const activeTab=({friends:'friends',records:'records',profile:'profile'})[id]||'home';document.querySelectorAll('[data-menu-nav]').forEach(button=>button.classList.toggle('selected',button.dataset.menuNav===activeTab))} $('backToMenu').addEventListener('click',()=>showScreen('menu'));$('openClassic').addEventListener('click',()=>{duelMode=false;duelOnline=false;showScreen('setup')});$('openDuel').addEventListener('click',()=>{duelMode=true;showScreen('duelSetup')});$('menuProfile').addEventListener('click',()=> $('openProfile').click());$('menuRecords').addEventListener('click',()=> $('openRecords').click());$('menuFriends').addEventListener('click',()=> $('openFriends').click());document.querySelectorAll('[data-menu-nav]').forEach(button=>button.addEventListener('click',()=>{const target=button.dataset.menuNav;document.querySelectorAll('[data-menu-nav]').forEach(x=>x.classList.toggle('selected',x===button));if(target==='friends')$('menuFriends').click();else if(target==='records')$('menuRecords').click();else if(target==='profile')$('menuProfile').click();else showScreen('menu')}));$('backDuelMenu').addEventListener('click',()=>showScreen('menu'));document.querySelectorAll('[data-duel-level]').forEach(button=>button.addEventListener('click',()=>{const value=button.dataset.duelLevel;$('duelLevel').value=value;document.querySelectorAll('[data-duel-level]').forEach(x=>x.classList.toggle('chosen',x===button));}));
 document.querySelector('[data-duel-level="1"]')?.classList.add('chosen');
