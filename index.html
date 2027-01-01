@@ -737,6 +737,11 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 #duelGame .duelWinner{grid-column:1/-1;text-align:center;font-size:21px;color:#a9ffd0}
 #duelGame .duelMatchActions p{grid-column:1/-1;text-align:center;color:#d0deef;margin:0}
 
+
+#duelGame .duelTimerDock{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:5;margin:14px -3px 0;padding:10px;border:1px solid #496d98;border-radius:18px;background:rgba(10,20,34,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 -5px 24px #0006}
+#duelGame .duelTimerDock .duelMatchTime{width:100%;margin-bottom:8px}
+#duelGame .duelTimerDock .duelMatchTime strong{font-size:34px}
+
 </style>
 </head>
 <body><div class="app">
@@ -1339,7 +1344,7 @@ function renderDuel(){
  const totalMs=1200000,elapsed=duelElapsed(d),finished=d.finished||elapsed>=totalMs;
  const me=duelOnline?window.currentRoom?.players?.findIndex(p=>p.id===clientPlayerId):d.activePlayer,canAct=!duelOnline||me===d.activePlayer;
  const card=$('duelGame').querySelector('.duelGameCard');
- card.innerHTML='<div class="duelMatchHead"><div><div class="duelMatchEyebrow">YOTA SPORT · ДУЕЛЬ</div><h2>Хто набере більше?</h2><p id="duelTurnInfo"></p></div><div class="duelMatchTime"><span>ЗАГАЛЬНИЙ ЧАС</span><strong id="duelTimerDisplay">20:00</strong><small>ліміт гри</small></div></div><div class="duelScoreGrid" id="duelPlayers"></div><div class="duelTasks" id="duelTasks"></div><div class="duelMatchActions" id="duelResult"></div><div class="duelMatchHistory" id="duelHistoryList"></div>';
+ card.innerHTML='<div class="duelMatchHead"><div><div class="duelMatchEyebrow">YOTA SPORT · ДУЕЛЬ</div><h2>Хто набере більше?</h2><p id="duelTurnInfo"></p></div></div><div class="duelScoreGrid" id="duelPlayers"></div><div class="duelTasks" id="duelTasks"></div><div class="duelTimerDock"><div class="duelMatchTime"><span>ЗАГАЛЬНИЙ ЧАС · ЛІМІТ 20 ХВ</span><strong id="duelTimerDisplay">20:00</strong></div><div class="duelMatchActions" id="duelResult"></div></div><div class="duelMatchHistory" id="duelHistoryList"></div>';
  $('duelRound').textContent=finished?'Гру завершено':'Ліміт 20 хвилин';
  $('duelPlayers').replaceChildren();
  d.players.forEach((p,i)=>{const box=document.createElement('div');box.className='duelScoreCard'+(i===d.activePlayer?' active':'');const name=document.createElement('strong');name.textContent=(i===0?'🔵 ':'🟣 ')+p;const score=document.createElement('b');score.textContent=Object.values(d.reps[i]||{}).reduce((n,v)=>n+(Number(v)||0),0)+' повторень';const status=document.createElement('small');status.className='duelPlayerTime';status.textContent=i===d.activePlayer?'Зараз виконує':'Очікує ходу';box.append(name,score,status);$('duelPlayers').append(box)});
