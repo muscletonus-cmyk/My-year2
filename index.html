@@ -201,7 +201,7 @@ footer{text-align:center;color:#7186a1;font-size:11px;padding:8px 0 18px}
 #menu .homeFriends>b{font-size:27px;color:#9bbcff}
 /* Постійна нижня панель навігації у стилі iOS */
 .homeBottomNav{
- position:fixed;z-index:100;left:50%;bottom:0;transform:translateX(-50%);
+ position:fixed!important;z-index:9999;left:50%;bottom:0;transform:translateX(-50%);
  width:min(calc(100% - 20px),740px);
  padding:8px 9px calc(8px + env(safe-area-inset-bottom));
  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;
@@ -913,8 +913,9 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 <button class="quiet" id="restart">Нова гра</button>
 <div class="notice">Після відкриття клітинки вона закріплюється за поточним ходом і повторно не відкривається. Учасники можуть робити перерви в будь-який момент.</div>
 </section>
+</main>
 <nav class="homeBottomNav" aria-label="Головна навігація"><button type="button" class="selected" data-menu-nav="home"><span>⌂</span>Головна</button><button type="button" data-menu-nav="friends"><span>♧</span>Друзі</button><button type="button" data-menu-nav="records"><span>▤</span>Рекорди</button><button type="button" data-menu-nav="profile"><span>◉</span>Профіль</button></nav>
-</main><footer>YOTA SPORT • Гра без платних сервісів</footer></div>
+<footer>YOTA SPORT • Гра без платних сервісів</footer></div>
 <script>
 const $=id=>document.getElementById(id),count=$('count'),names=$('names');
 let boardSize=50,players=[],tasks=[],used=new Set(),current=0,activeTile=null,completed=0,skipped=0,playerDone=[],playerReps=[],playerSeconds=[],gameHistory=[],turnLocked=false,turnTimer=null;let onlineMode=false,roomSocket=null,roomCode='',clientPlayerId='',roomHost=false,applyingRemote=false;
