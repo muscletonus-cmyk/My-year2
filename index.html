@@ -901,6 +901,51 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 #profile .profileRecovery summary{font-size:13px;font-weight:800;color:#c5d7ef;cursor:pointer}
 #profile .profileStorageNote{font-size:10px;line-height:1.45}
 @media(max-width:360px){#profile .profileHero{padding:14px;gap:11px}#profile .profileAvatar{width:50px;height:50px;border-radius:16px}#profile .profileHeroInfo strong{font-size:18px}#profile .profileStat{padding:11px}#profile .profileStat strong{font-size:24px}}
+
+/* YOTA SPORT — game history, calendar and challenges */
+#profile .profileGameCard{margin-top:10px}
+#profile .profileGameStats{display:grid;gap:9px}
+#profile .profileGameItem{padding:12px;border:1px solid #2b4564;border-radius:13px;background:linear-gradient(145deg,#182b44,#111e30)}
+#profile .profileGameTop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#profile .profileGameTop strong{font-size:14px;color:#f2f7ff}
+#profile .profileGameTop b{font-size:10px;color:#a9c8ff;background:#34517a55;padding:6px 8px;border-radius:8px;white-space:nowrap}
+#profile .profileGameModes{font-size:10px;color:#90a9c8;margin:7px 0}
+#profile .profileGameOpponent{display:flex;justify-content:space-between;gap:8px;padding-top:7px;margin-top:6px;border-top:1px solid #2a3e58;font-size:10px;color:#b8c9df}
+#profile .profileGameOpponent span:last-child{text-align:right;color:#8fc1ff}
+#profile .profileGameEmpty{font-size:11px;color:#91a7c2;line-height:1.5;padding:8px 2px}
+#menu .homePlanningGrid{margin:0 0 16px}
+#menu .homeCalendarTile,#menu .homeChallengesTile{min-height:142px;display:flex;flex-direction:column;justify-content:space-between;padding:15px;text-align:left;border:1px solid rgba(130,164,220,.28);background:linear-gradient(145deg,#172d49,#111d31)}
+#menu .homeCalendarTile{background:radial-gradient(circle at 90% 0,rgba(57,139,255,.27),transparent 60%),linear-gradient(145deg,#172d49,#111d31)}
+#menu .homeChallengesTile{background:radial-gradient(circle at 90% 0,rgba(155,100,255,.28),transparent 60%),linear-gradient(145deg,#252044,#141b32)}
+#menu .homePlanningIcon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#ffffff13;border:1px solid #ffffff22;color:#a9caff;font-size:24px;font-weight:900}
+#menu .homeChallengesTile .homePlanningIcon{color:#d1b5ff}
+#menu .homeCalendarTile>span:last-child,#menu .homeChallengesTile>span:last-child{display:flex;flex-direction:column;gap:4px}
+#menu .homeCalendarTile small,#menu .homeChallengesTile small{font-size:9px;letter-spacing:1px;color:#a7bddb;font-weight:850}
+#menu .homeCalendarTile strong,#menu .homeChallengesTile strong{font-size:18px;color:#f4f7ff}
+#menu .homeCalendarTile em,#menu .homeChallengesTile em{font-size:10px;color:#9eb6d4;font-style:normal}
+#calendar .profileCalendarCard{padding:14px}
+#calendar .profileCalendarHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}
+#calendar .profileCalendarHead strong{font-size:17px;text-transform:capitalize;color:#f2f6ff}
+#calendar .profileCalendarHead button{font-size:25px;line-height:1;padding:5px 12px;color:#a9caff}
+#calendar .profileCalendarGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+#calendar #calendarWeekdays span{font-size:10px;color:#8fa6c4;font-weight:800;padding:5px 0}
+#calendar .calendarDay{aspect-ratio:1;min-width:0;border-radius:10px;border:1px solid transparent;background:#1a2b43;color:#e4edf9;font-size:12px;font-weight:750}
+#calendar .calendarDay.today{border-color:#5e9dff;color:#9fc9ff;background:#25466c}
+#calendar .calendarDay.chosen{background:linear-gradient(145deg,#397ee0,#6555bd);color:white;box-shadow:0 4px 14px #467de455}
+#calendar .calendarBlank{aspect-ratio:1}
+#calendar .profileCalendarSelected{margin-top:13px;padding:11px;border-radius:10px;background:#17263b;color:#a9c2df;font-size:11px;line-height:1.45}
+#calendar .profileComingSoon,#challenges .profileComingSoon{padding:18px;background:linear-gradient(145deg,#1a2e4a,#171e35);border-color:#354c72}
+#calendar .profileComingSoon>span,#challenges .profileComingSoon>span{font-size:9px;letter-spacing:1.5px;font-weight:900;color:#9ebcff}
+#calendar .profileComingSoon h2,#challenges .profileComingSoon h2{font-size:19px;margin:8px 0;color:#f3f7ff}
+#calendar .profileComingSoon p,#challenges .profileComingSoon p{font-size:12px;line-height:1.5;color:#aabdd6;margin:0}
+#challenges .challengeBigIcon{font-size:32px;margin-bottom:12px}
+#challenges .challengeTypes{display:grid;gap:0;padding:4px 14px}
+#challenges .challengeTypes>div{display:grid;grid-template-columns:34px 1fr;gap:2px 9px;padding:12px 0;border-bottom:1px solid #2a3d57}
+#challenges .challengeTypes>div:last-child{border-bottom:0}
+#challenges .challengeTypes b{grid-row:span 2;color:#9c8ae7;font-size:12px}
+#challenges .challengeTypes strong{font-size:13px;color:#eaf1fc}
+#challenges .challengeTypes span{font-size:10px;color:#93a9c4}
+@media(max-width:360px){#profile .profileGameOpponent{font-size:9px}#menu .homeCalendarTile,#menu .homeChallengesTile{min-height:132px;padding:12px}}
 </style>
 </head>
 <body><div class="app">
@@ -924,6 +969,11 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 <button type="button" class="homeFeature homeRecords" id="menuRecords"><img src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=800&q=85" alt="Спортивні гантелі"><span class="homePhotoShade"></span><span><small>НОВІ ВЕРШИНИ</small><strong>Мої рекорди</strong><em>Переглянути ›</em></span></button>
 </div>
 <button type="button" class="homeFriends" id="menuFriends"><span class="homeFriendsIcon">♧</span><span><small>ТВОЯ КОМАНДА</small><strong>Друзі та їхні досягнення</strong></span><b>›</b></button>
+<div class="homeSectionHead"><h2>Плануй та змагайся</h2><span>НОВІ МОЖЛИВОСТІ</span></div>
+<div class="homeFeatureGrid homePlanningGrid">
+ <button type="button" class="homeFeature homeCalendarTile" id="openCalendar"><span class="homePlanningIcon">▦</span><span><small>ТВОЯ АКТИВНІСТЬ</small><strong>Календар</strong><em>Планування та події ›</em></span></button>
+ <button type="button" class="homeFeature homeChallengesTile" id="openChallenges"><span class="homePlanningIcon">⚡</span><span><small>ПЕРЕВІР СЕБЕ</small><strong>Челенджі</strong><em>Особисті та командні ›</em></span></button>
+</div>
 </section>
 <section class="screen" id="exerciseLibraryScreen">
 <div class="topline"><h1>Бібліотека вправ</h1><button type="button" class="quiet" id="backFromExerciseLibrary">‹ Назад</button></div>
@@ -1055,6 +1105,10 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
  <select id="profileSelect"><option value="">Поки немає профілів</option></select>
  <div id="profileSummary" class="notice" hidden></div>
 </div>
+<div class="card profileGameCard">
+ <div class="profileSectionTitle"><div><span>ТВОЯ ІГРОВА АКТИВНІСТЬ</span><h2>Статистика ігор</h2></div><strong id="profileGameCount">0 ігор</strong></div>
+ <div id="profileGameStats" class="profileGameStats"><div class="profileGameEmpty">Після першої гри тут з’явиться її назва та історія участі.</div></div>
+</div>
 <div class="card">
  <div class="profileSectionTitle"><div><span>ТВОЇ НАГОРОДИ</span><h2>Досягнення</h2></div><strong id="profileAchievementCount">0 / 10</strong></div>
  <div id="profileAchievements" class="achievementGrid"></div>
@@ -1070,6 +1124,23 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
  <button id="restoreProfile" class="primary">Відновити доступ</button><div id="restoreStatus" class="notice"></div>
 </details>
 <div class="notice profileStorageNote">Статистика і спортивна історія зберігаються на цьому пристрої. Синхронізація між різними телефонами потребує окремого підключення.</div>
+</section>
+<section class="screen" id="calendar">
+ <div class="topline"><h1>Календар</h1><button type="button" class="quiet" id="backFromCalendar">Назад</button></div>
+ <p>Твій календар спортивної активності. Згодом тут з’являться заплановані тренування, ігри та важливі спортивні події.</p>
+ <div class="card profileCalendarCard">
+  <div class="profileCalendarHead"><button type="button" class="quiet" id="calendarPrev" aria-label="Попередній місяць">‹</button><strong id="calendarMonthLabel"></strong><button type="button" class="quiet" id="calendarNext" aria-label="Наступний місяць">›</button></div>
+  <div class="profileCalendarGrid" id="calendarWeekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Нд</span></div>
+  <div class="profileCalendarGrid profileCalendarDays" id="calendarDays"></div>
+  <div class="profileCalendarSelected" id="calendarSelected">Обери дату, щоб переглянути події.</div>
+ </div>
+ <div class="card profileComingSoon"><span>НАСТУПНИЙ ЕТАП</span><h2>Твоя спортивна історія</h2><p>Додамо плани тренувань, ігрові події, нагадування та відмітки виконаного.</p></div>
+</section>
+<section class="screen" id="challenges">
+ <div class="topline"><h1>Челенджі</h1><button type="button" class="quiet" id="backFromChallenges">Назад</button></div>
+ <p>Простір для особистих цілей, змагань із друзями та командних випробувань.</p>
+ <div class="card profileComingSoon challengeIntro"><div class="challengeBigIcon">⚡</div><span>НОВИЙ СПОРТИВНИЙ РОЗДІЛ</span><h2>Приймай виклик. Рухайся до мети.</h2><p>Тут з’являться особисті, дружні та командні челенджі з прогресом і результатами.</p></div>
+ <div class="card challengeTypes"><div><b>01</b><strong>Особисті</strong><span>Власні спортивні цілі</span></div><div><b>02</b><strong>З друзями</strong><span>Змагання один на один</span></div><div><b>03</b><strong>Командні</strong><span>Спільні випробування</span></div></div>
 </section>
 <section class="screen" id="records">
 <div class="topline"><h1>Мої рекорди</h1><button type="button" class="quiet" id="backFromRecords">Назад</button></div>
@@ -1193,7 +1264,7 @@ $('openCircuit').addEventListener('click',()=>{const saved=readRecordProfile();i
 $('circuitBack').addEventListener('click',()=>showScreen('menu'));
 $('circuitBegin').addEventListener('click',()=>{
  const names=[$('circuitName1').value.trim()||'Спортсмен 1',$('circuitName2').value.trim()||'Спортсмен 2'];
- sessionParticipants=new Set();circuitState={names,athlete:0,index:0,phase:'ready',deadline:null,remaining:0,results:[[],[]],profileRecorded:false};
+ sessionParticipants=new Set();sessionGameMeta={game:'Інтервальне тренування',online:false,opponentsByName:{[names[0]]:[names[1]],[names[1]]:[names[0]]}};circuitState={names,athlete:0,index:0,phase:'ready',deadline:null,remaining:0,results:[[],[]],profileRecorded:false};
  circuitPrepareAthlete();showScreen('circuitGame');
 });
 function circuitPrepareAthlete(){
@@ -1291,7 +1362,18 @@ $('circuitShowFinal').addEventListener('click',circuitRenderFinal);
 $('circuitRestart').addEventListener('click',()=>{if(!circuitState)return;circuitState.athlete=0;circuitState.results=[[],[]];circuitPrepareAthlete()});
 $('circuitCancel').addEventListener('click',()=>{if(!circuitState)return;if(!confirm('Завершити поточне тренування? Незбережений раунд не буде записано.'))return;circuitStopTick();circuitState.phase='summary';$('circuitPhase').textContent='Тренування завершено достроково.';$('circuitCancel').hidden=true;$('circuitStart').hidden=true;$('circuitSummaryCard').hidden=false;$('circuitSummaryTitle').textContent='Тренування зупинено';$('circuitSummary').textContent='Збережені результати залишилися доступними.';$('circuitNextAthlete').hidden=true;$('circuitShowFinal').hidden=true});
 $('circuitQuit').addEventListener('click',()=>{if(confirm('Вийти з інтервального тренування?')){circuitStopTick();circuitState=null;showScreen('menu')}});
-function showScreen(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));const activeTab=({friends:'friends',records:'records',profile:'profile'})[id]||'home';document.querySelectorAll('[data-menu-nav]').forEach(button=>button.classList.toggle('selected',button.dataset.menuNav===activeTab))} $('backToMenu').addEventListener('click',()=>showScreen('menu'));$('openClassic').addEventListener('click',()=>{duelMode=false;duelOnline=false;const saved=readRecordProfile();const first=names.querySelector('input');if(saved.name&&first&&(!first.value.trim()||first.value==='Спортсмен 1'))first.value=saved.name;showScreen('setup')});$('openDuel').addEventListener('click',()=>{duelMode=true;const saved=readRecordProfile();if(saved.name&&(!$('duelName1').value.trim()||$('duelName1').value==='Спортсмен 1'))$('duelName1').value=saved.name;showScreen('duelSetup')});$('menuProfile').addEventListener('click',()=> $('openProfile').click());$('menuRecords').addEventListener('click',()=> $('openRecords').click());$('menuFriends').addEventListener('click',()=> $('openFriends').click());document.querySelectorAll('[data-menu-nav]').forEach(button=>button.addEventListener('click',()=>{const target=button.dataset.menuNav;document.querySelectorAll('[data-menu-nav]').forEach(x=>x.classList.toggle('selected',x===button));if(target==='friends')$('menuFriends').click();else if(target==='records')$('menuRecords').click();else if(target==='profile')$('menuProfile').click();else showScreen('menu')}));$('backDuelMenu').addEventListener('click',()=>showScreen('menu'));document.querySelectorAll('[data-duel-level]').forEach(button=>button.addEventListener('click',()=>{const value=button.dataset.duelLevel;$('duelLevel').value=value;document.querySelectorAll('[data-duel-level]').forEach(x=>x.classList.toggle('chosen',x===button));}));
+let calendarView=new Date();
+function renderCalendar(){
+ const year=calendarView.getFullYear(),month=calendarView.getMonth(),first=new Date(year,month,1),offset=(first.getDay()+6)%7,total=new Date(year,month+1,0).getDate();
+ $('calendarMonthLabel').textContent=first.toLocaleDateString('uk-UA',{month:'long',year:'numeric'});
+ const days=$('calendarDays');days.replaceChildren();
+ for(let i=0;i<offset;i++){const blank=document.createElement('span');blank.className='calendarBlank';days.append(blank)}
+ for(let day=1;day<=total;day++){const date=new Date(year,month,day),button=document.createElement('button');button.type='button';button.className='calendarDay';button.textContent=String(day);if(date.toDateString()===new Date().toDateString())button.classList.add('today');button.addEventListener('click',()=>{days.querySelectorAll('.calendarDay').forEach(x=>x.classList.remove('chosen'));button.classList.add('chosen');$('calendarSelected').textContent=date.toLocaleDateString('uk-UA',{weekday:'long',day:'numeric',month:'long'})+' · Події цього дня з’являться після наповнення календаря.'});days.append(button)}
+ $('calendarSelected').textContent='Обери дату, щоб переглянути події.';
+}
+$('calendarPrev').addEventListener('click',()=>{calendarView=new Date(calendarView.getFullYear(),calendarView.getMonth()-1,1);renderCalendar()});
+$('calendarNext').addEventListener('click',()=>{calendarView=new Date(calendarView.getFullYear(),calendarView.getMonth()+1,1);renderCalendar()});
+function showScreen(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));const activeTab=({friends:'friends',records:'records',profile:'profile'})[id]||'home';document.querySelectorAll('[data-menu-nav]').forEach(button=>button.classList.toggle('selected',button.dataset.menuNav===activeTab))} $('backToMenu').addEventListener('click',()=>showScreen('menu'));$('openClassic').addEventListener('click',()=>{duelMode=false;duelOnline=false;const saved=readRecordProfile();const first=names.querySelector('input');if(saved.name&&first&&(!first.value.trim()||first.value==='Спортсмен 1'))first.value=saved.name;showScreen('setup')});$('openDuel').addEventListener('click',()=>{duelMode=true;const saved=readRecordProfile();if(saved.name&&(!$('duelName1').value.trim()||$('duelName1').value==='Спортсмен 1'))$('duelName1').value=saved.name;showScreen('duelSetup')});$('menuProfile').addEventListener('click',()=> $('openProfile').click());$('menuRecords').addEventListener('click',()=> $('openRecords').click());$('menuFriends').addEventListener('click',()=> $('openFriends').click());$('openCalendar').addEventListener('click',()=>{calendarView=new Date();renderCalendar();showScreen('calendar')});$('openChallenges').addEventListener('click',()=>showScreen('challenges'));$('backFromCalendar').addEventListener('click',()=>showScreen('menu'));$('backFromChallenges').addEventListener('click',()=>showScreen('menu'));document.querySelectorAll('[data-menu-nav]').forEach(button=>button.addEventListener('click',()=>{const target=button.dataset.menuNav;document.querySelectorAll('[data-menu-nav]').forEach(x=>x.classList.toggle('selected',x===button));if(target==='friends')$('menuFriends').click();else if(target==='records')$('menuRecords').click();else if(target==='profile')$('menuProfile').click();else showScreen('menu')}));$('backDuelMenu').addEventListener('click',()=>showScreen('menu'));document.querySelectorAll('[data-duel-level]').forEach(button=>button.addEventListener('click',()=>{const value=button.dataset.duelLevel;$('duelLevel').value=value;document.querySelectorAll('[data-duel-level]').forEach(x=>x.classList.toggle('chosen',x===button));}));
 document.querySelector('[data-duel-level="1"]')?.classList.add('chosen');
 $('duelOffline').addEventListener('click',()=>{duelOnline=false;$('duelLocal').style.display='';$('duelRemote').style.display='none';$('duelOffline').className='duelModeCard modeActive';$('duelOnline').className='duelModeCard'});$('duelOnline').addEventListener('click',()=>{duelOnline=true;$('duelLocal').style.display='none';$('duelRemote').style.display='';$('duelOffline').className='duelModeCard';$('duelOnline').className='duelModeCard modeActive'});
 
@@ -1401,8 +1483,10 @@ function recordProfileActivity(name,task,done){
    if(amount){const n=Number(amount[1]);profile.sets++;if(/сек/i.test(amount[2]))profile.seconds+=n;else profile.reps+=n;}
   }
  }
- profile.history.unshift({date:new Date().toLocaleDateString('uk-UA'),text:(task?.parts||[]).join(' + ')+' — '+(done?'виконано':'пропущено')});
- profile.history=profile.history.slice(0,20);
+ const gameMeta=sessionGameMeta||{game:'Спортивна гра',online:false,opponentsByName:{}};
+ const opponents=(gameMeta.opponentsByName?.[name]||[]).filter(other=>other&&other!==name);
+ profile.history.unshift({date:new Date().toLocaleDateString('uk-UA'),text:(task?.parts||[]).join(' + ')+' — '+(done?'виконано':'пропущено'),game:gameMeta.game||'Спортивна гра',online:!!gameMeta.online,opponents});
+ profile.history=profile.history.slice(0,50);
  profile.unlocked=achievementDefs.filter(a=>a.goal(profile)).map(a=>a.id);
  saveProfile(profile);
  const registeredProfile=readRecordProfile();if(socialToken&&registeredProfile.adminVisible===true&&registeredProfile.name===profile.name)socialCall('stats',{stats:{completed:profile.completed,reps:profile.reps,seconds:profile.seconds,sets:profile.sets,games:profile.games,unlocked:profile.unlocked,history:profile.history}}).catch(()=>{});
@@ -1432,6 +1516,7 @@ function renderProfile(){
   $('profileStatsGrid').innerHTML='<div class="profileStat"><small>Виконано</small><strong>0</strong><span>завдань</span></div><div class="profileStat"><small>Повторення</small><strong>0</strong><span>загалом</span></div><div class="profileStat"><small>Ігри</small><strong>0</strong><span>участь</span></div><div class="profileStat"><small>Час</small><strong>0</strong><span>секунд</span></div>';
   $('profileLevelName').textContent='Початківець';$('profileLevelNumber').textContent='РІВЕНЬ 1';$('profileLevelFill').style.width='0%';$('profileLevelProgress').textContent='Перша гра стане початком твоєї історії.';
   $('profileAchievementCount').textContent='0 / '+achievementDefs.length;
+  $('profileGameCount').textContent='0 ігор';$('profileGameStats').innerHTML='<div class="profileGameEmpty">Після першої гри тут з’явиться її назва та історія участі.</div>';
   const li=document.createElement('li');li.className='empty';li.textContent='Поки немає записів. Перша гра з’явиться тут.';history.append(li);
   achievementDefs.forEach(a=>{const card=document.createElement('div');card.className='achievement locked';const icon=document.createElement('div');icon.className='medal';icon.textContent=a.icon;const title=document.createElement('strong');title.textContent=a.title;const desc=document.createElement('small');desc.textContent=a.description;const status=document.createElement('small');status.textContent='Ще не відкрито';card.append(icon,title,desc,status);grid.append(card)});
   return;
@@ -1454,6 +1539,13 @@ function renderProfile(){
  let unlockedCount=0;
  achievementDefs.forEach(a=>{const unlocked=(p.unlocked||[]).includes(a.id);if(unlocked)unlockedCount++;const card=document.createElement('div');card.className='achievement'+(unlocked?'':' locked');const icon=document.createElement('div');icon.className='medal';icon.textContent=a.icon;const title=document.createElement('strong');title.textContent=a.title;const desc=document.createElement('small');desc.textContent=a.description;const status=document.createElement('small');status.textContent=unlocked?'Відкрито ✓':'Ще не відкрито';card.append(icon,title,desc,status);grid.append(card)});
  $('profileAchievementCount').textContent=unlockedCount+' / '+achievementDefs.length;
+ const gameEntries=(p.history||[]).filter(entry=>entry.game);
+ const gameGroups=new Map();
+ gameEntries.forEach(entry=>{const key=entry.game||'Спортивна гра';if(!gameGroups.has(key))gameGroups.set(key,[]);gameGroups.get(key).push(entry)});
+ $('profileGameCount').textContent=(p.games||0)+' ігор';
+ const gameStats=$('profileGameStats');gameStats.replaceChildren();
+ if(!gameGroups.size){const empty=document.createElement('div');empty.className='profileGameEmpty';empty.textContent='Після першої гри тут з’явиться її назва та історія участі.';gameStats.append(empty)}
+ else gameGroups.forEach((entries,game)=>{const card=document.createElement('div');card.className='profileGameItem';const top=document.createElement('div');top.className='profileGameTop';const nameEl=document.createElement('strong');nameEl.textContent=game;const countEl=document.createElement('b');countEl.textContent=entries.length+' раз(и)';top.append(nameEl,countEl);card.append(top);const onlineEntries=entries.filter(entry=>entry.online);const offlineCount=entries.length-onlineEntries.length;const modes=document.createElement('div');modes.className='profileGameModes';modes.textContent=(offlineCount?'На одному пристрої: '+offlineCount:'')+(offlineCount&&onlineEntries.length?' · ':'')+(onlineEntries.length?'Онлайн: '+onlineEntries.length:'');card.append(modes);const recent=entries.slice(0,5);recent.forEach(entry=>{const line=document.createElement('div');line.className='profileGameOpponent';const date=document.createElement('span');date.textContent=entry.date;const who=document.createElement('span');who.textContent=entry.online?(entry.opponents?.length?'Грав(ла) з: '+entry.opponents.join(', '):'Онлайн-гра'):'Локальна гра';line.append(date,who);card.append(line)});gameStats.append(card)});
  if(!p.history.length){const li=document.createElement('li');li.className='empty';li.textContent='Поки немає записів. Заверши гру, щоб побачити першу подію.';history.append(li)}else p.history.forEach(entry=>{const li=document.createElement('li');li.textContent=entry.date+' · '+entry.text;history.append(li)});
 }
 $('openProfile').addEventListener('click',()=>{refreshRecords();refreshProfileSelect(readRecordProfile().name);showScreen('profile')});
@@ -1569,7 +1661,7 @@ $('openRecords').addEventListener('click',()=>{refreshRecords();showScreen('reco
 
 
 function getConfiguredDuelExercises(){return DUEL_EXERCISES.map(x=>({...x}))}function makeDuelTasks(level){const configured=getConfiguredDuelExercises();return Array.from({length:25},()=>configured.slice().sort(()=>Math.random()-.5).slice(0,level).map(x=>({name:x.name,base:x.base,amount:x.base})))}
-function startDuelGame(remotePlayers){const ps=remotePlayers||[$('duelName1').value.trim()||'Спортсмен 1',$('duelName2').value.trim()||'Спортсмен 2'];if(ps.length!==2){alert('Для дуелі потрібні рівно два спортсмени.');return}const level=Number($('duelLevel').value)||1,pool=getConfiguredDuelExercises().slice().sort(()=>Math.random()-.5),count=level===1?1:level===2?2:3;sessionParticipants=new Set();duelMode=true;const selectedExercises=pool.slice(0,count);duelState={players:ps,level,exercises:selectedExercises,reps:[Object.fromEntries(selectedExercises.map(ex=>[ex.name,5])),Object.fromEntries(selectedExercises.map(ex=>[ex.name,5]))],activePlayer:0,started:false,finished:false,profileRecorded:false,timers:[{elapsedMs:0,running:false,startedAt:null},{elapsedMs:0,running:false,startedAt:null}],history:[]};renderDuel();showScreen('duelGame');duelSync()}
+function startDuelGame(remotePlayers){const ps=remotePlayers||[$('duelName1').value.trim()||'Спортсмен 1',$('duelName2').value.trim()||'Спортсмен 2'];if(ps.length!==2){alert('Для дуелі потрібні рівно два спортсмени.');return}const level=Number($('duelLevel').value)||1,pool=getConfiguredDuelExercises().slice().sort(()=>Math.random()-.5),count=level===1?1:level===2?2:3;sessionParticipants=new Set();sessionGameMeta={game:'Дуель',online:!!duelOnline,opponentsByName:{[ps[0]]:[ps[1]],[ps[1]]:[ps[0]]}};duelMode=true;const selectedExercises=pool.slice(0,count);duelState={players:ps,level,exercises:selectedExercises,reps:[Object.fromEntries(selectedExercises.map(ex=>[ex.name,5])),Object.fromEntries(selectedExercises.map(ex=>[ex.name,5]))],activePlayer:0,started:false,finished:false,profileRecorded:false,timers:[{elapsedMs:0,running:false,startedAt:null},{elapsedMs:0,running:false,startedAt:null}],history:[]};renderDuel();showScreen('duelGame');duelSync()}
 function duelExercisePhotoUrl(name){
  const photos=[
   {match:'Віджимання в упорі ззаду',url:'https://images.unsplash.com/photo-1766287453739-c3ffc3f37d05?auto=format&fit=crop&w=800&q=80'},
@@ -1658,7 +1750,7 @@ function renderHistory(){
  gameHistory.slice().reverse().forEach(item=>{const li=document.createElement('li');li.textContent=item;list.append(li);});
 }
 function finish(done){if(activeTile===null||(onlineMode&&!isMyTurn()))return;const task=tasks[activeTile],player=players[current];recordProfileActivity(player,task,done);used.add(activeTile);if(done){completed++;playerDone[current]+=task.parts.length;for(const part of task.parts){const m=part.match(/—\s*(\d+)/);if(m){if(/секунд|сек/.test(part))playerSeconds[current]+=Number(m[1]);else playerReps[current]+=Number(m[1]);}}gameHistory.push(player+': '+task.parts.join(' + ')+' — виконано')}else{skipped++;gameHistory.push(player+': '+task.parts.join(' + ')+' — пропущено')}activeTile=null;$('taskOverlay').hidden=true;current=(current+1)%players.length;buildBoard();update();if(used.size===tasks.length){$('turn').textContent='Гру завершено';syncOnline();return}announceTurn();syncOnline()}
-function startGame(){if(duelMode){startDuelGame(onlineMode?(window.currentRoom?.players||[]).map(p=>p.name):undefined);return}sessionParticipants=new Set();players=onlineMode?(window.currentRoom?.players||[]).map(p=>p.name):[...names.querySelectorAll('input')].map((x,i)=>x.value.trim()||'Спортсмен '+(i+1));boardSize=onlineMode?(window.currentRoom?.boardSize||boardSize):(Number($('level').value)||50);tasks=makeTasks(boardSize);used=new Set();current=0;activeTile=null;completed=0;skipped=0;playerDone=players.map(()=>0);playerReps=players.map(()=>0);playerSeconds=players.map(()=>0);gameHistory=[];$('taskOverlay').hidden=true;buildBoard();update();showScreen('game');announceTurn()}$('start').addEventListener('click',(event)=>{event.preventDefault();try{if(selectedMode==='offline'){onlineMode=false;roomHost=false;window.currentRoom=null;}else if(onlineMode&&!roomHost){$('roomStatus').textContent='Лише творець кімнати може почати гру.';return;}if(!count.value||!$('level').value)throw new Error('Обери кількість спортсменів і рівень складності.');startGame();if(!$('game').classList.contains('active'))throw new Error('Не вдалося відкрити ігрове поле.');}catch(error){console.error('YOTA SPORT start error:',error);alert('Не вдалося створити гру: '+(error?.message||'невідома помилка'));}});function gameSnapshot(){if(duelMode&&duelState)return {duel:true,boardSize:25,players:duelState.players,tasks:duelState.tasks,current:duelState.phase==='challenge'?duelState.bidder:duelState.turn,duelState};return {boardSize:tasks.length,players,tasks,used:[...used],current,activeTile,completed,skipped,playerDone,playerReps,playerSeconds,gameHistory}}
+function startGame(){if(duelMode){startDuelGame(onlineMode?(window.currentRoom?.players||[]).map(p=>p.name):undefined);return}sessionParticipants=new Set();players=onlineMode?(window.currentRoom?.players||[]).map(p=>p.name):[...names.querySelectorAll('input')].map((x,i)=>x.value.trim()||'Спортсмен '+(i+1));sessionGameMeta={game:'Спортивний виклик',online:!!onlineMode,opponentsByName:Object.fromEntries(players.map(name=>[name,players.filter(other=>other!==name)]))};boardSize=onlineMode?(window.currentRoom?.boardSize||boardSize):(Number($('level').value)||50);tasks=makeTasks(boardSize);used=new Set();current=0;activeTile=null;completed=0;skipped=0;playerDone=players.map(()=>0);playerReps=players.map(()=>0);playerSeconds=players.map(()=>0);gameHistory=[];$('taskOverlay').hidden=true;buildBoard();update();showScreen('game');announceTurn()}$('start').addEventListener('click',(event)=>{event.preventDefault();try{if(selectedMode==='offline'){onlineMode=false;roomHost=false;window.currentRoom=null;}else if(onlineMode&&!roomHost){$('roomStatus').textContent='Лише творець кімнати може почати гру.';return;}if(!count.value||!$('level').value)throw new Error('Обери кількість спортсменів і рівень складності.');startGame();if(!$('game').classList.contains('active'))throw new Error('Не вдалося відкрити ігрове поле.');}catch(error){console.error('YOTA SPORT start error:',error);alert('Не вдалося створити гру: '+(error?.message||'невідома помилка'));}});function gameSnapshot(){if(duelMode&&duelState)return {duel:true,boardSize:25,players:duelState.players,tasks:duelState.tasks,current:duelState.phase==='challenge'?duelState.bidder:duelState.turn,duelState};return {boardSize:tasks.length,players,tasks,used:[...used],current,activeTile,completed,skipped,playerDone,playerReps,playerSeconds,gameHistory}}
 function syncOnline(){if(onlineMode&&!applyingRemote&&roomSocket?.readyState===1)roomSocket.send(JSON.stringify({type:'state',state:gameSnapshot()}))}
 function applySnapshot(s){if(!s||!Array.isArray(s.players)||!Array.isArray(s.tasks))return;if(s.duel&&s.duelState){duelMode=true;duelOnline=true;duelState=s.duelState;renderDuel();showScreen("duelGame");return}applyingRemote=true;players=s.players;tasks=s.tasks;boardSize=s.boardSize||s.tasks.length;used=new Set(s.used||[]);current=s.current||0;activeTile=s.activeTile??null;completed=s.completed||0;skipped=s.skipped||0;playerDone=s.playerDone||players.map(()=>0);playerReps=s.playerReps||players.map(()=>0);playerSeconds=s.playerSeconds||players.map(()=>0);gameHistory=s.gameHistory||[];buildBoard();update();if(activeTile!==null){$('taskText').innerHTML=tasks[activeTile]?.html||'Завдання';$('taskPlayer').textContent=players[current]+' — твій хід';$('taskOverlay').hidden=false}else $('taskOverlay').hidden=true;$('complete').disabled=!isMyTurn();$('skip').disabled=!isMyTurn();$('turn').textContent=isMyTurn()?'Твій хід: '+players[current]:'Хід іншого учасника';applyingRemote=false}
 function connectRoom(code,mode,name,level){
