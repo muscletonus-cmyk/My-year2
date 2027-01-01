@@ -29,7 +29,7 @@ async function validAdminToken(secret, token) {
   if(!secret||typeof token!=="string")return false;
   const [rawExpiry,signature,...extra]=token.split(".");
   const expires=Number(rawExpiry);
-  if(extra.length||!Number.isSafeInteger(expires)||expires<Date.now()||expires>Date.now()+13*60*60*1000)return false;
+  if(extra.length||!Number.isSafeInteger(expires)||expires<Date.now()||expires>Date.now()+10*365*24*60*60*1000+24*60*60*1000)return false;
   return token===await makeAdminToken(secret,expires);
 }
 function json(data, status = 200) {
@@ -58,7 +58,7 @@ export default {
       if(!env.ADMIN_PASSWORD)return json({error:"Адміністратор ще не налаштований на сервері."},503);
       let body;try{body=await request.json()}catch{return json({error:"Некоректний запит."},400)}
       if(typeof body.password!=="string"||body.password!==env.ADMIN_PASSWORD)return json({error:"Неправильний пароль адміністратора."},401);
-      const expires=Date.now()+12*60*60*1000;
+      const expires=Date.now()+10*365*24*60*60*1000;
       return json({ok:true,token:await makeAdminToken(env.ADMIN_PASSWORD,expires)});
     }
     if(pathname==="/api/admin/verify") {
