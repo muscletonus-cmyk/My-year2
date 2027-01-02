@@ -1026,6 +1026,22 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 #menu .homeCalendarAction{background:linear-gradient(110deg,#8a5b16,#c18a2b 48%,#765018);color:#fff8df;border-color:#f2c96d;box-shadow:0 0 0 2px #f2c96d25,0 7px 18px #c18a2b30}
 #menu .homeChallengesAction{background:linear-gradient(110deg,#8f2634,#d43b4b 48%,#8e1e32);color:#fff1f2;border-color:#ff7885;box-shadow:0 0 0 2px #ff657525,0 7px 18px #b9233838}
 #menu .homePlanningActions button:active{transform:scale(.985);filter:brightness(1.12)}
+
+#exerciseLibraryScreen .muscleChooserHeading{font-size:12px;letter-spacing:1.8px;font-weight:900;color:#9fc9f5;margin:4px 2px 12px}
+#exerciseLibraryScreen .muscleChooser{padding:15px 12px;border:1px solid #314b6d;border-radius:18px;background:linear-gradient(150deg,#14253d,#0c192b);box-shadow:inset 0 1px 0 #ffffff16}
+#exerciseLibraryScreen .muscleInfoPanel{margin:14px 0 20px;padding:17px 14px;border:1px solid rgba(128,174,231,.48);border-radius:18px;background:linear-gradient(150deg,#142945,#0b192c);box-shadow:inset 0 1px 0 #ffffff18,0 10px 24px #0003}
+#exerciseLibraryScreen .muscleInfoPanel[hidden],#exerciseLibraryScreen .muscleChooser[hidden]{display:none!important}
+#exerciseLibraryScreen .muscleInfoTop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#exerciseLibraryScreen .muscleInfoPanel h2{font-size:22px;margin:12px 0 16px;color:#fff}
+#exerciseLibraryScreen .muscleInfoSection{padding:12px;margin:8px 0;border:1px solid #ffffff20;border-radius:13px;background:#ffffff08}
+#exerciseLibraryScreen .muscleInfoSection h3{font-size:13px;color:#9fc9f5;margin:0 0 8px}
+#exerciseLibraryScreen .muscleInfoSection p{font-size:13px;line-height:1.5;color:#edf5ff;margin:0}
+#exerciseLibraryScreen .muscleInfoSection ul{margin:0;padding-left:19px;color:#edf5ff;font-size:13px;line-height:1.7}
+#exerciseLibraryScreen .muscleInfoColumns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#exerciseLibraryScreen .anatomyGroups{display:flex;flex-wrap:wrap;gap:9px;overflow:visible;padding:2px}
+#exerciseLibraryScreen .anatomyGroup{flex:1 1 calc(50% - 9px);min-width:0;min-height:50px;padding:12px 10px;border:1px solid rgba(164,193,255,.52);border-radius:14px;background:linear-gradient(135deg,#288bd2,#514bbd);color:#fff;font-size:13px;font-weight:850;white-space:normal;box-shadow:inset 0 1px 0 #ffffff35,0 5px 12px #0003}
+#exerciseLibraryScreen .anatomyGroup:active{transform:scale(.97)}
+@media(max-width:360px){#exerciseLibraryScreen .muscleInfoColumns{grid-template-columns:1fr}}
 </style>
 </head>
 <body><div class="app">
@@ -1058,10 +1074,23 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 <div class="topline"><h1>Бібліотека вправ</h1><button type="button" class="quiet" id="backFromExerciseLibrary">‹ Назад</button></div>
 <div class="exerciseLibrary" id="exerciseLibrary" aria-label="Каталог вправ">
 <div class="libraryContent" id="exerciseLibraryContent">
-<div class="anatomyBoard" id="anatomyBoard"><div class="anatomyTop"><span>АНАТОМІЯ ТІЛА</span><b>ОБИРАЙ М’ЯЗИ</b></div>
-<div class="anatomyMain"><div class="anatomyFigures"><div class="anatomyFigureWrap"><div class="anatomyFigureTitle">СПЕРЕДУ</div><div id="anatomyFront" class="anatomyFigure"></div></div><div class="anatomyFigureWrap"><div class="anatomyFigureTitle">ЗЗАДУ</div><div id="anatomyBack" class="anatomyFigure"></div></div></div>
-<aside class="anatomyInfo" aria-live="polite"><div class="anatomyInfoKicker">ОБРАНА ГРУПА</div><h3 id="anatomyMuscleName">Грудні м’язи</h3><p id="anatomyMuscleDesc">Допомагають зводити руки перед корпусом і беруть участь у штовхальних рухах.</p><div class="anatomyInfoLabel">ФУНКЦІЇ М’ЯЗІВ</div><p id="anatomyMuscleFunction">Допомагають виконувати рухи та стабілізувати тіло.</p><div class="anatomyInfoLabel">БЕЗ ОБТЯЖЕННЯ</div><ul id="anatomyBodyweight"><li>Віджимання</li></ul><div class="anatomyInfoLabel">З ОБТЯЖЕННЯМ</div><ul id="anatomyWeighted"><li>Жим гантелей</li></ul><div class="anatomyLegend"><i class="legendPrimary"></i> Основні <i class="legendAssist"></i> Допоміжні</div></aside></div>
-<div class="anatomyGroupsTitle">М’язові групи</div><div class="anatomyGroups" id="anatomyGroups"></div></div>
+<div class="muscleChooser" id="muscleChooser">
+<div class="muscleChooserHeading">ОБЕРИ М’ЯЗОВУ ГРУПУ</div>
+<div class="anatomyGroups" id="anatomyGroups" aria-label="М’язові групи"></div>
+</div>
+<section class="muscleInfoPanel" id="muscleInfoPanel" hidden aria-live="polite">
+<div class="muscleInfoTop"><span class="detailEyebrow">ІНФОРМАЦІЯ ПРО М’ЯЗИ</span><button type="button" class="quiet" id="backToMuscleGroups">‹ Усі групи</button></div>
+<h2 id="anatomyMuscleName">Грудні м’язи</h2>
+<div class="muscleInfoSection"><h3>Функції</h3><p id="anatomyMuscleFunction"></p></div>
+<div class="muscleInfoColumns">
+<div class="muscleInfoSection"><h3>Без обтяження</h3><ul id="anatomyBodyweight"></ul></div>
+<div class="muscleInfoSection"><h3>З обтяженням</h3><ul id="anatomyWeighted"></ul></div>
+</div>
+<div class="muscleInfoColumns">
+<div class="muscleInfoSection"><h3>М’язи-синергісти</h3><p id="anatomySynergists"></p></div>
+<div class="muscleInfoSection"><h3>М’язи-антагоністи</h3><p id="anatomyAntagonists"></p></div>
+</div>
+</section>
 <div class="libraryHeading"><div><span class="libraryEyebrow">РУХАЙСЯ РІЗНОМАНІТНО</span><h2 id="exerciseLibraryTitle">Обирай вправу</h2><p>Знайди вправу та переглянь короткий опис.</p></div><span class="libraryCount" id="libraryCount">12 вправ</span></div>
 <label class="librarySearchLabel" for="exerciseSearch">Пошук вправи</label><input id="exerciseSearch" class="librarySearch" type="search" placeholder="Наприклад, присідання…" autocomplete="off">
 <div class="libraryFilters" id="libraryFilters" aria-label="Категорії вправ"><button type="button" class="libraryFilter active" data-lib-filter="Усі">Усі</button><button type="button" class="libraryFilter" data-lib-filter="Сила">Сила</button><button type="button" class="libraryFilter" data-lib-filter="Корпус">Корпус</button><button type="button" class="libraryFilter" data-lib-filter="Витривалість">Витривалість</button><button type="button" class="libraryFilter" data-lib-filter="Обране">★ Обране</button></div>
@@ -1375,19 +1404,46 @@ const base='<path class="anatomyBase" d="M42 34 Q50 30 58 34 L61 43 Q70 43 77 50
 const shapes=anatomyShapes[view].map(function(pair){return '<path class="anatomyMuscle" data-muscle="'+pair[0]+'" tabindex="0" role="button" aria-label="'+pair[0]+'" d="'+pair[1]+'"/>';}).join("");
 return '<svg viewBox="0 0 100 240" role="group" aria-label="'+(view==="front"?"Передній":"Задній")+' вигляд анатомічного силуету"><defs><linearGradient id="bodyShade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f7fb"/><stop offset=".48" stop-color="#9aabba"/><stop offset="1" stop-color="#43556c"/></linearGradient></defs>'+base+shapes+'</svg>';
 }
+const MUSCLE_RELATIONS={
+chest:{synergists:"Трицепси, передні дельтоподібні м’язи, передній зубчастий м’яз.",antagonists:"Широчайші м’язи спини, задні дельтоподібні м’язи."},
+back:{synergists:"Біцепси, плечовий м’яз, задні дельтоподібні м’язи, ромбоподібні м’язи.",antagonists:"Грудні м’язи, передні дельтоподібні м’язи."},
+shoulders:{synergists:"Трапецієподібні м’язи, надостьовий м’яз, трицепси (у жимових рухах).",antagonists:"Широчайші м’язи спини, великий грудний м’яз (залежно від напрямку руху)."},
+biceps:{synergists:"Плечовий м’яз, плечопроменевий м’яз, м’язи спини під час підтягувань.",antagonists:"Трицепс."},
+triceps:{synergists:"Передні дельтоподібні та грудні м’язи під час штовхальних рухів.",antagonists:"Біцепс і плечовий м’яз."},
+abs:{synergists:"Поперечний м’яз живота, косі м’язи живота, діафрагма та м’язи тазового дна.",antagonists:"М’язи-розгиначі хребта (у рухах згинання тулуба)."},
+quads:{synergists:"Сідничні м’язи та литкові м’язи — залежно від вправи.",antagonists:"М’язи задньої поверхні стегна."},
+glutes:{synergists:"Задня поверхня стегна, великий привідний м’яз, м’язи-стабілізатори таза.",antagonists:"Згиначі стегна, зокрема клубово-поперековий м’яз."},
+hamstrings:{synergists:"Сідничні м’язи та литкові м’язи.",antagonists:"Квадрицепси."},
+calves:{synergists:"Камбалоподібний м’яз, задній великогомілковий м’яз та м’язи стопи.",antagonists:"М’язи передньої поверхні гомілки, зокрема передній великогомілковий м’яз."}
+};
 function renderAnatomy(){
-const front=$("anatomyFront"),back=$("anatomyBack");if(!front||!back)return;
-front.classList.add("anatomyFigureFront");back.classList.add("anatomyFigureBack");front.innerHTML=anatomySvg("front");back.innerHTML=anatomySvg("back");
-const data=ANATOMY_MUSCLES[selectedAnatomyMuscle]||ANATOMY_MUSCLES.chest;
-$("anatomyMuscleName").textContent=data.name;$("anatomyMuscleDesc").textContent=data.desc;
-$("anatomyMuscleFunction").textContent=data.function||data.desc;
-[["anatomyBodyweight",data.bodyweight||data.exercises],["anatomyWeighted",data.weighted||[]]].forEach(function(pair){const ul=$(pair[0]);ul.replaceChildren();pair[1].forEach(function(name){const li=document.createElement("li");li.textContent=name;ul.append(li);});});
-const groups=$("anatomyGroups");groups.replaceChildren();
-Object.entries(ANATOMY_MUSCLES).forEach(function(entry){const key=entry[0],m=entry[1],b=document.createElement("button");b.type="button";b.className="anatomyGroup"+(key===selectedAnatomyMuscle?" active":"");b.textContent=m.name.replace(" м’язи","").replace(" м’яз","");b.addEventListener("click",function(){selectAnatomyMuscle(key);});groups.append(b);});
-document.querySelectorAll("#anatomyBoard [data-muscle]").forEach(function(el){const key=el.dataset.muscle,m=ANATOMY_MUSCLES[selectedAnatomyMuscle];if(m.primary.includes(key))el.classList.add("primary");else if(m.assist.includes(key))el.classList.add("assist");if(key===selectedAnatomyMuscle)el.classList.add("active");el.setAttribute("aria-label",ANATOMY_MUSCLES[key]?.name||key);el.addEventListener("click",function(){selectAnatomyMuscle(key);});el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();selectAnatomyMuscle(key);}});});
+const groups=$("anatomyGroups");if(!groups)return;
+groups.replaceChildren();
+Object.entries(ANATOMY_MUSCLES).forEach(function(entry){
+const key=entry[0],m=entry[1],b=document.createElement("button");
+b.type="button";b.className="anatomyGroup";b.textContent=m.name;
+b.addEventListener("click",function(){selectAnatomyMuscle(key);});
+groups.append(b);
+});
+const back=$("backToMuscleGroups");if(back)back.onclick=function(){
+$("muscleInfoPanel").hidden=true;$("muscleChooser").hidden=false;
+};
 }
-function selectAnatomyMuscle(key){if(!ANATOMY_MUSCLES[key])return;selectedAnatomyMuscle=key;renderAnatomy();}
-
+function selectAnatomyMuscle(key){
+const data=ANATOMY_MUSCLES[key];if(!data)return;
+selectedAnatomyMuscle=key;
+$("muscleChooser").hidden=true;
+$("muscleInfoPanel").hidden=false;
+$("anatomyMuscleName").textContent=data.name;
+$("anatomyMuscleFunction").textContent=data.function||data.desc;
+[["anatomyBodyweight",data.bodyweight||data.exercises],["anatomyWeighted",data.weighted||[]]].forEach(function(pair){
+const ul=$(pair[0]);ul.replaceChildren();
+pair[1].forEach(function(name){const li=document.createElement("li");li.textContent=name;ul.append(li);});
+});
+const rel=MUSCLE_RELATIONS[key]||{};
+$("anatomySynergists").textContent=rel.synergists||"Залежать від конкретного руху.";
+$("anatomyAntagonists").textContent=rel.antagonists||"Залежать від конкретного руху.";
+}
 function muscleSvg(view,item){const text=item.muscles.toLocaleLowerCase('uk');const keys={chest:/груд|pectoral/,shoulders:/плеч|дельт/,arms:/трицепс|біцепс|рук/,abs:/живот|живота|корпус|черев|попереч/,legs:/квадрицепс|стегн|ног|привід/,back:/спин|широчай|розгинач/,glutes:/сідниц|ягодиц/,calves:/литк/,hips:/згинач.*стегн/};const active=Object.keys(keys).filter(k=>keys[k].test(text));const map={chest:'<path class="bodyMuscle" d="M30 56 Q39 48 48 57 L46 72 Q38 76 30 70Z M52 57 Q61 48 70 56 L70 70 Q62 76 54 72Z"/>',shoulders:'<circle class="bodyMuscle" cx="28" cy="54" r="7"/><circle class="bodyMuscle" cx="72" cy="54" r="7"/>',arms:'<path class="bodyMuscle" d="M23 61 Q18 75 14 91 L18 96 Q27 83 31 66Z M77 61 Q82 75 86 91 L82 96 Q73 83 69 66Z"/>',abs:'<path class="bodyMuscle" d="M39 74 L61 74 L59 111 Q50 117 41 111Z"/>',legs:'<path class="bodyMuscle" d="M39 116 L50 117 L47 171 L40 171Z M51 117 L62 116 L60 171 L53 171Z"/>',back:'<path class="bodyMuscle" d="M35 56 Q50 48 65 56 L61 100 L50 108 L39 100Z"/>',glutes:'<path class="bodyMuscle" d="M38 101 Q50 95 62 101 L61 119 Q50 126 39 119Z"/>',calves:'<path class="bodyMuscle" d="M40 166 L48 166 L46 204 L40 204Z M52 166 L60 166 L60 204 L54 204Z"/>',hips:'<path class="bodyMuscle" d="M39 112 L49 115 L46 139 L39 138Z M51 115 L61 112 L61 138 L54 139Z"/>'};const base='<circle class="bodyBase" cx="50" cy="19" r="11"/><path class="bodyBase" d="M39 33 Q50 28 61 33 L68 48 L64 101 L62 117 L68 165 L63 207 L54 207 L50 166 L46 207 L37 207 L32 165 L38 117 L36 101 L32 48Z M35 42 L24 49 L12 91 L17 95 L31 67 M65 42 L76 49 L88 91 L83 95 L69 67"/>';const front=['chest','shoulders','arms','abs','legs','hips'];const back=['back','arms','glutes','calves','hips'];const selected=(view==='front'?front:back).filter(k=>active.includes(k));return '<div class="muscleFigure"><svg viewBox="0 0 100 220" role="img" aria-label="'+(view==='front'?'Передній вигляд силуету':'Задній вигляд силуету')+'">'+base+selected.map(k=>map[k]||'').join('')+'</svg><small>'+(view==='front'?'СПЕРЕДУ':'ЗЗАДУ')+'</small></div>'}
 function openExerciseDetail(item){$('detailSymbol').textContent=item.symbol;$('detailName').textContent=item.name;$('detailCategory').textContent=item.category;$('detailTechnique').textContent=item.technique;$('detailMuscles').textContent='Основні групи: '+item.muscles;$('muscleSilhouettes').innerHTML=muscleSvg('front',item)+muscleSvg('back',item);showScreen('exerciseDetailScreen');window.scrollTo(0,0)}
 
