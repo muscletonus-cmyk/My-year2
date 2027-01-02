@@ -535,10 +535,15 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 #exerciseLibraryScreen .anatomyTop{display:flex;justify-content:space-between;align-items:center;padding:0 4px 10px;color:#dceaff;font-size:10px;font-weight:900;letter-spacing:1.1px}#exerciseLibraryScreen .anatomyTop b{color:#78baff;font-size:9px}
 #exerciseLibraryScreen .anatomyMain{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(112px,1fr);gap:8px;align-items:stretch}
 #exerciseLibraryScreen .anatomyFigures{display:grid;grid-template-columns:1fr 1fr;gap:3px;align-items:end;min-width:0}#exerciseLibraryScreen .anatomyFigureWrap{min-width:0;text-align:center}
-#exerciseLibraryScreen .anatomyFigureTitle{font-size:9px;letter-spacing:1px;font-weight:900;color:#9ecbff;margin-bottom:3px}#exerciseLibraryScreen .anatomyFigure{height:220px;display:flex;align-items:center;justify-content:center;overflow:visible}
+#exerciseLibraryScreen .anatomyFigureTitle{font-size:9px;letter-spacing:1px;font-weight:900;color:#9ecbff;margin-bottom:3px}#exerciseLibraryScreen .anatomyFigure{height:220px;display:flex;align-items:center;justify-content:center;overflow:visible;background-image:url("./yota-anatomy.jpg");background-repeat:no-repeat;background-size:200% 100%;background-color:#071a35}
+#exerciseLibraryScreen .anatomyFigure.anatomyFigureFront{background-position:left center}
+#exerciseLibraryScreen .anatomyFigure.anatomyFigureBack{background-position:right center}
 #exerciseLibraryScreen .anatomyFigure svg{height:100%;width:100%;max-width:120px;overflow:visible}
-#exerciseLibraryScreen .anatomyBase{fill:url(#bodyShade);stroke:#b9cce0;stroke-width:1.15;stroke-linejoin:round}
-#exerciseLibraryScreen .anatomyDetail{fill:none;stroke:rgba(35,53,76,.7);stroke-width:.75;stroke-linecap:round;opacity:.75;pointer-events:none}
+#exerciseLibraryScreen .anatomyBase,#exerciseLibraryScreen .anatomyDetail{display:none}
+#exerciseLibraryScreen .anatomyMuscle{fill:rgba(255,255,255,.025)!important;stroke:rgba(255,255,255,.12)!important;stroke-width:.8;cursor:pointer;pointer-events:all;transition:transform .22s ease,filter .22s ease,fill .22s ease;transform-box:fill-box;transform-origin:center}
+#exerciseLibraryScreen .anatomyMuscle.primary{fill:rgba(255,70,85,.12)!important;stroke:rgba(255,140,150,.5)!important}
+#exerciseLibraryScreen .anatomyMuscle.assist{fill:rgba(255,177,36,.1)!important;stroke:rgba(255,205,110,.4)!important}
+#exerciseLibraryScreen .anatomyMuscle.active{fill:rgba(255,255,255,.36)!important;stroke:#fff!important;stroke-width:2.2;filter:brightness(1.8) drop-shadow(0 0 9px #65c5ff);transform:scale(1.2)}
 #exerciseLibraryScreen .anatomyMuscle{stroke-width:1.05;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
 #exerciseLibraryScreen .anatomyMuscle[data-muscle="back"],#exerciseLibraryScreen .anatomyMuscle[data-muscle="biceps"],#exerciseLibraryScreen .anatomyMuscle[data-muscle="triceps"]{fill:#168bfa;stroke:#a9d9ff}
 #exerciseLibraryScreen .anatomyMuscle[data-muscle="quads"],#exerciseLibraryScreen .anatomyMuscle[data-muscle="hamstrings"]{fill:#43d64b;stroke:#c3ffb8}
@@ -1357,7 +1362,7 @@ return '<svg viewBox="0 0 100 240" role="group" aria-label="'+(view==="front"?"Ð
 }
 function renderAnatomy(){
 const front=$("anatomyFront"),back=$("anatomyBack");if(!front||!back)return;
-front.innerHTML=anatomySvg("front");back.innerHTML=anatomySvg("back");
+front.classList.add("anatomyFigureFront");back.classList.add("anatomyFigureBack");front.innerHTML=anatomySvg("front");back.innerHTML=anatomySvg("back");
 const data=ANATOMY_MUSCLES[selectedAnatomyMuscle]||ANATOMY_MUSCLES.chest;
 $("anatomyMuscleName").textContent=data.name;$("anatomyMuscleDesc").textContent=data.desc;
 const ul=$("anatomyMuscleExercises");ul.replaceChildren();data.exercises.forEach(function(name){const li=document.createElement("li");li.textContent=name;ul.append(li);});
