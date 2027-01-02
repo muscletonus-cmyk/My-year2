@@ -1028,19 +1028,18 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 #menu .homePlanningActions button:active{transform:scale(.985);filter:brightness(1.12)}
 
 #exerciseLibraryScreen .muscleChooserHeading{font-size:12px;letter-spacing:1.8px;font-weight:900;color:#9fc9f5;margin:4px 2px 12px}
-#exerciseLibraryScreen .muscleChooser{padding:15px 12px;border:1px solid #314b6d;border-radius:18px;background:linear-gradient(150deg,#14253d,#0c192b);box-shadow:inset 0 1px 0 #ffffff16}
-#exerciseLibraryScreen .muscleInfoPanel{margin:14px 0 20px;padding:17px 14px;border:1px solid rgba(128,174,231,.48);border-radius:18px;background:linear-gradient(150deg,#142945,#0b192c);box-shadow:inset 0 1px 0 #ffffff18,0 10px 24px #0003}
-#exerciseLibraryScreen .muscleInfoPanel[hidden],#exerciseLibraryScreen .muscleChooser[hidden]{display:none!important}
-#exerciseLibraryScreen .muscleInfoTop{display:flex;align-items:center;justify-content:space-between;gap:8px}
-#exerciseLibraryScreen .muscleInfoPanel h2{font-size:22px;margin:12px 0 16px;color:#fff}
-#exerciseLibraryScreen .muscleInfoSection{padding:12px;margin:8px 0;border:1px solid #ffffff20;border-radius:13px;background:#ffffff08}
-#exerciseLibraryScreen .muscleInfoSection h3{font-size:13px;color:#9fc9f5;margin:0 0 8px}
-#exerciseLibraryScreen .muscleInfoSection p{font-size:13px;line-height:1.5;color:#edf5ff;margin:0}
-#exerciseLibraryScreen .muscleInfoSection ul{margin:0;padding-left:19px;color:#edf5ff;font-size:13px;line-height:1.7}
-#exerciseLibraryScreen .muscleInfoColumns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#exerciseLibraryScreen .anatomyGroups{display:flex;flex-wrap:wrap;gap:9px;overflow:visible;padding:2px}
-#exerciseLibraryScreen .anatomyGroup{flex:1 1 calc(50% - 9px);min-width:0;min-height:50px;padding:12px 10px;border:1px solid rgba(164,193,255,.52);border-radius:14px;background:linear-gradient(135deg,#288bd2,#514bbd);color:#fff;font-size:13px;font-weight:850;white-space:normal;box-shadow:inset 0 1px 0 #ffffff35,0 5px 12px #0003}
-#exerciseLibraryScreen .anatomyGroup:active{transform:scale(.97)}
+#exerciseLibraryScreen .muscleChooser{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+#exerciseLibraryScreen .muscleChooserHeading{margin:4px 2px 13px;font-size:12px;letter-spacing:1.6px;font-weight:950;color:#9fc9f5}
+#exerciseLibraryScreen .anatomyGroups{display:flex;flex-direction:column;gap:11px;overflow:visible;padding:0}
+#exerciseLibraryScreen .anatomyGroup{position:relative;display:flex;align-items:center;justify-content:flex-start;width:100%;height:143px;min-height:143px;flex:0 0 143px;padding:22px 20px;border:1px solid #ffffff40;border-radius:18px;color:#fff;font-size:23px;font-weight:950;letter-spacing:.1px;text-align:left;white-space:normal;box-shadow:inset 0 1px 0 #ffffff40,0 9px 22px #0004;overflow:hidden;transition:transform .18s,filter .18s}
+#exerciseLibraryScreen .anatomyGroup:nth-child(6n+1){background:linear-gradient(115deg,#087eaa,#164c91 58%,#252d70)}
+#exerciseLibraryScreen .anatomyGroup:nth-child(6n+2){background:linear-gradient(115deg,#16845d,#12614f 58%,#174b58)}
+#exerciseLibraryScreen .anatomyGroup:nth-child(6n+3){background:linear-gradient(115deg,#a66a16,#80501b 58%,#573b36)}
+#exerciseLibraryScreen .anatomyGroup:nth-child(6n+4){background:linear-gradient(115deg,#7849b5,#493c91 58%,#28376e)}
+#exerciseLibraryScreen .anatomyGroup:nth-child(6n+5){background:linear-gradient(115deg,#b14c61,#87334f 58%,#512d58)}
+#exerciseLibraryScreen .anatomyGroup:nth-child(6n){background:linear-gradient(115deg,#2876a9,#245b83 58%,#243d67)}
+#exerciseLibraryScreen .anatomyGroup::after{content:'›';position:absolute;right:20px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:#ffffff20;border:1px solid #ffffff35;font-size:27px;font-weight:500}
+#exerciseLibraryScreen .anatomyGroup:active{transform:scale(.985);filter:brightness(1.12)}
 @media(max-width:360px){#exerciseLibraryScreen .muscleInfoColumns{grid-template-columns:1fr}}
 
 #exerciseLibraryScreen .muscleInfoSection h3{font-size:13px;color:#9fc9f5;margin:0 0 8px;letter-spacing:.2px}
