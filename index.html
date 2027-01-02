@@ -1031,14 +1031,15 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 #exerciseLibraryScreen .muscleChooser{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
 #exerciseLibraryScreen .muscleChooserHeading{margin:4px 2px 13px;font-size:12px;letter-spacing:1.6px;font-weight:950;color:#9fc9f5}
 #exerciseLibraryScreen .anatomyGroups{display:flex;flex-direction:column;gap:11px;overflow:visible;padding:0}
-#exerciseLibraryScreen .anatomyGroup{position:relative;display:flex;align-items:center;justify-content:flex-start;width:100%;height:143px;min-height:143px;flex:0 0 143px;padding:22px 20px;border:1px solid #ffffff40;border-radius:18px;color:#fff;font-size:23px;font-weight:950;letter-spacing:.1px;text-align:left;white-space:normal;box-shadow:inset 0 1px 0 #ffffff40,0 9px 22px #0004;overflow:hidden;transition:transform .18s,filter .18s}
-#exerciseLibraryScreen .anatomyGroup:nth-child(6n+1){background:linear-gradient(115deg,#087eaa,#164c91 58%,#252d70)}
-#exerciseLibraryScreen .anatomyGroup:nth-child(6n+2){background:linear-gradient(115deg,#16845d,#12614f 58%,#174b58)}
-#exerciseLibraryScreen .anatomyGroup:nth-child(6n+3){background:linear-gradient(115deg,#a66a16,#80501b 58%,#573b36)}
-#exerciseLibraryScreen .anatomyGroup:nth-child(6n+4){background:linear-gradient(115deg,#7849b5,#493c91 58%,#28376e)}
-#exerciseLibraryScreen .anatomyGroup:nth-child(6n+5){background:linear-gradient(115deg,#b14c61,#87334f 58%,#512d58)}
-#exerciseLibraryScreen .anatomyGroup:nth-child(6n){background:linear-gradient(115deg,#2876a9,#245b83 58%,#243d67)}
-#exerciseLibraryScreen .anatomyGroup::after{content:'›';position:absolute;right:20px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:#ffffff20;border:1px solid #ffffff35;font-size:27px;font-weight:500}
+#exerciseLibraryScreen .anatomyGroup{position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;height:78px;min-height:78px;flex:0 0 78px;padding:17px 18px;border:0;border-radius:18px;color:#fff;font-size:clamp(19px,5vw,23px);font-weight:900;letter-spacing:.25px;text-align:left;white-space:normal;box-shadow:0 8px 20px rgba(0,0,0,.25);overflow:hidden;transition:transform .18s,filter .18s}
+#exerciseLibraryScreen .anatomyGroup:nth-child(6n+1){background:linear-gradient(115deg,#00a88a 0%,#087eaa 52%,#3155cf 100%)}
+#exerciseLibraryScreen .anatomyGroup:nth-child(6n+2){background:linear-gradient(115deg,#8c35dc 0%,#5635c9 48%,#1c72ce 100%)}
+#exerciseLibraryScreen .anatomyGroup:nth-child(6n+3){background:linear-gradient(115deg,#e28b28 0%,#bd563c 52%,#813b73 100%)}
+#exerciseLibraryScreen .anatomyGroup:nth-child(6n+4){background:linear-gradient(115deg,#db477e 0%,#a83378 50%,#5635a8 100%)}
+#exerciseLibraryScreen .anatomyGroup:nth-child(6n+5){background:linear-gradient(115deg,#16845d 0%,#087e8b 52%,#164c91 100%)}
+#exerciseLibraryScreen .anatomyGroup:nth-child(6n){background:linear-gradient(115deg,#2876d2 0%,#3155cf 52%,#5635a8 100%)}
+#exerciseLibraryScreen .anatomyGroup::after{content:'›';font-size:38px;font-weight:500;line-height:1;opacity:.9;margin-left:12px;flex:0 0 auto}
+#exerciseLibraryScreen .anatomyGroup.active{border:0;background:inherit;color:#fff;box-shadow:0 0 0 2px #ffffff65,0 0 18px #65aaff66,0 8px 20px rgba(0,0,0,.25);filter:brightness(1.16);transform:scale(1.015)}
 #exerciseLibraryScreen .anatomyGroup:active{transform:scale(.985);filter:brightness(1.12)}
 @media(max-width:360px){#exerciseLibraryScreen .muscleInfoColumns{grid-template-columns:1fr}}
 
