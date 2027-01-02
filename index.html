@@ -933,6 +933,34 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 #calendar .calendarDay.today{border-color:#5e9dff;color:#9fc9ff;background:#25466c}
 #calendar .calendarDay.chosen{background:linear-gradient(145deg,#397ee0,#6555bd);color:white;box-shadow:0 4px 14px #467de455}
 #calendar .calendarBlank{aspect-ratio:1}
+#calendar .calendarDay{position:relative;display:grid;place-items:center;padding:0;background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035));border:1px solid rgba(205,224,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 3px 9px rgba(0,0,0,.16);transition:transform .18s ease,background .18s ease,border-color .18s ease}
+#calendar .calendarDay:active{transform:scale(.92)}
+#calendar .calendarDay.today{background:linear-gradient(145deg,#398cff,#2456b4);border:1px solid #a9d4ff;color:#fff;box-shadow:0 0 0 2px rgba(89,166,255,.25),0 5px 16px rgba(42,124,235,.38);font-weight:900}
+#calendar .calendarDay.chosen{background:linear-gradient(145deg,#8c6cff,#4d65d9);border:1px solid rgba(220,211,255,.9);color:#fff;box-shadow:0 0 0 2px rgba(157,130,255,.24),0 5px 16px rgba(100,87,220,.4)}
+#calendar .calendarDay.today.chosen{background:linear-gradient(145deg,#8c6cff,#4d65d9);border-color:#e2d9ff}
+#calendar .calendarDay.hasPlan:after{content:'';position:absolute;bottom:5px;width:4px;height:4px;border-radius:50%;background:#79e7c0;box-shadow:0 0 6px #79e7c0}
+#calendar .calendarDay.today.hasPlan:after,#calendar .calendarDay.chosen.hasPlan:after{background:#fff}
+#calendar .calendarPlanOverlay{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom));background:rgba(3,9,18,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#calendar .calendarPlanOverlay[hidden]{display:none}
+#calendar .calendarPlanSheet{width:min(100%,560px);max-height:min(86dvh,760px);overflow:auto;padding:18px;border:1px solid rgba(177,204,244,.32);border-radius:24px;background:linear-gradient(155deg,rgba(32,54,83,.97),rgba(13,24,41,.98));box-shadow:0 22px 70px #0009}
+#calendar .calendarPlanTop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+#calendar .calendarPlanTop h2{font-size:20px;margin:2px 0 5px;color:#f4f8ff}
+#calendar .calendarPlanTop p{font-size:12px;margin:0;color:#a9bfdc;text-transform:capitalize}
+#calendar .calendarPlanClose{padding:7px 12px;font-size:22px;line-height:1;background:#ffffff13;border:1px solid #ffffff24}
+#calendar .calendarPlanForm{display:grid;grid-template-columns:110px minmax(0,1fr);gap:9px;margin-top:17px}
+#calendar .calendarPlanForm label{margin:0 0 5px;font-size:11px}
+#calendar .calendarPlanForm input,#calendar .calendarPlanForm select{padding:11px 10px;min-width:0;background:#0b1728;border-color:#405a7a}
+#calendar .calendarPlanForm .planFull{grid-column:1/-1}
+#calendar .calendarPlanSave{grid-column:1/-1;margin-top:3px;background:linear-gradient(110deg,#167f70,#238dc0);border:1px solid #75d8d0}
+#calendar .calendarPlanList{display:grid;gap:8px;margin-top:16px}
+#calendar .calendarPlanItem{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px;border:1px solid #385675;border-radius:13px;background:rgba(6,17,31,.58)}
+#calendar .calendarPlanTime{font-size:16px;font-weight:900;color:#a9d5ff}
+#calendar .calendarPlanItem strong{display:block;font-size:13px;color:#f1f6ff}
+#calendar .calendarPlanItem small{display:block;margin-top:3px;color:#9fb4d0;font-size:10px;line-height:1.35}
+#calendar .calendarPlanDelete{padding:7px 10px;background:#702d3b;border:1px solid #a65362;font-size:12px}
+#calendar .calendarPlanEmpty{font-size:12px;color:#9db2cd;padding:13px;border:1px dashed #425a78;border-radius:12px;text-align:center}
+@media(min-width:600px){#calendar .calendarPlanOverlay{align-items:center}}
+
 #calendar .profileCalendarSelected{margin-top:13px;padding:11px;border-radius:10px;background:#17263b;color:#a9c2df;font-size:11px;line-height:1.45}
 #calendar .profileComingSoon,#challenges .profileComingSoon{padding:18px;background:linear-gradient(145deg,#1a2e4a,#171e35);border-color:#354c72}
 #calendar .profileComingSoon>span,#challenges .profileComingSoon>span{font-size:9px;letter-spacing:1.5px;font-weight:900;color:#9ebcff}
@@ -1140,6 +1168,18 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
   <div class="profileCalendarGrid" id="calendarWeekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Нд</span></div>
   <div class="profileCalendarGrid profileCalendarDays" id="calendarDays"></div>
   <div class="profileCalendarSelected" id="calendarSelected">Обери дату, щоб переглянути події.</div>
+  <div class="calendarPlanOverlay" id="calendarPlanOverlay" hidden>
+   <div class="calendarPlanSheet" role="dialog" aria-modal="true" aria-labelledby="calendarPlanTitle">
+    <div class="calendarPlanTop"><div><h2 id="calendarPlanTitle">План тренувань</h2><p id="calendarPlanDate"></p></div><button type="button" class="calendarPlanClose" id="calendarPlanClose" aria-label="Закрити">×</button></div>
+    <form class="calendarPlanForm" id="calendarPlanForm">
+     <div><label for="calendarPlanTime">Час</label><input type="time" id="calendarPlanTime" required value="09:00"></div>
+     <div><label for="calendarPlanType">Тренування</label><select id="calendarPlanType"><option>Силове тренування</option><option>Кардіо</option><option>Інтервальне тренування</option><option>Спортивна гра</option><option>Відновлення / розтяжка</option><option>Інше</option></select></div>
+     <div class="planFull"><label for="calendarPlanNote">Деталі (необов’язково)</label><input id="calendarPlanNote" maxlength="120" placeholder="Наприклад: тренування з друзями"></div>
+     <button class="calendarPlanSave" type="submit">Зберегти тренування</button>
+    </form>
+    <div class="calendarPlanList" id="calendarPlanList"></div>
+   </div>
+  </div>
  </div>
  <div class="card profileComingSoon"><span>НАСТУПНИЙ ЕТАП</span><h2>Твоя спортивна історія</h2><p>Додамо плани тренувань, ігрові події, нагадування та відмітки виконаного.</p></div>
 </section>
@@ -1370,13 +1410,32 @@ $('circuitRestart').addEventListener('click',()=>{if(!circuitState)return;circui
 $('circuitCancel').addEventListener('click',()=>{if(!circuitState)return;if(!confirm('Завершити поточне тренування? Незбережений раунд не буде записано.'))return;circuitStopTick();circuitState.phase='summary';$('circuitPhase').textContent='Тренування завершено достроково.';$('circuitCancel').hidden=true;$('circuitStart').hidden=true;$('circuitSummaryCard').hidden=false;$('circuitSummaryTitle').textContent='Тренування зупинено';$('circuitSummary').textContent='Збережені результати залишилися доступними.';$('circuitNextAthlete').hidden=true;$('circuitShowFinal').hidden=true});
 $('circuitQuit').addEventListener('click',()=>{if(confirm('Вийти з інтервального тренування?')){circuitStopTick();circuitState=null;showScreen('menu')}});
 let calendarView=new Date();
+let calendarSelectedDate=new Date();
+const calendarPlansKey='yotaSportCalendarPlansV1';
+function readCalendarPlans(){try{const data=JSON.parse(localStorage.getItem(calendarPlansKey)||'{}');return data&&typeof data==='object'?data:{}}catch{return {}}}
+let calendarPlans=readCalendarPlans();
+function calendarDateKey(date){return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0')}
+function renderCalendarPlanList(){
+ const key=calendarDateKey(calendarSelectedDate),list=$('calendarPlanList');list.replaceChildren();
+ const entries=(calendarPlans[key]||[]).slice().sort((a,b)=>a.time.localeCompare(b.time));
+ if(!entries.length){const empty=document.createElement('div');empty.className='calendarPlanEmpty';empty.textContent='На цей день тренувань ще немає. Додай перший план вище.';list.append(empty);return}
+ entries.forEach((entry,index)=>{const item=document.createElement('div');item.className='calendarPlanItem';const time=document.createElement('div');time.className='calendarPlanTime';time.textContent=entry.time;const details=document.createElement('div');const name=document.createElement('strong');name.textContent=entry.type;details.append(name);if(entry.note){const note=document.createElement('small');note.textContent=entry.note;details.append(note)}const remove=document.createElement('button');remove.type='button';remove.className='calendarPlanDelete';remove.textContent='Видалити';remove.addEventListener('click',()=>{calendarPlans[key].splice(index,1);if(!calendarPlans[key].length)delete calendarPlans[key];localStorage.setItem(calendarPlansKey,JSON.stringify(calendarPlans));renderCalendarPlanList();renderCalendar()});item.append(time,details,remove);list.append(item)});
+}
+function openCalendarPlan(date){
+ calendarSelectedDate=new Date(date.getFullYear(),date.getMonth(),date.getDate());
+ $('calendarPlanDate').textContent=calendarSelectedDate.toLocaleDateString('uk-UA',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ $('calendarPlanOverlay').hidden=false;renderCalendarPlanList();$('calendarPlanTime').focus();
+}
+$('calendarPlanClose').addEventListener('click',()=>$('calendarPlanOverlay').hidden=true);
+$('calendarPlanOverlay').addEventListener('click',event=>{if(event.target===$('calendarPlanOverlay'))$('calendarPlanOverlay').hidden=true});
+$('calendarPlanForm').addEventListener('submit',event=>{event.preventDefault();const time=$('calendarPlanTime').value,type=$('calendarPlanType').value,note=$('calendarPlanNote').value.trim();if(!time)return;const key=calendarDateKey(calendarSelectedDate);calendarPlans[key]=calendarPlans[key]||[];calendarPlans[key].push({time,type,note});calendarPlans[key].sort((a,b)=>a.time.localeCompare(b.time));localStorage.setItem(calendarPlansKey,JSON.stringify(calendarPlans));$('calendarPlanNote').value='';renderCalendarPlanList();renderCalendar();});
 function renderCalendar(){
  const year=calendarView.getFullYear(),month=calendarView.getMonth(),first=new Date(year,month,1),offset=(first.getDay()+6)%7,total=new Date(year,month+1,0).getDate();
  $('calendarMonthLabel').textContent=first.toLocaleDateString('uk-UA',{month:'long',year:'numeric'});
  const days=$('calendarDays');days.replaceChildren();
  for(let i=0;i<offset;i++){const blank=document.createElement('span');blank.className='calendarBlank';days.append(blank)}
- for(let day=1;day<=total;day++){const date=new Date(year,month,day),button=document.createElement('button');button.type='button';button.className='calendarDay';button.textContent=String(day);if(date.toDateString()===new Date().toDateString())button.classList.add('today');button.addEventListener('click',()=>{days.querySelectorAll('.calendarDay').forEach(x=>x.classList.remove('chosen'));button.classList.add('chosen');$('calendarSelected').textContent=date.toLocaleDateString('uk-UA',{weekday:'long',day:'numeric',month:'long'})+' · Події цього дня з’являться після наповнення календаря.'});days.append(button)}
- $('calendarSelected').textContent='Обери дату, щоб переглянути події.';
+ for(let day=1;day<=total;day++){const date=new Date(year,month,day),button=document.createElement('button');button.type='button';button.className='calendarDay';button.textContent=String(day);if(date.toDateString()===new Date().toDateString())button.classList.add('today');if((calendarPlans[calendarDateKey(date)]||[]).length)button.classList.add('hasPlan');button.addEventListener('click',()=>{days.querySelectorAll('.calendarDay').forEach(x=>x.classList.remove('chosen'));button.classList.add('chosen');$('calendarSelected').textContent=date.toLocaleDateString('uk-UA',{weekday:'long',day:'numeric',month:'long'})+' · План тренувань';openCalendarPlan(date)});days.append(button)}
+ const today=new Date();const visibleToday=year===today.getFullYear()&&month===today.getMonth();if(visibleToday){const todayButton=[...days.querySelectorAll('.calendarDay')].find(x=>x.classList.contains('today'));if(todayButton)todayButton.classList.add('chosen');$('calendarSelected').textContent='Сьогодні · '+today.toLocaleDateString('uk-UA',{day:'numeric',month:'long'})+'. Натисни день, щоб запланувати тренування.'}else $('calendarSelected').textContent='Натисни день, щоб запланувати тренування.';
 }
 $('calendarPrev').addEventListener('click',()=>{calendarView=new Date(calendarView.getFullYear(),calendarView.getMonth()-1,1);renderCalendar()});
 $('calendarNext').addEventListener('click',()=>{calendarView=new Date(calendarView.getFullYear(),calendarView.getMonth()+1,1);renderCalendar()});
